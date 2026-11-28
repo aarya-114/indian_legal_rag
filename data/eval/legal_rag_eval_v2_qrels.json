@@ -1,0 +1,875 @@
+{
+  "grading_scale": {
+    "3": "Direct evidence",
+    "2": "Strong supporting evidence",
+    "1": "Related background explicitly assessed",
+    "0": "Explicitly assessed irrelevant; none assigned",
+    "unjudged": "No qrel record; do not treat as irrelevant"
+  },
+  "qrels": [
+    {
+      "question_id": "C01",
+      "split": "development",
+      "chunk_id": "judgment_007416_chunk_0108",
+      "judgment_id": "judgment_007416",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C02",
+      "split": "development",
+      "chunk_id": "judgment_000466_chunk_0004",
+      "judgment_id": "judgment_000466",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C03",
+      "split": "development",
+      "chunk_id": "judgment_004930_chunk_0029",
+      "judgment_id": "judgment_004930",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C04",
+      "split": "development",
+      "chunk_id": "judgment_001729_chunk_0023",
+      "judgment_id": "judgment_001729",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C05",
+      "split": "development",
+      "chunk_id": "judgment_001776_chunk_0022",
+      "judgment_id": "judgment_001776",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C06",
+      "split": "development",
+      "chunk_id": "judgment_009841_chunk_0033",
+      "judgment_id": "judgment_009841",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C07",
+      "split": "development",
+      "chunk_id": "judgment_011042_chunk_0021",
+      "judgment_id": "judgment_011042",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C08",
+      "split": "development",
+      "chunk_id": "judgment_004404_chunk_0039",
+      "judgment_id": "judgment_004404",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C09",
+      "split": "development",
+      "chunk_id": "judgment_008801_chunk_0021",
+      "judgment_id": "judgment_008801",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C10",
+      "split": "development",
+      "chunk_id": "judgment_000006_chunk_0020",
+      "judgment_id": "judgment_000006",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C11",
+      "split": "development",
+      "chunk_id": "judgment_006040_chunk_0005",
+      "judgment_id": "judgment_006040",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C12",
+      "split": "development",
+      "chunk_id": "judgment_001759_chunk_0033",
+      "judgment_id": "judgment_001759",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C13",
+      "split": "development",
+      "chunk_id": "judgment_001941_chunk_0028",
+      "judgment_id": "judgment_001941",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C14",
+      "split": "held_out_test",
+      "chunk_id": "judgment_007885_chunk_0096",
+      "judgment_id": "judgment_007885",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C15",
+      "split": "development",
+      "chunk_id": "judgment_004730_chunk_0059",
+      "judgment_id": "judgment_004730",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C16",
+      "split": "development",
+      "chunk_id": "judgment_003998_chunk_0095",
+      "judgment_id": "judgment_003998",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C17",
+      "split": "development",
+      "chunk_id": "judgment_001265_chunk_0018",
+      "judgment_id": "judgment_001265",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C18",
+      "split": "development",
+      "chunk_id": "judgment_000008_chunk_0028",
+      "judgment_id": "judgment_000008",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C19",
+      "split": "development",
+      "chunk_id": "judgment_007714_chunk_0022",
+      "judgment_id": "judgment_007714",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C20",
+      "split": "development",
+      "chunk_id": "judgment_004653_chunk_0088",
+      "judgment_id": "judgment_004653",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C21",
+      "split": "development",
+      "chunk_id": "judgment_005412_chunk_0027",
+      "judgment_id": "judgment_005412",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C22",
+      "split": "development",
+      "chunk_id": "judgment_001692_chunk_0099",
+      "judgment_id": "judgment_001692",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C23",
+      "split": "development",
+      "chunk_id": "judgment_000388_chunk_0033",
+      "judgment_id": "judgment_000388",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C24",
+      "split": "development",
+      "chunk_id": "judgment_002803_chunk_0029",
+      "judgment_id": "judgment_002803",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C25",
+      "split": "development",
+      "chunk_id": "judgment_011081_chunk_0152",
+      "judgment_id": "judgment_011081",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C26",
+      "split": "development",
+      "chunk_id": "judgment_001744_chunk_0029",
+      "judgment_id": "judgment_001744",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C27",
+      "split": "development",
+      "chunk_id": "judgment_007234_chunk_0015",
+      "judgment_id": "judgment_007234",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C28",
+      "split": "development",
+      "chunk_id": "judgment_005074_chunk_0050",
+      "judgment_id": "judgment_005074",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C29",
+      "split": "held_out_test",
+      "chunk_id": "judgment_004948_chunk_0046",
+      "judgment_id": "judgment_004948",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C30",
+      "split": "development",
+      "chunk_id": "judgment_000078_chunk_0045",
+      "judgment_id": "judgment_000078",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C31",
+      "split": "development",
+      "chunk_id": "judgment_007416_chunk_0108",
+      "judgment_id": "judgment_007416",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C31",
+      "split": "development",
+      "chunk_id": "judgment_006040_chunk_0005",
+      "judgment_id": "judgment_006040",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C32",
+      "split": "development",
+      "chunk_id": "judgment_000466_chunk_0004",
+      "judgment_id": "judgment_000466",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C32",
+      "split": "development",
+      "chunk_id": "judgment_004930_chunk_0029",
+      "judgment_id": "judgment_004930",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C33",
+      "split": "development",
+      "chunk_id": "judgment_001776_chunk_0022",
+      "judgment_id": "judgment_001776",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C33",
+      "split": "development",
+      "chunk_id": "judgment_001692_chunk_0099",
+      "judgment_id": "judgment_001692",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C34",
+      "split": "development",
+      "chunk_id": "judgment_009841_chunk_0033",
+      "judgment_id": "judgment_009841",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C34",
+      "split": "development",
+      "chunk_id": "judgment_000388_chunk_0033",
+      "judgment_id": "judgment_000388",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C35",
+      "split": "development",
+      "chunk_id": "judgment_011081_chunk_0152",
+      "judgment_id": "judgment_011081",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C35",
+      "split": "development",
+      "chunk_id": "judgment_004404_chunk_0039",
+      "judgment_id": "judgment_004404",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C36",
+      "split": "development",
+      "chunk_id": "judgment_007234_chunk_0015",
+      "judgment_id": "judgment_007234",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C36",
+      "split": "development",
+      "chunk_id": "judgment_008801_chunk_0021",
+      "judgment_id": "judgment_008801",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C37",
+      "split": "development",
+      "chunk_id": "judgment_007416_chunk_0108",
+      "judgment_id": "judgment_007416",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C37",
+      "split": "development",
+      "chunk_id": "judgment_001729_chunk_0023",
+      "judgment_id": "judgment_001729",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C38",
+      "split": "development",
+      "chunk_id": "judgment_001265_chunk_0018",
+      "judgment_id": "judgment_001265",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C38",
+      "split": "development",
+      "chunk_id": "judgment_003603_chunk_0039",
+      "judgment_id": "judgment_003603",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C39",
+      "split": "development",
+      "chunk_id": "judgment_009841_chunk_0033",
+      "judgment_id": "judgment_009841",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C39",
+      "split": "development",
+      "chunk_id": "judgment_004730_chunk_0059",
+      "judgment_id": "judgment_004730",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C40",
+      "split": "development",
+      "chunk_id": "judgment_000078_chunk_0045",
+      "judgment_id": "judgment_000078",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C40",
+      "split": "development",
+      "chunk_id": "judgment_004930_chunk_0029",
+      "judgment_id": "judgment_004930",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C41",
+      "split": "held_out_test",
+      "chunk_id": "judgment_011178_chunk_0037",
+      "judgment_id": "judgment_011178",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C42",
+      "split": "development",
+      "chunk_id": "judgment_011950_chunk_0004",
+      "judgment_id": "judgment_011950",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C43",
+      "split": "held_out_test",
+      "chunk_id": "judgment_007173_chunk_0244",
+      "judgment_id": "judgment_007173",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C44",
+      "split": "development",
+      "chunk_id": "judgment_000256_chunk_0222",
+      "judgment_id": "judgment_000256",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C45",
+      "split": "held_out_test",
+      "chunk_id": "judgment_006659_chunk_0033",
+      "judgment_id": "judgment_006659",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C46",
+      "split": "development",
+      "chunk_id": "judgment_011250_chunk_0052",
+      "judgment_id": "judgment_011250",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C47",
+      "split": "development",
+      "chunk_id": "judgment_001998_chunk_0024",
+      "judgment_id": "judgment_001998",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C48",
+      "split": "development",
+      "chunk_id": "judgment_005022_chunk_0103",
+      "judgment_id": "judgment_005022",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C49",
+      "split": "held_out_test",
+      "chunk_id": "judgment_010493_chunk_0021",
+      "judgment_id": "judgment_010493",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C50",
+      "split": "development",
+      "chunk_id": "judgment_003603_chunk_0039",
+      "judgment_id": "judgment_003603",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C51",
+      "split": "development",
+      "chunk_id": "judgment_007741_chunk_0016",
+      "judgment_id": "judgment_007741",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C52",
+      "split": "development",
+      "chunk_id": "judgment_004006_chunk_0064",
+      "judgment_id": "judgment_004006",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C53",
+      "split": "development",
+      "chunk_id": "judgment_005969_chunk_0077",
+      "judgment_id": "judgment_005969",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C54",
+      "split": "development",
+      "chunk_id": "judgment_001637_chunk_0026",
+      "judgment_id": "judgment_001637",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C55",
+      "split": "development",
+      "chunk_id": "judgment_006163_chunk_0053",
+      "judgment_id": "judgment_006163",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C56",
+      "split": "development",
+      "chunk_id": "judgment_001941_chunk_0028",
+      "judgment_id": "judgment_001941",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C56",
+      "split": "development",
+      "chunk_id": "judgment_002211_chunk_0112",
+      "judgment_id": "judgment_002211",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C57",
+      "split": "development",
+      "chunk_id": "judgment_001449_chunk_0048",
+      "judgment_id": "judgment_001449",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C57",
+      "split": "development",
+      "chunk_id": "judgment_001449_chunk_0049",
+      "judgment_id": "judgment_001449",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C58",
+      "split": "development",
+      "chunk_id": "judgment_004917_chunk_0016",
+      "judgment_id": "judgment_004917",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C59",
+      "split": "held_out_test",
+      "chunk_id": "judgment_010493_chunk_0021",
+      "judgment_id": "judgment_010493",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C61",
+      "split": "development",
+      "chunk_id": "judgment_005010_chunk_0014",
+      "judgment_id": "judgment_005010",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C62",
+      "split": "development",
+      "chunk_id": "judgment_008062_chunk_0038",
+      "judgment_id": "judgment_008062",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C63",
+      "split": "development",
+      "chunk_id": "judgment_010783_chunk_0036",
+      "judgment_id": "judgment_010783",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C64",
+      "split": "development",
+      "chunk_id": "judgment_002251_chunk_0023",
+      "judgment_id": "judgment_002251",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C65",
+      "split": "development",
+      "chunk_id": "judgment_004146_chunk_0131",
+      "judgment_id": "judgment_004146",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C66",
+      "split": "development",
+      "chunk_id": "judgment_003603_chunk_0039",
+      "judgment_id": "judgment_003603",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C66",
+      "split": "development",
+      "chunk_id": "judgment_005010_chunk_0014",
+      "judgment_id": "judgment_005010",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C67",
+      "split": "development",
+      "chunk_id": "judgment_008062_chunk_0038",
+      "judgment_id": "judgment_008062",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C67",
+      "split": "development",
+      "chunk_id": "judgment_010783_chunk_0036",
+      "judgment_id": "judgment_010783",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C68",
+      "split": "development",
+      "chunk_id": "judgment_000388_chunk_0033",
+      "judgment_id": "judgment_000388",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C68",
+      "split": "development",
+      "chunk_id": "judgment_004146_chunk_0131",
+      "judgment_id": "judgment_004146",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C70",
+      "split": "development",
+      "chunk_id": "judgment_008669_chunk_0002",
+      "judgment_id": "judgment_008669",
+      "relevance_grade": 1,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C71",
+      "split": "development",
+      "chunk_id": "judgment_005032_chunk_0009",
+      "judgment_id": "judgment_005032",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C72",
+      "split": "development",
+      "chunk_id": "judgment_008168_chunk_0000",
+      "judgment_id": "judgment_008168",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C73",
+      "split": "development",
+      "chunk_id": "judgment_008035_chunk_0054",
+      "judgment_id": "judgment_008035",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C74",
+      "split": "development",
+      "chunk_id": "judgment_006451_chunk_0020",
+      "judgment_id": "judgment_006451",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C75",
+      "split": "development",
+      "chunk_id": "judgment_003221_chunk_0031",
+      "judgment_id": "judgment_003221",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C76",
+      "split": "development",
+      "chunk_id": "judgment_000006_chunk_0020",
+      "judgment_id": "judgment_000006",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C76",
+      "split": "development",
+      "chunk_id": "judgment_010830_chunk_0009",
+      "judgment_id": "judgment_010830",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C77",
+      "split": "development",
+      "chunk_id": "judgment_007416_chunk_0108",
+      "judgment_id": "judgment_007416",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C77",
+      "split": "development",
+      "chunk_id": "judgment_002251_chunk_0023",
+      "judgment_id": "judgment_002251",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C79",
+      "split": "development",
+      "chunk_id": "judgment_011081_chunk_0152",
+      "judgment_id": "judgment_011081",
+      "relevance_grade": 1,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C79",
+      "split": "development",
+      "chunk_id": "judgment_004404_chunk_0039",
+      "judgment_id": "judgment_004404",
+      "relevance_grade": 1,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C80",
+      "split": "development",
+      "chunk_id": "judgment_007416_chunk_0108",
+      "judgment_id": "judgment_007416",
+      "relevance_grade": 1,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C81",
+      "split": "development",
+      "chunk_id": "judgment_005011_chunk_0010",
+      "judgment_id": "judgment_005011",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C82",
+      "split": "development",
+      "chunk_id": "judgment_010921_chunk_0029",
+      "judgment_id": "judgment_010921",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C83",
+      "split": "development",
+      "chunk_id": "judgment_008382_chunk_0116",
+      "judgment_id": "judgment_008382",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C84",
+      "split": "development",
+      "chunk_id": "judgment_002160_chunk_0076",
+      "judgment_id": "judgment_002160",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C85",
+      "split": "development",
+      "chunk_id": "judgment_002596_chunk_0021",
+      "judgment_id": "judgment_002596",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C85",
+      "split": "development",
+      "chunk_id": "judgment_011950_chunk_0004",
+      "judgment_id": "judgment_011950",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C86",
+      "split": "development",
+      "chunk_id": "judgment_005011_chunk_0010",
+      "judgment_id": "judgment_005011",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C86",
+      "split": "development",
+      "chunk_id": "judgment_007234_chunk_0015",
+      "judgment_id": "judgment_007234",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C91",
+      "split": "development",
+      "chunk_id": "judgment_008669_chunk_0002",
+      "judgment_id": "judgment_008669",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C92",
+      "split": "held_out_test",
+      "chunk_id": "judgment_001651_chunk_0047",
+      "judgment_id": "judgment_001651",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C93",
+      "split": "held_out_test",
+      "chunk_id": "judgment_010493_chunk_0022",
+      "judgment_id": "judgment_010493",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C94",
+      "split": "held_out_test",
+      "chunk_id": "judgment_001651_chunk_0047",
+      "judgment_id": "judgment_001651",
+      "relevance_grade": 3,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    },
+    {
+      "question_id": "C94",
+      "split": "held_out_test",
+      "chunk_id": "judgment_010493_chunk_0021",
+      "judgment_id": "judgment_010493",
+      "relevance_grade": 2,
+      "basis": "Codex single-model evidence assessment; human review pending"
+    }
+  ]
+}

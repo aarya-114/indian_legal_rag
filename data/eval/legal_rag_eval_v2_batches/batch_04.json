@@ -1,0 +1,1128 @@
+[
+  {
+    "question_id": "C31",
+    "question": "How do the two judgments distinguish the preconditions for seeking Section 438 protection from later conduct relevant to cancellation of anticipatory bail?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Siddharam's passage says an FIR is not a condition precedent to Section 438 power. The Gujarat judgment recounts that, after bail was granted subject to appearance before the Investigating Officer, the accused did not comply, absconded and failed to cooperate; the Single Judge cancelled the orders. The passages concern different stages and do not establish that non-cooperation is the only cancellation ground.",
+    "required_answer_points": [
+      "Pre-FIR application is not barred in the passage.",
+      "Later non-compliance and absconding are the case facts preceding cancellation.",
+      "Keep grant and cancellation stages distinct."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Different judgments and procedural contexts; this comparison is not an exhaustive test for granting or cancelling bail."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007416",
+        "title": "Siddharam Satlingappa Mhetre vs State Of Maharashtra And Ors on 2 December, 2010",
+        "court": "Supreme Court of India",
+        "year": "2010",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/1108032/"
+      },
+      {
+        "judgment_id": "judgment_006040",
+        "title": "5 Whether It Is To Be Circulated To ... vs State Of Gujarat & 2 on 1 December, 2014",
+        "court": "Gujarat High Court",
+        "year": "2014",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/137616601"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007416_chunk_0108",
+        "judgment_id": "judgment_007416",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_006040_chunk_0005",
+        "judgment_id": "judgment_006040",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "text": "ambit and scope of section 438 Cr.P.C. could have been avoided in case the Constitution Bench decision of this court in Sibbia's case (supra) was correctly understood, appreciated and applied. \n\n119. This Court in the Sibbia's case (supra) laid down the following principles with regard to anticipatory bail:\n\n a) Section 438(1) is to be interpreted in light of Article 21 of the Constitution of India. \n\n b) Filing of FIR is not a condition precedent to exercise of power under section 438. \n\n c) Order under section 438 would not affect the right of police to conduct investigation. \n\n d) Conditions mentioned in section 437 cannot be read into section 438. \n\n e) Although the power to release on anticipatory bail can be described as of an \"extraordinary\" character this would \"not justify the conclusion that the power must be exercised in exceptional cases only.\" Powers are discretionary to be exercised in light of the circumstances of each case. \n\n f) Initial order can be passed without notice to the Public Prosecutor."
+      },
+      {
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "text": "3.2 It appears that the respondent no.3, original accused persons, apprehending arrest at the hands of the police, applied for the anticipatory bail in the Court of the Sessions Judge, Gandhinagar. The learned Sessions Judge, Gandhinagar allowed the anticipatory bail applications filed by the accused <span class=\"hidden_text\" id=\"span_3\"> </span> <span class=\"hidden_text\" id=\"span_4\"> R/SCR.A/4608/2014 CAV JUDGMENT</span> persons and ordered release on bail in the event of their arrest by the police subject to certain terms and conditions. \n\n3.3 It appears that one of the terms and conditions imposed in the order of the anticipatory bail was that the accused persons shall present themselves before the Investigating Officer. \n\n3.4 It appears from the materials on record that the terms and conditions on which the anticipatory bail was granted by the Sessions Court were not complied with and the accused persons absconded. \n\n3.5 Since the accused persons failed to cooperate with the investigation and did not comply with the terms and conditions of the anticipatory bail order the petitioner herein in his capacity as the first informant filed petitions in this Court praying for the cancellation of the anticipatory bail order. \n\n3.6 The learned Single Judge of this Court adjudicated the applications filed by the petitioner herein for cancellation of the anticipatory bail order adjudicated the same and vide order dated 17th September, 2014 allowed the applications cancelling the anticipatory bail granted by the Sessions Court in favour of the accused persons i.e. respondent no.3 in the two applications herein. \n\n3.7 Since the subject matter of debate is with regard to the correct interpretation of the order passed by the learned Single Judge, I deem it necessary to quote the two relevant paragraphs of the said order. \n\n \"64."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Pre-FIR application is not barred in the passage.",
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Later non-compliance and absconding are the case facts preceding cancellation.",
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Keep grant and cancellation stages distinct.",
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Keep grant and cancellation stages distinct.",
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "doc_url": "https://indiankanoon.org/doc/1108032/"
+      },
+      {
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "doc_url": "https://indiankanoon.org/doc/137616601"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C32",
+    "question": "Compare the valuation date discussed in Patel Maganbhi with the transition issue for higher solatium in Filip Tiago de Gama. What date-related question does each address?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Patel Maganbhi addresses the date for assessing market value: publication of the Section 4(1) notification. Filip Tiago addresses transitional eligibility for the amended higher solatium, discussing the Section 30(2) interaction with acquisition and award dates and applying the benefit to the case before it.",
+    "required_answer_points": [
+      "Distinguish the market-value valuation date from the transition/eligibility issue for higher solatium.",
+      "Identify the Section 4(1) publication date for market value.",
+      "Identify Section 30(2) and award-date transition for the higher solatium."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Both are historical Land Acquisition Act cases; do not merge their distinct provisions or infer present-day entitlement."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000466",
+        "title": "Patel Maganbhi Chaturbhai And ... vs The Collector, Mehsana District on 4 August, 1966",
+        "court": "Gujarat High Court",
+        "year": "1966",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1734827/"
+      },
+      {
+        "judgment_id": "judgment_004930",
+        "title": "Union Of India And Ors vs Filip Tiago De Gama Of Vedem Vasco ... on 30 November, 1989",
+        "court": "Supreme Court of India",
+        "year": "1989",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/689330/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000466_chunk_0004",
+        "judgment_id": "judgment_000466",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_004930_chunk_0029",
+        "judgment_id": "judgment_004930",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000466",
+        "chunk_id": "judgment_000466_chunk_0004",
+        "text": "d for the lands under acquisition. Section 23, sub-section (1) of the Land acquisition Act provides a mode for determining the amount of compensation to be awarded for the land acquired under the act. While determining the amount of compensation the Court has to take into consideration some of the factors set out therein- the first being on the basis of the market value of the land at the date of publication of the notification under Section 4, sub-section (1) of the Act. Then sub-section (2) of Section 23 says that 'In addition to the market value of the land as above provided, the Court shall in every case award a sum of fifteen per centum on such market value in consideration of the compulsory nature of the acquisition.\" In other words, by reason of sub-section (2) of Section 23 of the act , on the market value arrived at by the Court it has to award a sum of fifteen per cent on such market value."
+      },
+      {
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "text": "e Collector is made on 23 September 1984 and in the other on 25 September 1984. Under the terms of Sec- tion 30(2) the benefit of higher solatium is available to the first award and not to the second. Take another example; the proceedings of acquisition initiated, say, in the year 1960 in which award was made on 1 May 1982. Then the amended Section 23(2) shall apply and higher solatium is entitled. But in an acquisition initiated on 23 September 1984, and award made in the year 1989 the higher solatium is ruled out. This is the intrinsic illogicality if the award made after 24 September 1984, is not given higher solatium. Such a construction of Section 30(2) would be vulnerable to attack under Article 14 of the Constitution and it should be avoided. We, therefore, hold that benefit of higher solatium under section 23(2) should be available also to the present case."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish the market-value valuation date from the transition/eligibility issue for higher solatium.",
+        "judgment_id": "judgment_000466",
+        "chunk_id": "judgment_000466_chunk_0004",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Distinguish the market-value valuation date from the transition/eligibility issue for higher solatium.",
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Identify the Section 4(1) publication date for market value.",
+        "judgment_id": "judgment_000466",
+        "chunk_id": "judgment_000466_chunk_0004",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Identify Section 30(2) and award-date transition for the higher solatium.",
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000466",
+        "chunk_id": "judgment_000466_chunk_0004",
+        "doc_url": "https://indiankanoon.org/doc/1734827/"
+      },
+      {
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "doc_url": "https://indiankanoon.org/doc/689330/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The two passages concern different statutory provisions and historical amendment periods; legal reviewer should confirm comparison framing."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C33",
+    "question": "How does the Section 125 maintenance framework in M.P. Mary relate to the divorced-wife situation described in the Gujarat passage?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "M.P. Mary lists inability to maintain oneself, the husband's sufficient means, and neglect or refusal as the claim ingredients. The Gujarat passage recounts a Supreme Court ruling that a divorced wife who has not remarried and remains unable to maintain herself may claim under Section 125 irrespective of religion. The second passage adds a post-divorce circumstance; it does not replace the three-item framework.",
+    "required_answer_points": [
+      "State the three basic ingredients from M.P. Mary.",
+      "State the divorced/non-remarried circumstance recounted in the Gujarat passage.",
+      "Do not treat the latter as eliminating the other requirements."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "One excerpt is a High Court?s account of Supreme Court precedent and also contains counsel?s argument; the benchmark answer preserves that attribution."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001776",
+        "title": "M.P. Mary vs V. Varghese on 29 September, 2008",
+        "court": "Kerala High Court",
+        "year": "2008",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/829453"
+      },
+      {
+        "judgment_id": "judgment_001692",
+        "title": "5 Circulate To All Judicial ... vs State Of Gujarat & on 23 September, 2015",
+        "court": "Gujarat High Court",
+        "year": "2015",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/44002968"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001776_chunk_0022",
+        "judgment_id": "judgment_001776",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_001692_chunk_0099",
+        "judgment_id": "judgment_001692",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001776",
+        "chunk_id": "judgment_001776_chunk_0022",
+        "text": "tery, or that without sufficient reason she refuses to live with her husband, or that they are living separately by mutual consent, the Magistrate shall cancel the order.\" \n\n (emphasis supplied)\n\n 16. The scheme of Section 125 Cr.P.C clearly shows that the claim of a wife for maintenance has to be allowed if the following ingredients are proved. \n\n i) That the wife is unable to maintain herself; <span class=\"hidden_text\" id=\"span_13\">R.P.F.C.No.11 of 2003 14</span>\n ii) That the husband has sufficient means to pay maintenance to the wife and\n\n iii) The husband neglects or refuses to maintain the wife. \n\n 17. The neglect or refusal referred to in Section 125(1) Cr.P.C is only of the obligation to maintain the wife. If no maintenance is paid either negligently or delierately, S.125 (1) comes into play. The reasons for non payment of maintenance is irrelevant u/s 125(1)."
+      },
+      {
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "text": "IST 2015 <span class=\"hidden_text\" id=\"span_65\"> R/CR.MA/8290/2015 CAV JUDGMENT</span> maintenance, beyond the period of iddat, to his divorced wife, even if she is unable to maintain herself. \n\n 12. However, Hon'ble Supreme Court has categorically ruled that Section 125 Cr.P.C, provides for payment of maintenance to a wife even after divorce, if she remains without any remarriage with another person and hence, she is entitled to claim maintenance from her husband, irrespective of her religion. Mr. K.Chellapandian, learned Additional Advocate­General argued that the Hon'ble Supreme Court has ruled that statutory law prevails over personal law of any parties, as it is a welfare legislation with a noble object of providing financial assistance to any divorced wife, who is unable to maintain herself, irrespective of any religion. \n\n 13. Relying on the decision of the Hon'ble Apex Court in Javed and others vs."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "State the three basic ingredients from M.P. Mary.",
+        "judgment_id": "judgment_001776",
+        "chunk_id": "judgment_001776_chunk_0022",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the divorced/non-remarried circumstance recounted in the Gujarat passage.",
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Do not treat the latter as eliminating the other requirements.",
+        "judgment_id": "judgment_001776",
+        "chunk_id": "judgment_001776_chunk_0022",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Do not treat the latter as eliminating the other requirements.",
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001776",
+        "chunk_id": "judgment_001776_chunk_0022",
+        "doc_url": "https://indiankanoon.org/doc/829453"
+      },
+      {
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "doc_url": "https://indiankanoon.org/doc/44002968"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Requires careful distinction between a court?s account of precedent and counsel?s submissions; current statutory scope not independently reviewed."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C34",
+    "question": "What is the difference between the Section 34 challenge grounds summarized in MBL Infrastructures and the pre-deposit issue in I.C.S.A. v. Swastik Wires?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "MBL Infrastructures summarizes substantive grounds relating to public policy review under Section 34 and lists four public-policy sub-heads. I.C.S.A. v. Swastik Wires addresses a procedural maintainability condition for challenging a Facilitation Council award: a 75% pre-deposit under the then-described Section 19 framework.",
+    "required_answer_points": [
+      "Separate substantive challenge grounds from a filing/maintainability pre-deposit.",
+      "List the four public-policy heads only as the passage does.",
+      "State the 75% figure and Section 19 connection only with historical framing."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The 75% requirement is a historical statement from the 2016 case; do not imply it is current without checking amendments and later law."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_009841",
+        "title": "Mbl Infrastructures Ltd vs Ircon International Ltd on 19 December, 2016",
+        "court": "Calcutta High Court",
+        "year": "2016",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/98651901"
+      },
+      {
+        "judgment_id": "judgment_000388",
+        "title": "M/S. I. C. S. A. ( India Limited ) vs M/S. Swastik Wires on 25 November, 2016",
+        "court": "Chattisgarh High Court",
+        "year": "2016",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/18842333/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_009841_chunk_0033",
+        "judgment_id": "judgment_009841",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_000388_chunk_0033",
+        "judgment_id": "judgment_000388",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "text": "ty reported at (2015) 3 SCC 49 the Hon'ble Supreme Court had the occasion to re-consider the grounds on which an award can be challenged under Section 34 of the Arbitration and Conciliation Act, 1996. In dealing with the grounds on which an award can be challenged, the Hon'ble Supreme Court has noticed the distinction between Section 34(2)(a) and Section 34(2)(b)(ii) and held that it is only when arbitral award is in conflict with Public Policy of India as per Section 34 (2)(b)(ii) that merits of an arbitral award are to be looked into under certain specified circumstances it includes if it is in conflict with Public Policy of India. The Hon'ble Supreme Court has subdivided Public Policy of India in four separate and distinct sub-heads, namely:-\n i) Fundamental Policy of Indian Law;\n\n ii) Interest of India;\n\n iii) Justice or Morality; and\n iv) Patent Illegality."
+      },
+      {
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "text": "set aside the award under Section 34 of the Act of 1996, only the Court has no discretion to either waive or reduce the amount of 75% of the award as a predeposit for filing of application or appeal. Thus, legal view in this regard is clearly crystallised that the application under Section 34 of the Act of 1996 would be maintainable for setting aside the award passed by the Micro and Small Enterprises Facilitation Council constituted under Section 20 of the Act of 2006 but while filing an application, the appellant has to deposit 75% of the amount in terms of the award in the manner indicated by such court and as such, the application under Section 34 of the Act of 1996 challenging the award passed by the Facilitation Council has to be read along with Section 19 of the Act of 2006 and in order to make the application under Section 34 of the Act of 1996 maintainable and duly constituted, a mandatory deposit of 75% of awarded amount W.P.(Art. 227)No.699/2015 <span class=\"hidden_text\" id=\"span_15\"> </span> has to be made in the manner directed by the court trying that application. \n\n27."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Separate substantive challenge grounds from a filing/maintainability pre-deposit.",
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Separate substantive challenge grounds from a filing/maintainability pre-deposit.",
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "List the four public-policy heads only as the passage does.",
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the 75% figure and Section 19 connection only with historical framing.",
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/98651901"
+      },
+      {
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/18842333/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Different statutory aspects and historical procedural law; current legal effect not independently verified."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C35",
+    "question": "How do the Section 65B passages in Dayanand and Abhay Singh address certificate content versus certificate adequacy in the facts?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Dayanand reproduces a checklist of certificate particulars. Abhay Singh addresses a case where a certificate was prepared much later and did not establish the source/authenticity of the CD copy; the judgment treated the secondary evidence as inadmissible in those circumstances.",
+    "required_answer_points": [
+      "Identify the certificate particulars from Dayanand.",
+      "Describe the timing/source/authenticity defect and case-specific consequence in Abhay Singh."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The records concern 2014/2016 Evidence Act proceedings; this comparison is not a statement of current evidence law."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_011081",
+        "title": "State vs . Dayanand Etc. on 16 October, 2014",
+        "court": "Delhi District Court",
+        "year": "2014",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/36174180/"
+      },
+      {
+        "judgment_id": "judgment_004404",
+        "title": "Abhay Singh vs Shri Rakesh Singh @ Ghanshyam ... on 5 April, 2016",
+        "court": "Madhya Pradesh High Court",
+        "year": "2016",
+        "case_type": "Civil",
+        "doc_url": "https://indiankanoon.org/doc/20043570"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_011081_chunk_0152",
+        "judgment_id": "judgment_011081",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_004404_chunk_0039",
+        "judgment_id": "judgment_004404",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "text": "uracy of its contents; and\n\n (iv) The information contained in the record should be a reproduction or derivation from the information fed into the computer in the ordinary course of the said activity. Under Section 65B(4) of the Evidence Act, if it is desired to give a statement in any proceedings pertaining to an electronic record, it is permissible provided the following conditions are satisfied:\n (a) There must be a certificate which identifies the electronic record containing the statement;\n (b) The certificate must describe the manner in which the electronic record was produced;\n (c) The certificate must furnish the particulars of the device involved in the production of that record;\n (d) The certificate must deal with the applicable conditions mentioned under Section 65B(2) of the Evidence Act; and SC no. 108/11 Dtd...16.10.2014 Pg... 63 of 66\n\n (e) The certificate must be signed by a person occupying a responsible official position in relation to the operation of the relevant device."
+      },
+      {
+        "judgment_id": "judgment_004404",
+        "chunk_id": "judgment_004404_chunk_0039",
+        "text": "e been accompanied by the certificate in terms of section 65B (4) obtained at the time of taking documents, without which, the secondary evidence pertaining to that electronic record, is inadmissible. The certificate on affidavit of Shri Ajeet Tiwari purported to be filed under section 65-B (4), has been prepared a long time after the alleged transfer of the electronic record from memory card to the Compact Disc by Shri Tiwari and a long time even after filing of the election petition. There is no endorsement made by Shri Tiwari on the Compact Disc (Annexure-P/4) indicating that he had prepared the same Compact Disc from the original memory card. In these circumstances, the purported certificate under section 65-B (4) of the Evidence Act can in no case ensure the source of the secondary evidence of electronic record nor the authenticity thereof, which as per the Supreme Court in Anwar P.V (supra), is the basic purpose of a certificate under section 65-B (4)."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify the certificate particulars from Dayanand.",
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Describe the timing/source/authenticity defect and case-specific consequence in Abhay Singh.",
+        "judgment_id": "judgment_004404",
+        "chunk_id": "judgment_004404_chunk_0039",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "doc_url": "https://indiankanoon.org/doc/36174180/"
+      },
+      {
+        "judgment_id": "judgment_004404",
+        "chunk_id": "judgment_004404_chunk_0039",
+        "doc_url": "https://indiankanoon.org/doc/20043570"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Both passages are historical Evidence Act material; applicability under current evidence legislation needs legal review."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C36",
+    "question": "Compare the conduct addressed in the Section 498A passage in Hans Raj Sharma with the trigger for the Section 113B presumption quoted in Radhey Shyam.",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Hans Raj Sharma describes forms of cruelty/harassment relevant to Section 498A, including conduct creating apprehension of harm and harassment connected to an unlawful demand, while cautioning that not every harassment is punishable. The Section 113B quotation in Radhey Shyam requires dowry-related cruelty or harassment soon before death to trigger the presumption.",
+    "required_answer_points": [
+      "Identify Section 498A conduct and its limiting qualification.",
+      "Identify the soon-before-death/dowry connection for the Section 113B presumption.",
+      "Do not conflate the offence and evidentiary presumption."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The passages concern different legal provisions and elements; this is a textual comparison, not a complete offence analysis."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007234",
+        "title": "Hans Raj Sharma & Ors. vs State Govt. Of N.C.T. Of Delhi on 2 March, 2010",
+        "court": "Delhi High Court",
+        "year": "2010",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/157370081"
+      },
+      {
+        "judgment_id": "judgment_008801",
+        "title": "Radhey Shyam & Others vs State Of U.P. on 29 August, 2014",
+        "court": "Allahabad High Court",
+        "year": "2014",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/151523586"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007234_chunk_0015",
+        "judgment_id": "judgment_007234",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_008801_chunk_0021",
+        "judgment_id": "judgment_008801",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "text": "ill also constitute cruelty, as defined in the explanation to Section 498-A of IPC. Of course, the expression „cruelty‟ would take in its ambit mental cruelty as well as physical torture of the woman. If the conduct of the accused with a woman is likely to cause a reasonable apprehension in her mind that her living with the husband will be harmful and injurious to her life and safety, such a conduct would attract criminal liability, envisaged in Section 498-A of IPC. \n\n11. If the woman has harassed on account of her failure or the failure of her relatives to meet an unlawful demand for property or valuable security, that also constitutes cruelty, within the meaning of Section 498-A of IPC. The expression „harassment‟ has not been defined in Section 498-A of IPC, but its dictionary meaning is to subject someone to continuous vexatious attacks, questions, demands or other unpleasantness, etc. But, it is not harassment of every nature which is punishable under Section 498-A of IPC."
+      },
+      {
+        "judgment_id": "judgment_008801",
+        "chunk_id": "judgment_008801_chunk_0021",
+        "text": "with demand of dowry. \n\n(v) Such cruelty or harassment is shown to have been meted out to the woman soon before her death. \n20. Section 113-B of the Evidence Act is also relevant for the case at hand. Both Section 304-B Indian Penal Code and Section 113-B of the Evidence Act were inserted as noted earlier by the Dowry Prohibition (Amendment) Act 43 of 1986 with a view to combat the increasing menace of dowry deaths. Section 113-B reads as follows:-\n\"113-B: Presumption as to dowry death - When the question is whether a person has committed the dowry death of a woman and it is shown that soon before her death such woman has been subjected by such person to cruelty or harassment for, or in connection with, any demand for dowry, the Court shall presume that such person had caused the dowry death. Explanation - For the purposes of this section 'dowry death' shall have the same meaning as in Section 304-B of the Indian Penal Code (45 of 1860).\" \n\n21."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify Section 498A conduct and its limiting qualification.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Identify the soon-before-death/dowry connection for the Section 113B presumption.",
+        "judgment_id": "judgment_008801",
+        "chunk_id": "judgment_008801_chunk_0021",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Do not conflate the offence and evidentiary presumption.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Do not conflate the offence and evidentiary presumption.",
+        "judgment_id": "judgment_008801",
+        "chunk_id": "judgment_008801_chunk_0021",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "doc_url": "https://indiankanoon.org/doc/157370081"
+      },
+      {
+        "judgment_id": "judgment_008801",
+        "chunk_id": "judgment_008801_chunk_0021",
+        "doc_url": "https://indiankanoon.org/doc/151523586"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C37",
+    "question": "How do the prosecutor-notice statements differ between the anticipatory-bail principles summarized in Siddharam and the Section 37 NDPS bail passage in K.K. Ashraf?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The Siddharam passage, summarizing principles attributed to Sibbia, says an initial Section 438 order may be passed without notice to the Public Prosecutor. The quoted Section 37 NDPS passage says the prosecutor must have an opportunity to oppose release, in addition to the cumulative twin conditions. These statements concern different statutory regimes.",
+    "required_answer_points": [
+      "Attribute the Section 438 proposition to the summarized Sibbia principles.",
+      "State the prosecutor-opportunity requirement in the Section 37 passage.",
+      "Keep the statutes distinct."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Do not generalize one bail regime?s procedure to the other."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007416",
+        "title": "Siddharam Satlingappa Mhetre vs State Of Maharashtra And Ors on 2 December, 2010",
+        "court": "Supreme Court of India",
+        "year": "2010",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/1108032/"
+      },
+      {
+        "judgment_id": "judgment_001729",
+        "title": "K.K.Ashraf vs The State Of Kerala on 13 October, 2009",
+        "court": "Kerala High Court",
+        "year": "2009",
+        "case_type": "Tax",
+        "doc_url": "https://indiankanoon.org/doc/863660"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007416_chunk_0108",
+        "judgment_id": "judgment_007416",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_001729_chunk_0023",
+        "judgment_id": "judgment_001729",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "text": "ambit and scope of section 438 Cr.P.C. could have been avoided in case the Constitution Bench decision of this court in Sibbia's case (supra) was correctly understood, appreciated and applied. \n\n119. This Court in the Sibbia's case (supra) laid down the following principles with regard to anticipatory bail:\n\n a) Section 438(1) is to be interpreted in light of Article 21 of the Constitution of India. \n\n b) Filing of FIR is not a condition precedent to exercise of power under section 438. \n\n c) Order under section 438 would not affect the right of police to conduct investigation. \n\n d) Conditions mentioned in section 437 cannot be read into section 438. \n\n e) Although the power to release on anticipatory bail can be described as of an \"extraordinary\" character this would \"not justify the conclusion that the power must be exercised in exceptional cases only.\" Powers are discretionary to be exercised in light of the circumstances of each case. \n\n f) Initial order can be passed without notice to the Public Prosecutor."
+      },
+      {
+        "judgment_id": "judgment_001729",
+        "chunk_id": "judgment_001729_chunk_0023",
+        "text": "o the limitations imposed under Section 439 of the code of Criminal Procedure, 1973, it is also subject to the restrictions placed by sub-clause\n\n (b) of sub-section (1) of Section 37 of the NDPS Act. Apart from giving an opportunity to the Public Prosecutor to oppose the application for such release, the other twin conditions viz; (i) the satisfaction of the court that there are reasonable grounds for believing that the accused is not guilty of the alleged offence; and (ii) that he is not likely to commit any offence while on bail, have to be satisfied. It is manifest that the conditions are cumulative and not alternative. The satisfaction contemplated regarding the accused being not guilty, has to be based on \"reasonable grounds\". The expression 'reasonable grounds' has not been defined in the said Act but means something more than prima facie grounds. It connotes substantial probable causes for believing that the accused is not guilty of the offence he is charged with. The B.A."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Attribute the Section 438 proposition to the summarized Sibbia principles.",
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the prosecutor-opportunity requirement in the Section 37 passage.",
+        "judgment_id": "judgment_001729",
+        "chunk_id": "judgment_001729_chunk_0023",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Keep the statutes distinct.",
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Keep the statutes distinct.",
+        "judgment_id": "judgment_001729",
+        "chunk_id": "judgment_001729_chunk_0023",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007416",
+        "chunk_id": "judgment_007416_chunk_0108",
+        "doc_url": "https://indiankanoon.org/doc/1108032/"
+      },
+      {
+        "judgment_id": "judgment_001729",
+        "chunk_id": "judgment_001729_chunk_0023",
+        "doc_url": "https://indiankanoon.org/doc/863660"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Statutory contexts differ; legal reviewer should confirm that the contrast is not read as a universal conflict."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C38",
+    "question": "What scope does Mohamed Yousuff assign to Articles 226 and 227, and what additional breadth does K.M. Mohnot attribute to Article 226?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Mohamed Yousuff distinguishes Article 226's original writ jurisdiction from Article 227's supervisory/revisional jurisdiction over courts and tribunals. K.M. Mohnot describes Article 226 as wide, permitting writs to any person or authority for fundamental-right enforcement or any other purpose.",
+    "required_answer_points": [
+      "State the 226/227 distinction.",
+      "State the breadth described in K.M. Mohnot."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The judgments summarize constitutional jurisdiction; case-specific maintainability, territorial, and remedy limits still matter."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001265",
+        "title": "B.Mohamed Yousuff vs M/S.Prabha Singh Jaswant Singh on 27 October, 2006",
+        "court": "Madras High Court",
+        "year": "2006",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/1846072"
+      },
+      {
+        "judgment_id": "judgment_003603",
+        "title": "K.M. Mohnot vs The Chairman, Bank Of Rajasthan on 17 September, 1993",
+        "court": "Rajasthan High Court",
+        "year": "1993",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1138359/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001265_chunk_0018",
+        "judgment_id": "judgment_001265",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_003603_chunk_0039",
+        "judgment_id": "judgment_003603",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "text": "of the Intellectual Property Appellate Board. The counsel for the parties advanced detailed arguments on this issue and hence it has become necessary to resolve the same for future application. \n\n 17. PRELIMINARY ISSUE:- A plain reading of Articles 226 and 227 of the Constitution shows\u0017\n\n (a) that the jurisdiction of the High Court under Article 226 is original, while the jurisdiction under Article 227 is supervisory and revisional;\n (b) that the power of the High Court under Article 226 is to issue directions, orders or writs for the enforcement of any of the rights conferred by Part III of the Constitution and for any other purpose, while the power of the High Court under Article 227 is a power of superintendence, both administrative as well as judicial, over courts and Tribunals;\n (c) that the power conferred under Article 226 is not restricted by the location of the seat of the Government or the authority or person against whom it is exercised, if the cause of action for its exercise arose in whole or in part within its territorial limits, while the power conferred under Article 227 is restricted to the courts and Tribunals located within the territories in relation to which the High Court exercises jurisdiction; and\n\n (d) that the jurisdiction under Article 226 extends over any person, authority or the Government, while the jurisdiction under Article 227 is confined to courts and Tribunals including those exercising quasi judicial functions. \n\n 18."
+      },
+      {
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "text": ". In this judgment their Lordships observed that Article 226 confers wide powers on the High Courts to issue writ in the nature of prerogative writs. This is a striking departure from the English Law. Under Article 226, writs can be issued to \"any person or authority.\" It can be issued\" for the enforcement of any of the fundamental rights or for any other purpose.'' Article 226 reads:\n\"226 Power of High Courts to issue certain writs(1) notwithstanding anything in Article 32, every High Court shall have power, throughout the territories in relation to which it exercises jurisdiction to issue to any person or authority including In appropriate cases, any Government within those territories directions, orders of writs, including (Writs in the nature of habeas corpus, mandamus, prohibition, quo-warranto and certiorari, or any of them for the enforcement of any of the rights conferred by Part III and for any other purpose.\" \n\n xxx xxx xxx\n \n\nThe scope of this Article has been explained by Subba \"Rao J., in Dwarkanath v."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "State the 226/227 distinction.",
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the breadth described in K.M. Mohnot.",
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "doc_url": "https://indiankanoon.org/doc/1846072"
+      },
+      {
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "doc_url": "https://indiankanoon.org/doc/1138359/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C39",
+    "question": "How do the two arbitration-related passages treat discretion: the public-policy review in MBL Infrastructures and forum choice for specific-performance disputes in the Delhi judgment?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "MBL Infrastructures summarizes public-policy grounds for court review under Section 34. The Delhi passage, quoting precedent, says the fact that specific performance involves discretion does not by itself reserve the matter to a civil court; the parties may choose a forum. The passages address different arbitration questions.",
+    "required_answer_points": [
+      "Distinguish Section 34 review grounds from arbitrability/forum choice.",
+      "Attribute the discretion proposition to the quoted precedent."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This comparison does not establish that every specific-performance dispute is arbitrable or that court review is unlimited."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_009841",
+        "title": "Mbl Infrastructures Ltd vs Ircon International Ltd on 19 December, 2016",
+        "court": "Calcutta High Court",
+        "year": "2016",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/98651901"
+      },
+      {
+        "judgment_id": "judgment_004730",
+        "title": "Mr.L.R.Mehta With Mr.Ramit Mehta ... vs Bakshi (2013) Ilr I Delhi 583 ... on 19 November, 2015",
+        "court": "Rajasthan High Court",
+        "year": "2013",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/164945369/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_009841_chunk_0033",
+        "judgment_id": "judgment_009841",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_004730_chunk_0059",
+        "judgment_id": "judgment_004730",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "text": "ty reported at (2015) 3 SCC 49 the Hon'ble Supreme Court had the occasion to re-consider the grounds on which an award can be challenged under Section 34 of the Arbitration and Conciliation Act, 1996. In dealing with the grounds on which an award can be challenged, the Hon'ble Supreme Court has noticed the distinction between Section 34(2)(a) and Section 34(2)(b)(ii) and held that it is only when arbitral award is in conflict with Public Policy of India as per Section 34 (2)(b)(ii) that merits of an arbitral award are to be looked into under certain specified circumstances it includes if it is in conflict with Public Policy of India. The Hon'ble Supreme Court has subdivided Public Policy of India in four separate and distinct sub-heads, namely:-\n i) Fundamental Policy of Indian Law;\n\n ii) Interest of India;\n\n iii) Justice or Morality; and\n iv) Patent Illegality."
+      },
+      {
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "text": "sputes relating to specific performance of a contract can be referred to arbitration and Section 34(2)(b)(i) will not be attracted. This Court held : (Meena Vijay Khetan case, SCC p.669, para 36) \"36. Further, as pointed in the Calcutta case, merely because there is need for exercise of discretion in case of specific performance, it cannot be said that only the civil court can exercise such a discretion. In the above case, Ms Ruma Pal, J. observed:\n '...merely because the sections of the Specific Relief Act confer discretion on courts to grant specific performance of a contract does not means that parties cannot agree that the discretion will be exercised by a forum of their choice."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish Section 34 review grounds from arbitrability/forum choice.",
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Distinguish Section 34 review grounds from arbitrability/forum choice.",
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Attribute the discretion proposition to the quoted precedent.",
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_009841",
+        "chunk_id": "judgment_009841_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/98651901"
+      },
+      {
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "doc_url": "https://indiankanoon.org/doc/164945369/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The relationship is comparative but involves distinct issues and a quoted precedent; full-context legal review recommended."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C40",
+    "question": "How do Mawahedduddin and Filip Tiago de Gama discuss solatium under different land-acquisition provisions?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Mawahedduddin interprets compensation under Section 8(1)(e) of the statute before that court to include 15% solatium and directs 4% interest on it in that case. Filip Tiago addresses the transition to higher Section 23(2) solatium under Section 30(2) and applies the benefit to its case. The provisions and historical contexts differ.",
+    "required_answer_points": [
+      "Identify each statute/provision separately.",
+      "Preserve the 15% and 4% figures as Mawahedduddin case-specific.",
+      "State the Section 30(2) transition context in Filip Tiago."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Both are historical, case-specific holdings; do not merge into a current universal solatium rate."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000078",
+        "title": "Mawahedduddin And Ors. vs The Collector, Hyderabad on 23 December, 1983",
+        "court": "Andhra High Court",
+        "year": "1983",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1367219/"
+      },
+      {
+        "judgment_id": "judgment_004930",
+        "title": "Union Of India And Ors vs Filip Tiago De Gama Of Vedem Vasco ... on 30 November, 1989",
+        "court": "Supreme Court of India",
+        "year": "1989",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/689330/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000078_chunk_0045",
+        "judgment_id": "judgment_000078",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_004930_chunk_0029",
+        "judgment_id": "judgment_004930",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "text": "lands. The solatium is part of compensation and the compensation is intended to amend or recompensate the loss occasioned to the owner or injuri9es effected on the owner by exercise of eminent domain. We therefore, hold that the word 'compensation' under Section 8 (1) (e) encompasses within its ambit the payment of solatium under the given facts and circumstances of a case. The Arbitrator while awarding just compensation in considering the facts and circumstances is also competent to award solatium at the rate of 15%. The Act by necessary implication did not exclude the application of this principle of payment of solatium. Accordingly, we direct the Competent Authority on the facts of this case to pay solatium on the total amount of compensation at 15% awarded to the appellants as part of the compensation determing by the authorities below and the appellants are also entitled for payment of interest at 4% per annum on solatium as well."
+      },
+      {
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "text": "e Collector is made on 23 September 1984 and in the other on 25 September 1984. Under the terms of Sec- tion 30(2) the benefit of higher solatium is available to the first award and not to the second. Take another example; the proceedings of acquisition initiated, say, in the year 1960 in which award was made on 1 May 1982. Then the amended Section 23(2) shall apply and higher solatium is entitled. But in an acquisition initiated on 23 September 1984, and award made in the year 1989 the higher solatium is ruled out. This is the intrinsic illogicality if the award made after 24 September 1984, is not given higher solatium. Such a construction of Section 30(2) would be vulnerable to attack under Article 14 of the Constitution and it should be avoided. We, therefore, hold that benefit of higher solatium under section 23(2) should be available also to the present case."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify each statute/provision separately.",
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Identify each statute/provision separately.",
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Preserve the 15% and 4% figures as Mawahedduddin case-specific.",
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the Section 30(2) transition context in Filip Tiago.",
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "doc_url": "https://indiankanoon.org/doc/1367219/"
+      },
+      {
+        "judgment_id": "judgment_004930",
+        "chunk_id": "judgment_004930_chunk_0029",
+        "doc_url": "https://indiankanoon.org/doc/689330/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Historical statutory regimes and different provisions; human reviewer should confirm comparison framing."
+    ],
+    "generation_rationale": "Question and answer are constrained to exact text in both cited judgments; the comparison preserves differences in statutory context and attribution.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  }
+]

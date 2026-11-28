@@ -5,7 +5,13 @@ __pycache__/
 data/cache/
 data/raw/
 data/chroma_db/
+data/indexes/
 *.log
 .DS_Store
 data/processed/
 data/eval/eval_results.json
+.venv*/
+model_cache/
+data/eval/answer_eval_v2_*.json
+data/eval/retrieval_eval_v2_*.json
+data/eval/q9_only.json

@@ -734,3 +734,27 @@ class CitationIntegrityTests(unittest.TestCase):
         self.assertEqual(validation["unknown_source_ids"], [])
         self.assertEqual(faithfulness, 0.0)
         self.assertNotIn("legally_verified", validation)
+
+    def test_final_evaluation_evidence_is_opt_in_and_keeps_text_internal(self):
+        retrieved = self.chunk(
+            "judgment_1_chunk_0001", "Internal evidence passage", "https://court/a",
+        )
+        with (
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer [Source 1]"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            ordinary_result = rag_pipeline.rag_query(
+                "Question", SequenceRetriever([retrieved]),
+            )
+            evaluator_result = rag_pipeline.rag_query(
+                "Question", SequenceRetriever([retrieved]),
+                include_evaluation_context=True,
+            )
+
+        self.assertNotIn("_evaluation_context", ordinary_result)
+        context = evaluator_result["_evaluation_context"]
+        self.assertEqual(context["chunks"][0]["chunk_id"], "judgment_1_chunk_0001")
+        self.assertEqual(context["chunks"][0]["text"], "Internal evidence passage")
+        self.assertEqual(context["sources"][0]["source_id"], "1")
+        self.assertEqual(context["sources"][0]["judgment_id"], "judgment_1")

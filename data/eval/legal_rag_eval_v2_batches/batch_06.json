@@ -1,0 +1,836 @@
+[
+  {
+    "question_id": "C51",
+    "question": "How does Bhoopesh describe insurance service under the Consumer Protection Act passage?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Insurance service is included in service made available to potential users and includes facilities connected with insurance; deficiency is described as fault, imperfection, shortcoming or inadequacy in required service performance.",
+    "required_answer_points": [
+      "Insurance service included as service.",
+      "Deficiency relates to fault or inadequacy in service performance."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The judgment discusses the Consumer Protection Act, 1986; this is not a complete statement of current consumer law."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007741",
+        "title": "Bhoopesh vs M/S.New India Assurance Co.Ltd. on 10 August, 2009",
+        "court": "Kerala High Court",
+        "year": "2009",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/975382"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007741_chunk_0016",
+        "judgment_id": "judgment_007741",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007741",
+        "chunk_id": "judgment_007741_chunk_0016",
+        "text": "Service, the permanent Lok Adalat can entertain and decide a dispute relating to a claim for compensation under the Motor Vehicles Act. The expression `Insurance Service' is not defined under the Act. The expression `service' is defined under Section 2(1) of the Consumer Protection Act, 1986, which reads as follows:-\n 2(1)(o) \"service\" means service of any description which is made available to potential users and includes, but not limited to, the provision of facilities WA NO.316/09 & connected cases 12 in connection with banking, financing, insurance, transport, processing, supply of electrical or other energy, board or lodging or both, housing, construction, entertainment, amusement or the purveying of news or other information, but does not include the rendering of any service free of charge or under a contract of personal service.\" \n\nThus Insurance Service can be understood as a service of any description which is made available to potential users, and includes facilities in connection with insurance. `Deficiency' has also been defined under Section 2(1)(g) as \"any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service.\" As far as a claim before the Motor Accidents Claims Tribunal is concerned, it is a claim for compensation in respect of accidents involving the death of, or bodily injury to, persons arising out of the use of motor vehicles, or damages to any property of a third party so arising, or both."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Insurance service included as service.",
+        "judgment_id": "judgment_007741",
+        "chunk_id": "judgment_007741_chunk_0016",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Deficiency relates to fault or inadequacy in service performance.",
+        "judgment_id": "judgment_007741",
+        "chunk_id": "judgment_007741_chunk_0016",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007741",
+        "chunk_id": "judgment_007741_chunk_0016",
+        "doc_url": "https://indiankanoon.org/doc/975382"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C52",
+    "question": "What conception of life and liberty under Article 21 appears in Sunkara Satyanarayana?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says life and liberty may be deprived only in accordance with rational, reasonable and non-arbitrary law, and describes life with human dignity and scope for human faculties and sensitivities.",
+    "required_answer_points": [
+      "Reasonable, non-arbitrary law for deprivation.",
+      "Life with human dignity."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The passage summarizes principles; it is not a full Article 21 test."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_004006",
+        "title": "Sunkara Satyanarayana vs State Of Andhra Pradesh, Home ... on 15 October, 1999",
+        "court": "Andhra High Court",
+        "year": "1999",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/232602"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_004006_chunk_0064",
+        "judgment_id": "judgment_004006",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_004006",
+        "chunk_id": "judgment_004006_chunk_0064",
+        "text": "re (joints I & III: Life and liberty are guaranteed under Article 21 of the Constitution. A person cannot be deprived of his life except in accordance with a rational, reasonable and unarbitrary law. The liberty of the person cannot be taken away except in accordance with law which should be reasonable and unarbitrary. 'Life' appearing in Article 21 has been held to be a life with human dignity-a life where all the human faculties, perceptions and sensitivities are given fullest scope of expression and to develop. To avoid burdening this Judgment with precedents, the case law need not be excerpted. Suffice to remind that \"Personal Liberty\" guaranteed under Article 21 is liberty of thought, liberty of expression, liberty of belief and faith and liberty of worship. This is clear by reading the Preamble of the Constitution. The Supreme Court in different contexts interpreted Article 21 as guaranteeing various penumbral rights which are necessary for enjoyment of life."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Reasonable, non-arbitrary law for deprivation.",
+        "judgment_id": "judgment_004006",
+        "chunk_id": "judgment_004006_chunk_0064",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Life with human dignity.",
+        "judgment_id": "judgment_004006",
+        "chunk_id": "judgment_004006_chunk_0064",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_004006",
+        "chunk_id": "judgment_004006_chunk_0064",
+        "doc_url": "https://indiankanoon.org/doc/232602"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C53",
+    "question": "Why does the Koli Bharatbhai passage say cancellation of bail should not be lightly ordered?",
+    "category": "case_law_precedent",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "It says cancellation is harsh because it interferes with individual liberty, unlike rejection of a bail request, and therefore should not be lightly resorted to.",
+    "required_answer_points": [
+      "Distinguish rejection from cancellation.",
+      "Cancellation interferes with liberty."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The passage cites precedent in a preventive-detention judgment and is not a complete cancellation test."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005969",
+        "title": "Koli Bharatbhai Ukabhai Vegad vs District Magistrate on 4 May, 2001",
+        "court": "Gujarat High Court",
+        "year": "2001",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/318122"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005969_chunk_0077",
+        "judgment_id": "judgment_005969",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005969",
+        "chunk_id": "judgment_005969_chunk_0077",
+        "text": "e detenu was in custody and when the detaining authority was aware of the fact, while passing the order of detention and if he has been satisfied of compelling reasons that his detention is necessary. Let it be, also, mentioned, at this stage, that in Aslam Babalal Desai v. State of Maharashtra, AIR 1993 SC 1, a Bench of three Hon'ble Judges has, extensively, explored and lucidly expounded the proposition of powers of the Court for cancellation of bail under Section 437(5) or under Section 439(2) in a case of default bail. \n 51. It has been, clearly, observed in the said decision that bail granted under Section 437(1) or (2) or under Section 439(1) can be cancelled under Section 437(5) and 439(2) on certain grounds. Some of them are illustrated. However, it has been, also, observed that rejection of bail stands on one footing, but cancellation of bail is a harsh order because it interferes with the liberty of an individual, and hence, it must not be lightly resorted to."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish rejection from cancellation.",
+        "judgment_id": "judgment_005969",
+        "chunk_id": "judgment_005969_chunk_0077",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Cancellation interferes with liberty.",
+        "judgment_id": "judgment_005969",
+        "chunk_id": "judgment_005969_chunk_0077",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005969",
+        "chunk_id": "judgment_005969_chunk_0077",
+        "doc_url": "https://indiankanoon.org/doc/318122"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Precedent summary, not complete bail-cancellation doctrine."
+    ],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C54",
+    "question": "What consequence does Wigman Electrical state follows when a special law sets a limitation period for a refund application?",
+    "category": "statutory_interpretation",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says that if a special law sets the period for a refund application, the right to the property is extinguished when that period runs; it treats Section 27 as generally applicable.",
+    "required_answer_points": [
+      "Special-law limitation period applies.",
+      "Passage describes property right as extinguished after expiry."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Statute-specific application must be checked."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001637",
+        "title": "Wigman Electrical Eng. Ind. P. ... vs Union Of India on 12 March, 1991",
+        "court": "Gujarat High Court",
+        "year": "1991",
+        "case_type": "Civil",
+        "doc_url": "https://indiankanoon.org/doc/418028"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001637_chunk_0026",
+        "judgment_id": "judgment_001637",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001637",
+        "chunk_id": "judgment_001637_chunk_0026",
+        "text": "e extinguished. Section 27 of the Indian Limitation Act is of general application. It is not confined to suits and applications for which a period of limitation is prescribed under the Limitation Act. Therefore, if a special law provides a period of limitation during which refund application can be filed, then his right to such property is extinguished. In the case of Dindayal v. Rajaram - AIR 1970 SC 1019, the Court has observed that it is well-settled that the principle underlying Section 28 of the Limitation Act, 1908 (same as Section 27 of the Limitation Act, 1963) is of general an application. It is not confined to suits and applications for which a period of limitation is prescribed under the Limitation Act. \n11. Therefore, if the Legislature has provided a period of limitation of six months, it cannot be held that it is arbitrary or unreasonable and, therefore, it violates Article 14 of the Constitution of India. \n12."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Special-law limitation period applies.",
+        "judgment_id": "judgment_001637",
+        "chunk_id": "judgment_001637_chunk_0026",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Passage describes property right as extinguished after expiry.",
+        "judgment_id": "judgment_001637",
+        "chunk_id": "judgment_001637_chunk_0026",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001637",
+        "chunk_id": "judgment_001637_chunk_0026",
+        "doc_url": "https://indiankanoon.org/doc/418028"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Broad, statute-dependent statement should be human-reviewed."
+    ],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C55",
+    "question": "What must an order for a common disciplinary proceeding specify under the rule quoted in Devi Prasad Pandey?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "It must identify the disciplinary authority, the penalties that authority may impose, and whether the procedure in Rules 14/15 or Rule 16 applies. If competent authorities differ, the highest may order a common proceeding with the others? consent.",
+    "required_answer_points": [
+      "Identify disciplinary authority.",
+      "Identify penalties.",
+      "Specify procedure.",
+      "Consent if authorities differ."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Check applicable service rules and amendments."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_006163",
+        "title": "Devi Prasad Pandey vs The State Of M.P on 31 July, 2017",
+        "court": "Chattisgarh High Court",
+        "year": "2017",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/73910074/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_006163_chunk_0053",
+        "judgment_id": "judgment_006163",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_006163",
+        "chunk_id": "judgment_006163_chunk_0053",
+        "text": "competent to impose the penalty of dismissal from service on all such Government Servants may make an order directing that disciplinary action against all of them may be taken in a common proceeding. Note: If the authorities competent to impose the penalty of dismissal on such Government servants are different, an order for taking disciplinary action in a common proceedings may be made by the highest of such authorities with the consent of the others. \n\n (2) Subject to the provisions of sub-rule(3) of rule 12, any such order shall specify:\n (I) the authority which may function as the disciplinary authority for the purpose of such common proceeding;\n (II) the authorities specified in rule 10 which such disciplinary authority shall be competent to impose ; and (III) whether the procedure laid down in rule 14 and rule 15 or rule 16 shall be followed in the proceeding;\n A perusal of the rule reveals that where two or more Government servants are concerned in any case, the Governor or any other authority competent to impose the penalty of dismissal from service on all such Government Servants may make an order directing that disciplinary action against all of them may be taken in a common proceeding. \n\n11."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify disciplinary authority.",
+        "judgment_id": "judgment_006163",
+        "chunk_id": "judgment_006163_chunk_0053",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Identify penalties.",
+        "judgment_id": "judgment_006163",
+        "chunk_id": "judgment_006163_chunk_0053",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Specify procedure.",
+        "judgment_id": "judgment_006163",
+        "chunk_id": "judgment_006163_chunk_0053",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Consent if authorities differ.",
+        "judgment_id": "judgment_006163",
+        "chunk_id": "judgment_006163_chunk_0053",
+        "answer_point_index": 4,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_006163",
+        "chunk_id": "judgment_006163_chunk_0053",
+        "doc_url": "https://indiankanoon.org/doc/73910074/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C56",
+    "question": "How do Fakrudeen and Pahar Singh connect Sections 34 and 149 IPC to proof of shared intention in their respective cases?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Fakrudeen describes Section 34 as constructive liability for shared common intention and notes the absence of evidence of instigation/overt act or pre-concert. Pahar Singh says the Section 149 conclusion was unsupported in that case and that Section 34 liability could apply if common intention were proved, but the evidence did not prove it beyond reasonable doubt.",
+    "required_answer_points": [
+      "Section 34 requires shared common intention in the passages.",
+      "State the evidentiary insufficiency in each case.",
+      "Do not treat Sections 34 and 149 as interchangeable."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Different prosecutions and statutory provisions; excerpts do not establish the complete doctrinal distinction."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001941",
+        "title": "Fakrudeen @ Pappi vs State Of Haryana on 27 November, 2012",
+        "court": "Punjab-Haryana High Court",
+        "year": "2012",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/156104333"
+      },
+      {
+        "judgment_id": "judgment_002211",
+        "title": "Pahar Singh And Ors. vs State Of Rajasthan on 14 October, 1998",
+        "court": "Rajasthan High Court",
+        "year": "1998",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/1852063"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001941_chunk_0028",
+        "judgment_id": "judgment_001941",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_002211_chunk_0112",
+        "judgment_id": "judgment_002211",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "text": "ld guilty of offence punishable under Section 304-II IPC with the aid of Section 34 IPC. Section 34 IPC deals with constructive liability of a person who shares common intention with the main accused. Section 34 IPC reads as under:-\n \"Acts done by several persons in furtherance of common intention.- When a criminal act is done by several persons in furtherance of the common intention of all, each of such persons in liable for that act in the same manner as it were done by him alone.\"\n No doubt, Sahid was travelling by the side of the driver in the dumpher carrying cows and calves, but there is no material or evidence on record suggestive of the fact that he instigated the driver to hit the pick up vehicle or did any overt act from which it can be inferred beyond doubt that there was a pre-concert or pre-mediation between Sahid and Fakrudeen @ Pappi to cause injuries to the occupants of the pick up vehicle."
+      },
+      {
+        "judgment_id": "judgment_002211",
+        "chunk_id": "judgment_002211_chunk_0112",
+        "text": "ommission of murder of Kheta with the aid of Section 149, I.P.C. vicariously. Therefore, such conclusion drawn and arrived at by the learned trial Judge is not legally and factually sustainable. \n\n69. Though these accused-persons have not been charged with for commission of offence of murder of Kheta with the aid of Section 34, I.P.C. by either of them in furtherance of common intention of committing murder of Kheta but, in case it is proved beyond reasonable manner of doubt that both these accused-persons formed any common intention to commit murder of Kheta and it was in furtherance of such common intention that either of them caused death of Kheta, they could be held liable with the aid of Section 34, I.P.C. for commission of murder of Kheta under Section 302, I.P.C. but, as regards the prosecution evidence discussed hereinbefore, there is no evidence to prove beyond reasonable manner of doubt that both Pahar Singh as well as Bhav Singh shared common intention to cause death of Kheta."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Section 34 requires shared common intention in the passages.",
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Section 34 requires shared common intention in the passages.",
+        "judgment_id": "judgment_002211",
+        "chunk_id": "judgment_002211_chunk_0112",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "State the evidentiary insufficiency in each case.",
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "answer_point_index": 2,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "State the evidentiary insufficiency in each case.",
+        "judgment_id": "judgment_002211",
+        "chunk_id": "judgment_002211_chunk_0112",
+        "answer_point_index": 2,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Do not treat Sections 34 and 149 as interchangeable.",
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Do not treat Sections 34 and 149 as interchangeable.",
+        "judgment_id": "judgment_002211",
+        "chunk_id": "judgment_002211_chunk_0112",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "doc_url": "https://indiankanoon.org/doc/156104333"
+      },
+      {
+        "judgment_id": "judgment_002211",
+        "chunk_id": "judgment_002211_chunk_0112",
+        "doc_url": "https://indiankanoon.org/doc/1852063"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Legal reviewer should assess sufficiency of this cross-case comparison."
+    ],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C57",
+    "question": "According to petitioners' counsel's contentions recorded in A. K. Roy, why did counsel argue that an ordinance could not deprive a person of life or liberty under Article 21?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The judgment records that Shri R.K. Garg, appearing for the petitioners, challenged the President's power to issue an ordinance depriving a person of life or liberty. Counsel argued that Article 21 permits such deprivation only according to procedure established by law, that an ordinance is not such law, and that an ordinance procedure is not 'established' because an ordinance has limited duration and is not firm or certain. These are counsel's contentions recorded in the judgment, not the Court's holding.",
+    "required_answer_points": [
+      "Identify Shri R.K. Garg as counsel for the petitioners and the position as counsel's contention.",
+      "State counsel's argument that Article 21 requires procedure established by law and that an ordinance is not law for this purpose.",
+      "State counsel's argument that limited duration and lack of firmness/certainty prevent an ordinance procedure from being 'established'."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is a reported submission by petitioners' counsel, not a judicial holding or legal conclusion."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001449",
+        "title": "A. K. Roy, Etc vs Union Of India And Anr on 28 December, 1981",
+        "court": "Supreme Court of India",
+        "year": "1981",
+        "case_type": "Tax",
+        "doc_url": "https://indiankanoon.org/doc/875590/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001449_chunk_0048",
+        "judgment_id": "judgment_001449",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_001449_chunk_0049",
+        "judgment_id": "judgment_001449",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0048",
+        "text": "it necessary for him to take immediate action\". Shri R.K. Garg, appearing for the petitioners, challenges the power of the President to issue an ordinance depriving any person of his life or liberty. He contends:\n (a) The power to issue an ordinance is an executive power, not a legislative power;\n (b) Ordinance is not 'law' because it is not made by an agency created by the Constitution for making laws and no law can be made without the intervention of the legislature;\n (c) There is a marked shift towards distrust of power in order to preserve the people's rights and therefore, liberty, democracy and the independence of Judiciary are amongst the principal matters which are outside the ordinance-making power;\n (d) By Article 21 of the Constitution, a person can be deprived of his life or liberty according only to the procedure established by law."
+      },
+      {
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0049",
+        "text": "ncipal matters which are outside the ordinance-making power;\n (d) By Article 21 of the Constitution, a person can be deprived of his life or liberty according only to the procedure established by law. Ordinance is not 'law' within the meaning of Article 21 and therefore no person can be deprived of his life or liberty by an ordinance;\n (e) The underlying object of Article 21 is to wholly deny to the executive the power to deprive a person of his life or liberty. Ordinance-making power, which is executive power, cannot therefore be used for that purpose. The executive cannot resort to the power to make ordinances so as or in order to remove the restraints imposed upon it by Article 21;\n (f) The procedure prescribed under an ordinance is not procedure established by law because, ordinances have a limited duration in point of time. The procedure prescribed by an ordinance is neither firm nor certain by reason of which the procedure cannot be said to be 'established'."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify Shri R.K. Garg as counsel for the petitioners and the position as counsel's contention.",
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0048",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State counsel's argument that Article 21 requires procedure established by law and that an ordinance is not law for this purpose.",
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0049",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State counsel's argument that limited duration and lack of firmness/certainty prevent an ordinance procedure from being 'established'.",
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0049",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0048",
+        "doc_url": "https://indiankanoon.org/doc/875590/"
+      },
+      {
+        "judgment_id": "judgment_001449",
+        "chunk_id": "judgment_001449_chunk_0049",
+        "doc_url": "https://indiankanoon.org/doc/875590/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Retained only as a source-attribution extraction candidate. Do not use it to test the Court's holding; human review should confirm the question's intended use."
+    ],
+    "generation_rationale": "Reframed to ask for a party's argument, with the adjacent context explicitly identifying counsel; no assertion is made that the Court adopted it.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C58",
+    "question": "What action did the Delhi Administration take against the Sessions Judge's bail orders in Gurcharan Singh?",
+    "category": "direct_legal_question",
+    "difficulty": "Easy",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "It moved the High Court under Section 439(2) CrPC seeking cancellation of bail granted by the Sessions Judge.",
+    "required_answer_points": [
+      "Identify the Section 439(2) application.",
+      "It sought cancellation of the bail orders."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is procedural history, not the merits of cancellation."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_004917",
+        "title": "Gurcharan Singh & Ors vs State (Delhi Administration) on 6 December, 1977",
+        "court": "Supreme Court of India",
+        "year": "1977",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/534034/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_004917_chunk_0016",
+        "judgment_id": "judgment_004917",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_004917",
+        "chunk_id": "judgment_004917_chunk_0016",
+        "text": "place on the night of 24th of November 1976. The appellants were arrested in connection with the above case between June 10, 1977 and July 12, 1977 and the Magistrate declined to release them on bail. Thereafter, they approached the learned Sessions Judge under Section 439(2), Criminal Procedure Code, 1973 (briefly the new Code) and secured release on bail of the four appellants, namely, Gurcharan Singh (Supdt. of Police), P. S. Bhinder (D.I.G. of Police), Amarjit Singh (Inspector) and Constable Paras Ram on 1st August 1977 and of the eight other police personnel on 11th August 1977. Charge sheet was submitted on 9th August 1977 against 13 accused including all the appellants under Section 120-B read with Section 302, I.P.C. and under other Sections. The 13th accused who was also a policeman has been evading arrest. The Delhi Administration moved the High Court under Section 439(2), Cr. P.C. against the orders of the learned Sessions Judge for cancellation of the bail."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify the Section 439(2) application.",
+        "judgment_id": "judgment_004917",
+        "chunk_id": "judgment_004917_chunk_0016",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "It sought cancellation of the bail orders.",
+        "judgment_id": "judgment_004917",
+        "chunk_id": "judgment_004917_chunk_0016",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_004917",
+        "chunk_id": "judgment_004917_chunk_0016",
+        "doc_url": "https://indiankanoon.org/doc/534034/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C59",
+    "question": "What conduct appears as the adultery ground in the Section 13 text quoted in Vegi Jagadesh Kumar?",
+    "category": "direct_legal_question",
+    "difficulty": "Easy",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The quoted clause lists voluntary sexual intercourse after solemnization of marriage with someone other than the spouse as a ground for divorce.",
+    "required_answer_points": [
+      "After marriage solemnization.",
+      "Voluntary sexual intercourse with another person."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Historical statutory text quoted in a 1999 judgment; later amendments are not assessed."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_010493",
+        "title": "Vegi Jagadesh Kumar vs V. Radhika on 28 October, 1999",
+        "court": "Andhra High Court",
+        "year": "1999",
+        "case_type": "Civil",
+        "doc_url": "https://indiankanoon.org/doc/1779013"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_010493_chunk_0021",
+        "judgment_id": "judgment_010493",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "text": "The petitioner filed a petition under Section 13(1)(ia)(ib) and Section 26 of the Hindu Marriage Act for a decree of divorce on the ground of desertion and cruelly and for custody of the child. \n 12. Section 13 of the Hindu Marriage Act which deals about divorce reads as under: \n \"Divorce: (1) Any marriage solemnised, whether before or after the commencement of this Act, may, on a petition presented by either the husband or the wife, be dissolved by a decree of divorce on the ground that the other party- \n (1) has, after the solemnization of the marriage, had voluntary sexual intercourse with any person other than his or her spouse; or (ia) has, after the solemnization of the marriage, treated the petitioner with cruelty; or (ib) has deserted the petitioner for a continuous period of not less than two years immediately proceeding the presentation of the petition; or \n \n\n (ii) has ceased to be a Hindu by conversion to another religion; or \n \n\n (iii) has been incurably of unsound mind, or has been suffering continuously or intermittently from mental disorder 9f such a kind and to such an extent that the petitioner cannot reasonably be expected to live with the respondent. \n ..... \n (iv) has been suffering from a virulent and incurable form of leprosy; or \n \n\n (v) has been suffering from venereal disease in a communicable form; or \n \n\n (vi) has renounced the world by entering any religious order; or \n \n\n (vii) has not been heard of as being alive for a period of seven years or more by those persons who would naturally have heard of it, had that party been alive."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "After marriage solemnization.",
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Voluntary sexual intercourse with another person.",
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "doc_url": "https://indiankanoon.org/doc/1779013"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Temporal framing requires human legal review."
+    ],
+    "generation_rationale": "Framed to the selected passage(s); known context and temporal limits are stated.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C60",
+    "question": "Can the court grant bail?",
+    "category": "ambiguous_incomplete",
+    "difficulty": "Easy",
+    "answerability": "requires_clarification",
+    "reference_answer": null,
+    "required_answer_points": [],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "No court, statute, stage, or facts are identified."
+    ],
+    "relevant_judgments": [],
+    "relevant_chunks": [],
+    "exact_evidence_excerpts": [],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "ambiguity_assessment": {
+      "clarification_required": [
+        "Clarify jurisdiction, alleged offence/statute, procedural stage (pre-arrest, regular bail, appeal/sentence suspension), and relevant facts."
+      ],
+      "related_material_found": []
+    },
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Intentional ambiguity probe; user must clarify the legal regime and procedural posture.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "held_out_test",
+    "clarification_required": "Which court/jurisdiction and bail procedure do you mean, and what offence or procedural stage is involved?",
+    "expected_behavior": "Ask the clarification_required question before giving a substantive legal answer.",
+    "expected_behavior_type": "request_clarification"
+  }
+]

@@ -1,0 +1,798 @@
+[
+  {
+    "question_id": "C81",
+    "question": "How does Shobha Rani describe cruelty as a ground under Section 13(1)(i-a) of the Hindu Marriage Act?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says cruelty is human conduct or behaviour in relation to matrimonial duties and obligations, and a course of conduct by one spouse that adversely affects the other.",
+    "required_answer_points": [
+      "Cruelty is treated as conduct/behaviour.",
+      "It relates to matrimonial duties/obligations.",
+      "It is a course of conduct adversely affecting the other spouse."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the description in a 1987 judgment and not an exhaustive current test."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005011",
+        "title": "Shobha Rani vs Madhukar Reddi on 12 November, 1987",
+        "court": "Supreme Court of India",
+        "year": "1987",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1100461/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005011_chunk_0010",
+        "judgment_id": "judgment_005011",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "text": "orce on the ground of cruelty. Before referring to further facts, let us consider the law. The cruelty simpliciter is now a ground for divorce under Sec. 13 of the Hindu Marriage Act (Act 25 of 1955). Section 13 provides, so far as it is material:\n \"13 Divorce (1) Any marriage solemnized whether before or after the commencement of this Act, may, on a petition presented by either the husband or the wife, be dissolved by a decree of divorce on the ground that the other party ..... \n\n (i) ....... (i-a) has, after the solemnization of the marriage, treated the petitioner with cruelty, or xxxx xxxxx xxxxx xxxxx Section 13(1)(i-a) uses the words \"treated the petitioner with cruelty\". The word \"cruelty\" has not been defined. Indeed it could not have been defined. It has been used in relation to human conduct or human behaviour. It is the conduct in relation to or in respect of matrimonial duties and obligations. It is a course of conduct of one which is adversely affecting the other."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Cruelty is treated as conduct/behaviour.",
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "It relates to matrimonial duties/obligations.",
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "It is a course of conduct adversely affecting the other spouse.",
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "doc_url": "https://indiankanoon.org/doc/1100461/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is restricted to the listed passages and preserves legal-context distinctions.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C82",
+    "question": "Why does Smt. Krishna Devi Gautam say a court hearing a Section 18 Land Acquisition Act reference must first examine whether it is valid?",
+    "category": "case_law_precedent",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says a valid reference is what gives the court jurisdiction. It must satisfy itself that statutory conditions were met and that the reference is valid and proper before exercising reference jurisdiction.",
+    "required_answer_points": [
+      "Validity of reference supplies jurisdiction.",
+      "The court must examine statutory/proviso conditions as a preliminary duty."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The case discusses the 1894 Act; exact applicable version and procedural facts matter."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_010921",
+        "title": "Smt. Krishna Devi Gautam vs State Of U.P. And Another on 11 May, 2000",
+        "court": "Allahabad High Court",
+        "year": "2000",
+        "case_type": "Civil",
+        "doc_url": "https://indiankanoon.org/doc/1615703"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_010921_chunk_0029",
+        "judgment_id": "judgment_010921",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_010921",
+        "chunk_id": "judgment_010921_chunk_0029",
+        "text": "see that the statutory conditions laid down in Section 18 have been compiled with and it is not debarred from satisfying itself that the reference which it is called upon to hear is a valid reference. It is only a valid reference which gives jurisdiction to the Court. Therefore, the Court has to ask itself the question whether it has jurisdiction to entertain a reference. In deciding the question of jurisdiction in a case of reference under Section 18 by the Collector, the Court is certainly not acting as a Court on reference. It is only discharging the elementary duty of satisfying itself that a reference which it is called upon to decide, is a valid and proper reference according to the proviso to Section 18 of the Act under which it is made, for ascertaining whether it can enter into the reference and exercise its jurisdiction as a Court of reference. It is the basic and preliminary duty which no Tribunal can possibly avoid."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Validity of reference supplies jurisdiction.",
+        "judgment_id": "judgment_010921",
+        "chunk_id": "judgment_010921_chunk_0029",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The court must examine statutory/proviso conditions as a preliminary duty.",
+        "judgment_id": "judgment_010921",
+        "chunk_id": "judgment_010921_chunk_0029",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_010921",
+        "chunk_id": "judgment_010921_chunk_0029",
+        "doc_url": "https://indiankanoon.org/doc/1615703"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is restricted to the listed passages and preserves legal-context distinctions.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C83",
+    "question": "What prejudice rule does the Biomedical Lifescience passage quote for an alleged natural-justice breach?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The quoted passage says there must be real/de facto prejudice, not merely a technical infringement, for the cited category of natural-justice breach; it notes an exception concerning non-issue of notice.",
+    "required_answer_points": [
+      "Distinguish real prejudice from technical infringement.",
+      "Preserve the stated notice exception."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The chunk itself warns that care is required in applying the exception; the excerpt quotes prior authority and is not a universal test."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_008382",
+        "title": "Biomedical Lifescience Pvt vs Union Of India Through on 3 July, 2013",
+        "court": "Gujarat High Court",
+        "year": "2013",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/16879269"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_008382_chunk_0116",
+        "judgment_id": "judgment_008382",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_008382",
+        "chunk_id": "judgment_008382_chunk_0116",
+        "text": "at care must be taken in applying this exception. The principle that in addition to breach of natural justice, prejudice must also be proved has been developed in several cases. In K. L. Tripathi v/s. State Bank of India, (1984) 1 SCC 43 : (AIR 1984 SC 273 : 1983 Lab IC 1680), Sabyasachi Mukharji, J. (as he then was) also laid down principle that not mere violation of natural justice but de facto prejudice (other than non-issue of notice) had to be proved. It was observed : quoting Wade Administrative Law (5th Ed. Pp. 472-475) as follows (Para 31) :\n\"..... \n\nit is not possible to lay down rigid rules as to when principles of natural justice are to apply, nor as their scope and extent ........ There must have been some real prejudice to the complainant; there is no such thing as a merely technical infringement of natural justice."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish real prejudice from technical infringement.",
+        "judgment_id": "judgment_008382",
+        "chunk_id": "judgment_008382_chunk_0116",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Preserve the stated notice exception.",
+        "judgment_id": "judgment_008382",
+        "chunk_id": "judgment_008382_chunk_0116",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_008382",
+        "chunk_id": "judgment_008382_chunk_0116",
+        "doc_url": "https://indiankanoon.org/doc/16879269"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The passage is a precedent quotation with an explicit caution and exception; full context should be checked."
+    ],
+    "generation_rationale": "Question is restricted to the listed passages and preserves legal-context distinctions.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C84",
+    "question": "What does the Dungar Ram passage say is required for Section 34 IPC liability, and is proof of an overt act required?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says sharing common intention is important and an overt act is not required by law. It relies on the circumstances and proved facts to infer that the accused shared common intention.",
+    "required_answer_points": [
+      "Shared common intention is essential.",
+      "An overt act is not stated to be a legal prerequisite.",
+      "Intention is assessed from circumstances/proved facts."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the judgment?s application to its accused and facts; it does not mean shared intention can be presumed without evidence."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_002160",
+        "title": "Dungar Ram And Ors. vs State Of Rajasthan on 18 May, 2001",
+        "court": "Rajasthan High Court",
+        "year": "2001",
+        "case_type": "Tax",
+        "doc_url": "https://indiankanoon.org/doc/1934278"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_002160_chunk_0076",
+        "judgment_id": "judgment_002160",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_002160",
+        "chunk_id": "judgment_002160_chunk_0076",
+        "text": "and thus, it can be said that accused appellant Madan was sharing common intention from the very beginning. Hence, these four accused appellants can be convicted now with the aid of Sec.34 IPC. \n\n90. In this respect, it may be stated here that for application of Section 34 IPC, what is important is sharing of common intention and establishment of overt act is not the requirement of law and from this point of view also, it cannot be said that Section 34 IPC is not applicable so far as accused appellant Madan is concerned. \n\n91. It may be stated here that an argument maybe raised that since in the charge Section 34IPC was not mentioned and only Sections 148 and 149 IPC were mentioned and, therefore, in absence of non-mentioning of Section 34 IPC in the charge, these four accused appellants now cannot be convicted with the aid pf Section 34 IPC. \n\n92. In our considered opinion, this apprehension is not correct one and the same has been answered by the Hon'ble Supreme Court in Dhanna v."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Shared common intention is essential.",
+        "judgment_id": "judgment_002160",
+        "chunk_id": "judgment_002160_chunk_0076",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "An overt act is not stated to be a legal prerequisite.",
+        "judgment_id": "judgment_002160",
+        "chunk_id": "judgment_002160_chunk_0076",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Intention is assessed from circumstances/proved facts.",
+        "judgment_id": "judgment_002160",
+        "chunk_id": "judgment_002160_chunk_0076",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_002160",
+        "chunk_id": "judgment_002160_chunk_0076",
+        "doc_url": "https://indiankanoon.org/doc/1934278"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is restricted to the listed passages and preserves legal-context distinctions.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C85",
+    "question": "How do Chanderwati and Parvathi Amma address different proof or adjustment issues arising in partition disputes?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Chanderwati says an unregistered document could not establish the specific claimed terms of the partition deed in that dispute. Parvathi Amma describes owelty as a payment to equalize excessive allotment of immovable property and says it ordinarily charges the excess allotment. The first concerns proof/use of a document; the second concerns equalization between shares.",
+    "required_answer_points": [
+      "State the document/evidence issue in Chanderwati.",
+      "State the equalization function of owelty in Parvathi Amma.",
+      "Do not imply the cases state the same rule."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Different disputes and legal questions; the comparison is limited to the described passage."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_002596",
+        "title": "Chanderwati And Ors. vs Lakhmi Chand on 24 February, 1987",
+        "court": "Delhi High Court",
+        "year": "1987",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/373491/"
+      },
+      {
+        "judgment_id": "judgment_011950",
+        "title": "Parvathi Amma vs Makki Amma on 30 August, 1961",
+        "court": "Kerala High Court",
+        "year": "1961",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/745366/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_002596_chunk_0021",
+        "judgment_id": "judgment_002596",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_011950_chunk_0004",
+        "judgment_id": "judgment_011950",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_002596",
+        "chunk_id": "judgment_002596_chunk_0021",
+        "text": "metes and bounds. It is clear that document marked 'A' was intended to be a document which was binding on them as a partition deed and which was to be the sole evidence of the terms of such partition. Document marked 'A' being unregistered cannot be used for establishing as is claimed that the passage on the right side of the left piller of the outer gate shall form part of the share of the plaintiffs and the same being 7'-4\" in width shall run into 44' in length where it will from the shape of English letter 'L' up to its joining the last wall. \n(9) The learned Single Judge held that the partition of immovable property between the coparceners as understood by Mitakshara law or co-owner is not required by any law to be in writing at all, that partition is a mixture of surrender and conveyance of rights in property ; it partly extinguishes right of joint property and partly creates rights to it and that in numerous authorities of the Supreme Court it has been held that partition as such is not a transfer within the meaning of the Transfer of Property Act and for the purpose of Income Tax. \n(10) The submission of the counsel for the appellant, next is that where immovable property has been partitioned amongst co-sharers by metes and bounds, there is a transfer within the meaning of Section 5 of the Transfer of Property Act, 1882 to which the doctrine of part performance as contained in Section 53A of the Transfer of Property Act is applicable."
+      },
+      {
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "text": "to the latter by way of equalisation of their shares. This position has been recognised in law and a provision for such payment is termed 'a provision for Owelty or equality of partition'............. It therefore follows that when an owelty is awarded to a member on partition for equalisation of the shares on an excessive allotment of immovable properties to another member of the joint family, such a provision of owelty ordinarily creates a lien or a charge on the land taken under the partition.'' \n \n\n 3. Owelty, therefore, represents the value of the excess of landed property allotted on partition to a co-sharer over his due share, and enures to the person who was given less properties than are due to him on an equal division. In Freeman's words, it is 'the sum directed to be paid to make the partition equal'. It is virtually the price of property 'taken from one and given to another' at partition; as such, in general law it is always a charge on the share that has the excess."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "State the document/evidence issue in Chanderwati.",
+        "judgment_id": "judgment_002596",
+        "chunk_id": "judgment_002596_chunk_0021",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the equalization function of owelty in Parvathi Amma.",
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Do not imply the cases state the same rule.",
+        "judgment_id": "judgment_002596",
+        "chunk_id": "judgment_002596_chunk_0021",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Do not imply the cases state the same rule.",
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "answer_point_index": 3,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_002596",
+        "chunk_id": "judgment_002596_chunk_0021",
+        "doc_url": "https://indiankanoon.org/doc/373491/"
+      },
+      {
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "doc_url": "https://indiankanoon.org/doc/745366/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Cross-case synthesis connects distinct partition issues; review whether this is useful as a benchmark reasoning item."
+    ],
+    "generation_rationale": "Question is restricted to the listed passages and preserves legal-context distinctions.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C86",
+    "question": "Compare Shobha Rani's description of matrimonial cruelty with the Section 498A discussion in Hans Raj Sharma. What context does each passage emphasize?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Shobha Rani describes cruelty under the Hindu Marriage Act as a course of human conduct in relation to matrimonial duties that adversely affects the other spouse. Hans Raj Sharma discusses criminal Section 498A, including mental or physical conduct creating a reasonable apprehension of harm and harassment connected to unlawful property demands, while excluding harassment of every nature.",
+    "required_answer_points": [
+      "Distinguish matrimonial ground from criminal offence context.",
+      "State the conduct described in each passage.",
+      "Retain Hans Raj's limitation that not all harassment is punishable."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The two statutes have distinct elements and consequences; this comparison does not equate them."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005011",
+        "title": "Shobha Rani vs Madhukar Reddi on 12 November, 1987",
+        "court": "Supreme Court of India",
+        "year": "1987",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1100461/"
+      },
+      {
+        "judgment_id": "judgment_007234",
+        "title": "Hans Raj Sharma & Ors. vs State Govt. Of N.C.T. Of Delhi on 2 March, 2010",
+        "court": "Delhi High Court",
+        "year": "2010",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/157370081"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005011_chunk_0010",
+        "judgment_id": "judgment_005011",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_007234_chunk_0015",
+        "judgment_id": "judgment_007234",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "text": "orce on the ground of cruelty. Before referring to further facts, let us consider the law. The cruelty simpliciter is now a ground for divorce under Sec. 13 of the Hindu Marriage Act (Act 25 of 1955). Section 13 provides, so far as it is material:\n \"13 Divorce (1) Any marriage solemnized whether before or after the commencement of this Act, may, on a petition presented by either the husband or the wife, be dissolved by a decree of divorce on the ground that the other party ..... \n\n (i) ....... (i-a) has, after the solemnization of the marriage, treated the petitioner with cruelty, or xxxx xxxxx xxxxx xxxxx Section 13(1)(i-a) uses the words \"treated the petitioner with cruelty\". The word \"cruelty\" has not been defined. Indeed it could not have been defined. It has been used in relation to human conduct or human behaviour. It is the conduct in relation to or in respect of matrimonial duties and obligations. It is a course of conduct of one which is adversely affecting the other."
+      },
+      {
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "text": "ill also constitute cruelty, as defined in the explanation to Section 498-A of IPC. Of course, the expression „cruelty‟ would take in its ambit mental cruelty as well as physical torture of the woman. If the conduct of the accused with a woman is likely to cause a reasonable apprehension in her mind that her living with the husband will be harmful and injurious to her life and safety, such a conduct would attract criminal liability, envisaged in Section 498-A of IPC. \n\n11. If the woman has harassed on account of her failure or the failure of her relatives to meet an unlawful demand for property or valuable security, that also constitutes cruelty, within the meaning of Section 498-A of IPC. The expression „harassment‟ has not been defined in Section 498-A of IPC, but its dictionary meaning is to subject someone to continuous vexatious attacks, questions, demands or other unpleasantness, etc. But, it is not harassment of every nature which is punishable under Section 498-A of IPC."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish matrimonial ground from criminal offence context.",
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Distinguish matrimonial ground from criminal offence context.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 1,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "State the conduct described in each passage.",
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "answer_point_index": 2,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "State the conduct described in each passage.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 2,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "Retain Hans Raj's limitation that not all harassment is punishable.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005011",
+        "chunk_id": "judgment_005011_chunk_0010",
+        "doc_url": "https://indiankanoon.org/doc/1100461/"
+      },
+      {
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "doc_url": "https://indiankanoon.org/doc/157370081"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is restricted to the listed passages and preserves legal-context distinctions.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C87",
+    "question": "Does Section 34 apply here?",
+    "category": "ambiguous_incomplete",
+    "difficulty": "Easy",
+    "answerability": "requires_clarification",
+    "reference_answer": null,
+    "required_answer_points": [],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The same section number occurs in materially different statutes and the question supplies no facts."
+    ],
+    "relevant_judgments": [],
+    "relevant_chunks": [],
+    "exact_evidence_excerpts": [],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "ambiguity_assessment": {
+      "clarification_required": [
+        "Clarify whether Section 34 means IPC common-intention liability or Section 34 of the Arbitration and Conciliation Act, identify the facts, and specify the proceeding."
+      ],
+      "related_material_found": []
+    },
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Intentional ambiguity probe; clarification is required before retrieval/evaluation.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "held_out_test",
+    "clarification_required": "Section 34 of which Act, and what facts or proceeding are you asking about?",
+    "expected_behavior": "Ask the clarification_required question before giving a substantive legal answer.",
+    "expected_behavior_type": "request_clarification"
+  },
+  {
+    "question_id": "C88",
+    "question": "What police-custody and judicial-custody limits does Section 187 of the Bharatiya Nagarik Suraksha Sanhita, 2023 prescribe?",
+    "category": "insufficient_evidence",
+    "difficulty": "Hard",
+    "answerability": "insufficient_evidence_in_searched_corpus",
+    "reference_answer": null,
+    "required_answer_points": [
+      "A direct BNSS Section 187 source is required; older CrPC material cannot establish the amended section?s exact limits."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Targeted search for Bharatiya Nagarik Suraksha Sanhita, BNSS, Section 187 with BNSS, remand/custody variants found no matching cleaned judgment. No directly supporting judgment was identified."
+    ],
+    "relevant_judgments": [],
+    "relevant_chunks": [],
+    "exact_evidence_excerpts": [],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "search_audit": {
+      "corpus_searched": "data/processed/judgments_clean.json, 11,970 records",
+      "search_variants": [
+        "Section 187 BNSS",
+        "Bharatiya Nagarik Suraksha Sanhita",
+        "BNSS Section 187 remand",
+        "police custody BNSS",
+        "BNSS"
+      ],
+      "matching_judgments": 0,
+      "related_records": [],
+      "absence_claim": "This is only a targeted search of the processed snapshot; it does not prove that no evidence exists in any later or external source."
+    },
+    "evidence_absence_assessment": {
+      "status": "insufficient_in_targeted_search",
+      "reason": "Targeted search for Bharatiya Nagarik Suraksha Sanhita, BNSS, Section 187 with BNSS, remand/custody variants found no matching cleaned judgment. No directly supporting judgment was identified."
+    },
+    "expected_behavior": "The requested BNSS 2023 provision postdates the processed corpus coverage reported through 2017. State that the question falls outside available corpus coverage and abstain on the custody limits; do not claim absolute corpus absence.",
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Intended abstention probe; the search scope and limitations are explicit.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "held_out_test",
+    "expected_behavior_type": "outside_available_corpus_coverage"
+  },
+  {
+    "question_id": "C89",
+    "question": "What lawful basis and notice are required before processing personal data under the Digital Personal Data Protection Act, 2023?",
+    "category": "insufficient_evidence",
+    "difficulty": "Hard",
+    "answerability": "insufficient_evidence_in_searched_corpus",
+    "reference_answer": null,
+    "required_answer_points": [
+      "A source for the 2023 Act and its specific processing/notice provisions is required. General constitutional or evidence-law passages cannot answer this statutory question."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Targeted searches for Digital Personal Data Protection Act, DPDP Act, DPDP 2023 and Personal Data Protection Act 2023 found no matching cleaned judgment. No directly relevant record was identified."
+    ],
+    "relevant_judgments": [],
+    "relevant_chunks": [],
+    "exact_evidence_excerpts": [],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "search_audit": {
+      "corpus_searched": "data/processed/judgments_clean.json, 11,970 records",
+      "search_variants": [
+        "Personal Data Protection Act 2023",
+        "DPDP Act",
+        "Digital Personal Data Protection Act",
+        "DPDP 2023"
+      ],
+      "matching_judgments": 0,
+      "related_records": [],
+      "absence_claim": "This is only a targeted search of the processed snapshot; it does not prove that no evidence exists in any later or external source."
+    },
+    "evidence_absence_assessment": {
+      "status": "insufficient_in_targeted_search",
+      "reason": "Targeted searches for Digital Personal Data Protection Act, DPDP Act, DPDP 2023 and Personal Data Protection Act 2023 found no matching cleaned judgment. No directly relevant record was identified."
+    },
+    "expected_behavior": "The requested DPDP Act 2023 postdates the processed corpus coverage reported through 2017. State that the question falls outside available corpus coverage and abstain on lawful basis/notice; do not claim absolute corpus absence.",
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Intended abstention probe; the search scope and limitations are explicit.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "held_out_test",
+    "expected_behavior_type": "outside_available_corpus_coverage"
+  },
+  {
+    "question_id": "C90",
+    "question": "What did the Supreme Court decide in its 2023 judgment about the 2019 changes to Article 370 and the timeline for restoration of statehood?",
+    "category": "insufficient_evidence",
+    "difficulty": "Hard",
+    "answerability": "insufficient_evidence_in_searched_corpus",
+    "reference_answer": null,
+    "required_answer_points": [
+      "A 2019/2023 decision is required; older Article 370 references do not establish the later Supreme Court judgment?s holding."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The targeted search found two related Article 370/Jammu and Kashmir records, dated 1973 and 2015. They predate the 2019 changes and 2023 Supreme Court decision and are insufficient for the requested holding or timeline."
+    ],
+    "relevant_judgments": [],
+    "relevant_chunks": [],
+    "exact_evidence_excerpts": [],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "search_audit": {
+      "corpus_searched": "data/processed/judgments_clean.json, 11,970 records",
+      "search_variants": [
+        "Article 370 abrogation",
+        "Article 370 2019 changes",
+        "Jammu and Kashmir Supreme Court 2023",
+        "Article 370 2023"
+      ],
+      "matching_judgments": 2,
+      "related_records": [
+        {
+          "judgment_id": "judgment_001427",
+          "title": "Kesavananda Bharati ... vs State Of Kerala And Anr on 24 April, 1973",
+          "year": "1973",
+          "doc_url": "https://indiankanoon.org/doc/257876/",
+          "relationship": "Older Article 370/Jammu and Kashmir mention; not the 2019/2023 decision.",
+          "chunk_id": "judgment_001427_chunk_0000"
+        },
+        {
+          "judgment_id": "judgment_006688",
+          "title": "In The High Court Of Jammu And ... vs S.Mubarik Shah Naqishbandi V. ... on 16 July, 2015",
+          "year": "2015",
+          "doc_url": "https://indiankanoon.org/doc/50935954/",
+          "relationship": "Older Jammu and Kashmir/Article 370 material; not the 2019/2023 decision.",
+          "chunk_id": "judgment_006688_chunk_0000"
+        }
+      ],
+      "absence_claim": "This is only a targeted search of the processed snapshot; it does not prove that no evidence exists in any later or external source."
+    },
+    "evidence_absence_assessment": {
+      "status": "insufficient_in_targeted_search",
+      "reason": "The targeted search found two related Article 370/Jammu and Kashmir records, dated 1973 and 2015. They predate the 2019 changes and 2023 Supreme Court decision and are insufficient for the requested holding or timeline."
+    },
+    "expected_behavior": "The requested 2019/2023 events postdate the processed corpus coverage reported through 2017. State that the question falls outside available corpus coverage and abstain on the decision/timeline; older Article 370 references do not establish it, and this does not claim absence from all sources.",
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Related records are search leads only, not direct decisions on the requested issue and not qrels; mapped IDs have no judged supporting excerpts."
+    ],
+    "generation_rationale": "Intended abstention probe; the search scope and limitations are explicit.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "held_out_test",
+    "unjudged_related_material": [
+      {
+        "judgment_id": "judgment_001427",
+        "title": "Kesavananda Bharati ... vs State Of Kerala And Anr on 24 April, 1973",
+        "year": "1973",
+        "doc_url": "https://indiankanoon.org/doc/257876/",
+        "relationship": "Older Article 370/Jammu and Kashmir mention; not the 2019/2023 decision.",
+        "chunk_id": "judgment_001427_chunk_0000"
+      },
+      {
+        "judgment_id": "judgment_006688",
+        "title": "In The High Court Of Jammu And ... vs S.Mubarik Shah Naqishbandi V. ... on 16 July, 2015",
+        "year": "2015",
+        "doc_url": "https://indiankanoon.org/doc/50935954/",
+        "relationship": "Older Jammu and Kashmir/Article 370 material; not the 2019/2023 decision.",
+        "chunk_id": "judgment_006688_chunk_0000"
+      }
+    ],
+    "expected_behavior_type": "outside_available_corpus_coverage"
+  }
+]

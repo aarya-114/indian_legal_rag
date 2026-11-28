@@ -1,0 +1,802 @@
+[
+  {
+    "question_id": "C41",
+    "question": "When does the limitation period begin for a non-notified co-sharer's pre-emption application under Article 97, according to Nurul Islam?",
+    "category": "statutory_interpretation",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The judgment holds that Article 97 governs and that limitation begins when the purchaser takes physical possession of the whole or part of the property sold.",
+    "required_answer_points": [
+      "Article 97 is identified as governing.",
+      "Limitation begins on the purchaser's physical possession of all or part of the sold property."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The holding concerns a non-notified co-sharer's pre-emption application in this case."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_011178",
+        "title": "Nurul Islam vs Esratun Bibi on 26 July, 2017",
+        "court": "Calcutta High Court",
+        "year": "2017",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/66742098/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_011178_chunk_0037",
+        "judgment_id": "judgment_011178",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_011178",
+        "chunk_id": "judgment_011178_chunk_0037",
+        "text": "ry significant. Application of Article 113 of the Limitation Act is restricted only to cases where the Limitation Act is silent only and it does not refer to the silence of any statute in this regard. As such, in our view, in the absence of any provision relating to limitation in any special statute, the residuary Article 113 of the Limitation Act cannot be applied, particularly when provision relating to limitation for the suit is mentioned in the first schedule of the Limitation Act. We thus conclude by holding that Article 97 of the Limitation Act, 1963 is the appropriate provision which will govern the period of limitation for filing application for pre-emption by the non-notified co-sharer. We also hold that as per the provision contained in Article 97 of the Limitation Act, the period of limitation will begin to run from the date when the purchaser takes under the sale sought to be impeached physical possession of the whole or part of the property sold."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Article 97 is identified as governing.",
+        "judgment_id": "judgment_011178",
+        "chunk_id": "judgment_011178_chunk_0037",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Limitation begins on the purchaser's physical possession of all or part of the sold property.",
+        "judgment_id": "judgment_011178",
+        "chunk_id": "judgment_011178_chunk_0037",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_011178",
+        "chunk_id": "judgment_011178_chunk_0037",
+        "doc_url": "https://indiankanoon.org/doc/66742098/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C42",
+    "question": "What does Parvathi Amma mean by 'owelty' in a partition?",
+    "category": "case_law_precedent",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage describes owelty as the amount representing excess immovable property allotted to one co-sharer over that person's due share, payable to equalize another co-sharer's smaller allotment; it says such owelty ordinarily creates a charge on the excess allotment.",
+    "required_answer_points": [
+      "Explain equalization of unequal shares.",
+      "Identify the excess allotment and payment to the under-allotted co-sharer.",
+      "Retain the passage's statement that it ordinarily creates a charge."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The judgment discusses owelty in its particular partition context."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_011950",
+        "title": "Parvathi Amma vs Makki Amma on 30 August, 1961",
+        "court": "Kerala High Court",
+        "year": "1961",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/745366/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_011950_chunk_0004",
+        "judgment_id": "judgment_011950",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "text": "to the latter by way of equalisation of their shares. This position has been recognised in law and a provision for such payment is termed 'a provision for Owelty or equality of partition'............. It therefore follows that when an owelty is awarded to a member on partition for equalisation of the shares on an excessive allotment of immovable properties to another member of the joint family, such a provision of owelty ordinarily creates a lien or a charge on the land taken under the partition.'' \n \n\n 3. Owelty, therefore, represents the value of the excess of landed property allotted on partition to a co-sharer over his due share, and enures to the person who was given less properties than are due to him on an equal division. In Freeman's words, it is 'the sum directed to be paid to make the partition equal'. It is virtually the price of property 'taken from one and given to another' at partition; as such, in general law it is always a charge on the share that has the excess."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Explain equalization of unequal shares.",
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Identify the excess allotment and payment to the under-allotted co-sharer.",
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Retain the passage's statement that it ordinarily creates a charge.",
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_011950",
+        "chunk_id": "judgment_011950_chunk_0004",
+        "doc_url": "https://indiankanoon.org/doc/745366/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C43",
+    "question": "How does the Contempt of Courts Act definition quoted in Registrar of the Orissa High Court define civil contempt?",
+    "category": "statutory_interpretation",
+    "difficulty": "Easy",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The quoted Section 2 definition describes civil contempt as wilful disobedience of a court judgment, decree, direction, order, writ or other process, or wilful breach of an undertaking given to a court.",
+    "required_answer_points": [
+      "Wilful disobedience of a listed court process/order.",
+      "Wilful breach of an undertaking given to the court."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the statutory definition reproduced in a 1973 judgment."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007173",
+        "title": "Registrar Of The Orissa High Court vs Baradakanta Misra And Anr. on 5 February, 1973",
+        "court": "Orissa High Court",
+        "year": "1973",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/638883/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007173_chunk_0244",
+        "judgment_id": "judgment_007173",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007173",
+        "chunk_id": "judgment_007173_chunk_0244",
+        "text": "es are of the year 1972, and come within the mischief of this Act. Prior to this Act 'contempt of Court' had, not been statutorily defined. Section 2 now furnishes the definition. It runs thus ; \n \"2. Definitions: In this act, unless the context otherwise requires: \n (a) 'contempt of Court' means civil contempt or criminal contempt; \n (b) 'civil contempt' means wiful dis obedience to any judgment, decree, direction, order, writ or other process of a Court or wilful breach of an undertaking given to a Court; - \n (c) 'criminal contempt' means the publication (whether by words, spoken or written, or by signs, or by visible representations or otherwise) of any matter or the doing of any other act whatsoever which: \n (i) scandalises or tends to scandalise, or lowers or tends to lower the authority of any Court; \n (ii) prejudices, or interferes or tends to interfere with the due course of any judicial proceeding; or \n \n\n (iii) interferes or tends to interfere with or obstructs or tends to obstruct, the administration of justice in any other manner; \n ***** \n \n\n 95."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Wilful disobedience of a listed court process/order.",
+        "judgment_id": "judgment_007173",
+        "chunk_id": "judgment_007173_chunk_0244",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Wilful breach of an undertaking given to the court.",
+        "judgment_id": "judgment_007173",
+        "chunk_id": "judgment_007173_chunk_0244",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007173",
+        "chunk_id": "judgment_007173_chunk_0244",
+        "doc_url": "https://indiankanoon.org/doc/638883/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C44",
+    "question": "Which jurisdictional principles does Sm. Krishnamoni Dasi list for deciding whether a civil court may examine a special tribunal?s authority?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says civil courts may act where the tribunal manifestly lacks jurisdiction; courts of general jurisdiction determine the scope of a statutory tribunal?s authority and whether it stayed within those limits; and a tribunal cannot finally confer jurisdiction on itself by a wrong decision on a collateral matter.",
+    "required_answer_points": [
+      "Manifest absence of tribunal jurisdiction may permit civil-court adjudication.",
+      "General civil courts determine the scope and limits of statutory authority.",
+      "A special tribunal cannot finally decide its own jurisdiction by a wrong collateral decision."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The excerpt lists principles in a 1962 jurisdiction dispute; application depends on the statute and case posture."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000256",
+        "title": "Sm. Krishnamoni Dasi vs Baser Mondal And Ors. on 17 August, 1962",
+        "court": "Calcutta High Court",
+        "year": "1962",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/1484866/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000256_chunk_0222",
+        "judgment_id": "judgment_000256",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000256",
+        "chunk_id": "judgment_000256_chunk_0222",
+        "text": "Narhari, 27 Ind App 216 (PC)). The cases of Maharaja of Jeypore v. G. D. Pat-naick, 32 Ind App 45 (52) (PC), and Hanna Eissa v. Bishara Elias, AIR 1944 PC 5, might also be profitably referred. \n\n101. The following tests or fundamental principles should therefore be borne in mind in deciding cases, where the question of exclusive jurisdiction of a tribunal is rais-ed :\n(1) The general law of the country is not altered by special legislation made without particular reference to it, though a statute passed for a particular purpose must, so far as that purpose extends, override general enactments. \n\n(2) If there is a manifest absence of jurisdiction in the tribunal which makes a determination, the Civil Courts will have jurisdiction to adjudicate upon the matter. \n\n(3) It is for the Courts of general civil jurisdiction to determine what is the scope of the authority given to a statutory tribunal and to investigate the question as to whether a special or subordinate tribunal has acted within the limits of its jurisdiction. \n\n(4) Even where jurisdiction is given to the statutory tribunal to determine certain facts so as to give itself jurisdiction, it will be for the Court of general jurisdic-tion to adjudicate as to what are the powers which the statute has given to such an authority or tribunal. \n\n(5) No tribunal of special jurisdiction can finally decide upon its own jurisdiction or give itself jurisdiction by a wrong decision on a matter collateral to the merits of the case upon which the limits of its jurisdiction depend.\n \n\n(6) No tribunal of Inferior jurisdiction can establish its jurisdiction by proceeding on an assumed fact, which is not a fact.\n \n\n(7) A statutory tribunal must act within the scope of its powers given to it or limited by the statute.\n \n\n(8) If the tribunal acts within the scope of its powers and commits an error, the Civil Courts cannot correct it i.e. its orders, whether right or wrong -- cannot be challenged, except in a manner and to the extent prescribed by the statute.\n \n\n(9) The special tribunal might be invested by the legislature with exclusive jurisdiction to determine witnin its own authority certain matters and where it is so invest- ed, the jurisdiction of the Civil Court must be deemed to have been taken away to that extent.\n \n\n(10) A statute conferring jurisdiction under certain particular conditions, cannot be taken to confer jurisdiction also in cases which do not fall within the ambit of the conditions laid down, merely on the basis of analogy.\n \n\n(11) The confiscatory rights of a special tribunal whose adjudication was declared to be conclusive, could not have immunity from the Civil Courts and at the same time disregard the provisions of the Act under which the tribunal was formed."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Manifest absence of tribunal jurisdiction may permit civil-court adjudication.",
+        "judgment_id": "judgment_000256",
+        "chunk_id": "judgment_000256_chunk_0222",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "General civil courts determine the scope and limits of statutory authority.",
+        "judgment_id": "judgment_000256",
+        "chunk_id": "judgment_000256_chunk_0222",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "A special tribunal cannot finally decide its own jurisdiction by a wrong collateral decision.",
+        "judgment_id": "judgment_000256",
+        "chunk_id": "judgment_000256_chunk_0222",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000256",
+        "chunk_id": "judgment_000256_chunk_0222",
+        "doc_url": "https://indiankanoon.org/doc/1484866/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The judgment is old and the excerpt is part of a multi-principle list; human review should check the complete list and current precedent."
+    ],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C45",
+    "question": "According to S.W. Palanitkar's Section 482 discussion, when does the passage say a court should not hesitate to quash a complaint or charge-sheet at the initial stage?",
+    "category": "case_law_precedent",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says that if, on reading the complaint or charge-sheet, the allegations on their face do not constitute or disclose an offence, the court should not hesitate to exercise its inherent power under Section 482; it characterizes initial-stage quashing as an exception rather than the rule.",
+    "required_answer_points": [
+      "Allegations on their face do not disclose/constitute an offence.",
+      "Quashing is described as an exception, not the rule."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This does not describe every ground or the entire Bhajan Lal framework."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_006659",
+        "title": "S.W. Palanitkar And Ors vs State Of Bihar And Anr on 18 October, 2001",
+        "court": "Supreme Court of India",
+        "year": "2001",
+        "case_type": "Civil",
+        "doc_url": "https://indiankanoon.org/doc/891864/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_006659_chunk_0033",
+        "judgment_id": "judgment_006659",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_006659",
+        "chunk_id": "judgment_006659_chunk_0033",
+        "text": "process issued by a Magistrate. In the case of Smt. Nagawwa (supra), it is laid down that in such a case, power under section 482 Cr.P.C. can be exercised to quash the process issued by a Magistrate. In the second case also, this Court has expressed that \"exercise of jurisdiction under the inherent power as envisaged under Section 482 Cr.P.C. to have the complaint or the charge-sheet quashed is an exception rather than a rule and the case for quashing at the initial stage must have to be treated as rarest of rare so as not to scuttle the prosecution....................In the event, however, the court on perusal of the complaint comes to a conclusion that the allegations leveled in the complaint or charge-sheet on the face of it does not constitute or disclose any offence as alleged, there ought not to be any hesi-tation to rise up to the expectation of the people and deal with the situation as is required under the law.\" Even from this case also, it is clear that if no offence is made out from the allegations made in the complaint, there should be no hesitation in exercising power under Section 482 Cr.P.C. to pass appropriate order."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Allegations on their face do not disclose/constitute an offence.",
+        "judgment_id": "judgment_006659",
+        "chunk_id": "judgment_006659_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Quashing is described as an exception, not the rule.",
+        "judgment_id": "judgment_006659",
+        "chunk_id": "judgment_006659_chunk_0033",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_006659",
+        "chunk_id": "judgment_006659_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/891864/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C46",
+    "question": "How does Narayana Raju distinguish the Section 6 declaration time limit before and after the 1984 amendment to the Land Acquisition Act?",
+    "category": "statutory_interpretation",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says the earlier three-year period from publication of the Section 4(1) notification continued for acquisitions proposed before the 1984 amendment; for later Section 4(1) notifications, the declaration period was reduced to one year from publication.",
+    "required_answer_points": [
+      "Pre-amendment notifications: earlier three-year period continues.",
+      "Later notifications: one year from publication."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is a historical transitional rule under the Land Acquisition Act, 1894 and the 1984 amendment."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_011250",
+        "title": "Narayana Raju vs State Of Karnataka on 30 May, 1988",
+        "court": "Karnataka High Court",
+        "year": "1988",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/1051249/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_011250_chunk_0052",
+        "judgment_id": "judgment_011250",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_011250",
+        "chunk_id": "judgment_011250_chunk_0052",
+        "text": "e to be followed, resulting in uncertainty and delay. Was such a consequence contemplated by the Amendment Act of 1984? An answer to the question can be found in the scheme of the Amending Act itself. The first proviso to Section 6(1) was substituted by this Act. Earlier, the proviso stated that no Declaration under Section 6(1) shall be made after the expiry of 3 years from the date of the publication of Section 4(1) Notification. The proviso as substituted, has two Clauses. In respect of the acquisition proposed by Section 4(1) Notification, earlier to this Amendment Act of 1984, the old period of limitation continues to be in force, to make the Declaration. But in cases of Section 4(1) Notification to be issued thereafter, the period within which, the Declaration under Section 6(1) could be made, is reduced to one year, from the date of the publication of the Notification."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Pre-amendment notifications: earlier three-year period continues.",
+        "judgment_id": "judgment_011250",
+        "chunk_id": "judgment_011250_chunk_0052",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Later notifications: one year from publication.",
+        "judgment_id": "judgment_011250",
+        "chunk_id": "judgment_011250_chunk_0052",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_011250",
+        "chunk_id": "judgment_011250_chunk_0052",
+        "doc_url": "https://indiankanoon.org/doc/1051249/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Historical transition rules should not be used without checking dates and amendments applicable to a particular acquisition."
+    ],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C47",
+    "question": "Under the Section 94(1) discussion in Management of M.S. Ramaiah, did an employee's appeal require dismissal to have resulted from disciplinary proceedings?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says Section 94(1) gives an employee of a private educational institution a right of appeal against dismissal, removal or reduction in rank, and that adding a requirement that the order be passed in disciplinary proceedings is unwarranted because the provision does not say so.",
+    "required_answer_points": [
+      "Identify the listed major penalties.",
+      "State that the passage rejects an additional disciplinary-proceeding requirement."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The holding is tied to Section 94(1) of the statute discussed in the judgment."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001998",
+        "title": "Management Of M.S. Ramaiah ... vs Dr. M. Somashekar on 11 November, 2003",
+        "court": "Karnataka High Court",
+        "year": "2003",
+        "case_type": "Industrial&Labour",
+        "doc_url": "https://indiankanoon.org/doc/1569063"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001998_chunk_0024",
+        "judgment_id": "judgment_001998",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001998",
+        "chunk_id": "judgment_001998_chunk_0024",
+        "text": "ns of the learned Single Judge with reference to provisions of Section 94 of the Act and the legal principles, in particular the decision in The Principal's case relied on by the learned Single Judge. Section 94(1) of the Act gives a clear right of appeal to an employee of a private educational institution against his dismissal or removal (or reduction in rank). Section 94(1) does not refer to 'disciplinary proceedings'. In The Principal's case, supra, the Supreme Court held than an appeal will lie if the employee has been visited with either of three major penalties of dismissal, removal or reduction in rank. The Supreme Court did not state that such penalty of dismissal or removal should be passed in a 'disciplinary proceedings'. Therefore, adding the requirement, for filing an appeal under Section 94(1), that the order of dismissal/removal 'should have been passed in disciplinary proceedings', is unwarranted."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify the listed major penalties.",
+        "judgment_id": "judgment_001998",
+        "chunk_id": "judgment_001998_chunk_0024",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State that the passage rejects an additional disciplinary-proceeding requirement.",
+        "judgment_id": "judgment_001998",
+        "chunk_id": "judgment_001998_chunk_0024",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001998",
+        "chunk_id": "judgment_001998_chunk_0024",
+        "doc_url": "https://indiankanoon.org/doc/1569063"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C48",
+    "question": "When does Liberty Oil Mills say an ex parte ad-interim order may still satisfy natural justice, and what must the authority do if a representation is made?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says an ex parte ad-interim order pending inquiry does not itself violate natural justice where the affected party may later request a hearing or review, unless the statute requires a prior hearing. Natural justice is violated if the authority refuses to consider the party's request to make a representation against the order.",
+    "required_answer_points": [
+      "Recognize the interim/investigation context and possibility of a later representation.",
+      "Preserve the exception where the statute requires a prior hearing.",
+      "State that the authority must consider the requested representation."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Do not generalize to final orders or statutory schemes requiring pre-decisional hearing."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005022",
+        "title": "Liberty Oil Mills & Others vs Union Of India & Others on 1 May, 1984",
+        "court": "Supreme Court of India",
+        "year": "1984",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/549062/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005022_chunk_0103",
+        "judgment_id": "judgment_005022",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005022",
+        "chunk_id": "judgment_005022_chunk_0103",
+        "text": "im nature pending investigation or enquiry. Ad-interim orders may always be made ex-parte and such orders may themselves provide for an opportunity to the aggrieved party to be heard at a later stage. Even if the interim orders do not make provision for such an opportunity, an aggrieved party has, nevertheless, always the right to make appropriate representation seeking a review of the order and asking the authority to rescind or modify the order. The principles of natural justice would be satisfied if the aggrieved party is given an opportunity at the request. There is no violation of a principle of natural justice if an ex-parte ad-interim order is made unless of course, the statute itself provides for a hearing before the order is made as in clause 8A. Natural justice will be violated if the authority refuses to consider the request of the aggrieved party for an opportunity to make his representation against the ex-parte ad-interim orders. In the Qeen v."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Recognize the interim/investigation context and possibility of a later representation.",
+        "judgment_id": "judgment_005022",
+        "chunk_id": "judgment_005022_chunk_0103",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Preserve the exception where the statute requires a prior hearing.",
+        "judgment_id": "judgment_005022",
+        "chunk_id": "judgment_005022_chunk_0103",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State that the authority must consider the requested representation.",
+        "judgment_id": "judgment_005022",
+        "chunk_id": "judgment_005022_chunk_0103",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005022",
+        "chunk_id": "judgment_005022_chunk_0103",
+        "doc_url": "https://indiankanoon.org/doc/549062/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C49",
+    "question": "What minimum period of continuous desertion appears in the Section 13(1)(ib) clause quoted in Vegi Jagadesh Kumar?",
+    "category": "statutory_interpretation",
+    "difficulty": "Easy",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The quoted clause specifies desertion for a continuous period of not less than two years immediately before presentation of the petition.",
+    "required_answer_points": [
+      "At least two continuous years.",
+      "The period immediately precedes presentation of the petition."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the clause quoted in a 1999 judgment; later statutory changes are not evaluated."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_010493",
+        "title": "Vegi Jagadesh Kumar vs V. Radhika on 28 October, 1999",
+        "court": "Andhra High Court",
+        "year": "1999",
+        "case_type": "Civil",
+        "doc_url": "https://indiankanoon.org/doc/1779013"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_010493_chunk_0021",
+        "judgment_id": "judgment_010493",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "text": "The petitioner filed a petition under Section 13(1)(ia)(ib) and Section 26 of the Hindu Marriage Act for a decree of divorce on the ground of desertion and cruelly and for custody of the child. \n 12. Section 13 of the Hindu Marriage Act which deals about divorce reads as under: \n \"Divorce: (1) Any marriage solemnised, whether before or after the commencement of this Act, may, on a petition presented by either the husband or the wife, be dissolved by a decree of divorce on the ground that the other party- \n (1) has, after the solemnization of the marriage, had voluntary sexual intercourse with any person other than his or her spouse; or (ia) has, after the solemnization of the marriage, treated the petitioner with cruelty; or (ib) has deserted the petitioner for a continuous period of not less than two years immediately proceeding the presentation of the petition; or \n \n\n (ii) has ceased to be a Hindu by conversion to another religion; or \n \n\n (iii) has been incurably of unsound mind, or has been suffering continuously or intermittently from mental disorder 9f such a kind and to such an extent that the petitioner cannot reasonably be expected to live with the respondent. \n ..... \n (iv) has been suffering from a virulent and incurable form of leprosy; or \n \n\n (v) has been suffering from venereal disease in a communicable form; or \n \n\n (vi) has renounced the world by entering any religious order; or \n \n\n (vii) has not been heard of as being alive for a period of seven years or more by those persons who would naturally have heard of it, had that party been alive."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "At least two continuous years.",
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The period immediately precedes presentation of the petition.",
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_010493",
+        "chunk_id": "judgment_010493_chunk_0021",
+        "doc_url": "https://indiankanoon.org/doc/1779013"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Historical statutory text; current law and amendments require separate review."
+    ],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C50",
+    "question": "Who may be addressed by an Article 226 writ, and for what purposes, according to K.M. Mohnot's quoted text?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage quotes Article 226 as empowering a High Court to issue directions, orders or writs to any person or authority, including a government in appropriate cases, for enforcement of Part III rights or for any other purpose.",
+    "required_answer_points": [
+      "Identify person/authority and appropriate government.",
+      "State fundamental-right enforcement and any other purpose."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The passage quotes Article 226; territorial jurisdiction and other procedural limits remain relevant."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_003603",
+        "title": "K.M. Mohnot vs The Chairman, Bank Of Rajasthan on 17 September, 1993",
+        "court": "Rajasthan High Court",
+        "year": "1993",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1138359/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_003603_chunk_0039",
+        "judgment_id": "judgment_003603",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "text": ". In this judgment their Lordships observed that Article 226 confers wide powers on the High Courts to issue writ in the nature of prerogative writs. This is a striking departure from the English Law. Under Article 226, writs can be issued to \"any person or authority.\" It can be issued\" for the enforcement of any of the fundamental rights or for any other purpose.'' Article 226 reads:\n\"226 Power of High Courts to issue certain writs(1) notwithstanding anything in Article 32, every High Court shall have power, throughout the territories in relation to which it exercises jurisdiction to issue to any person or authority including In appropriate cases, any Government within those territories directions, orders of writs, including (Writs in the nature of habeas corpus, mandamus, prohibition, quo-warranto and certiorari, or any of them for the enforcement of any of the rights conferred by Part III and for any other purpose.\" \n\n xxx xxx xxx\n \n\nThe scope of this Article has been explained by Subba \"Rao J., in Dwarkanath v."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify person/authority and appropriate government.",
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State fundamental-right enforcement and any other purpose.",
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "doc_url": "https://indiankanoon.org/doc/1138359/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is limited to the specific statutory wording or proposition in the identified passage, with temporal or contextual scope documented.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  }
+]

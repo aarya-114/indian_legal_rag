@@ -1,0 +1,814 @@
+[
+  {
+    "question_id": "C11",
+    "question": "What conduct did the Gujarat High Court record as leading the first informant to seek cancellation of the anticipatory-bail orders?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says the accused did not comply with the condition to appear before the investigating officer, absconded, and failed to cooperate with the investigation; the first informant then sought cancellation. It also records that the Single Judge cancelled the orders.",
+    "required_answer_points": [
+      "Non-compliance with the appearance condition.",
+      "Absconding/failure to cooperate.",
+      "The informant petitioned and the Single Judge cancelled the orders."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is a summary of case history in the selected passage, not a general legal test for cancellation."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_006040",
+        "title": "5 Whether It Is To Be Circulated To ... vs State Of Gujarat & 2 on 1 December, 2014",
+        "court": "Gujarat High Court",
+        "year": "2014",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/137616601"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_006040_chunk_0005",
+        "judgment_id": "judgment_006040",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "text": "3.2 It appears that the respondent no.3, original accused persons, apprehending arrest at the hands of the police, applied for the anticipatory bail in the Court of the Sessions Judge, Gandhinagar. The learned Sessions Judge, Gandhinagar allowed the anticipatory bail applications filed by the accused <span class=\"hidden_text\" id=\"span_3\"> </span> <span class=\"hidden_text\" id=\"span_4\"> R/SCR.A/4608/2014 CAV JUDGMENT</span> persons and ordered release on bail in the event of their arrest by the police subject to certain terms and conditions. \n\n3.3 It appears that one of the terms and conditions imposed in the order of the anticipatory bail was that the accused persons shall present themselves before the Investigating Officer. \n\n3.4 It appears from the materials on record that the terms and conditions on which the anticipatory bail was granted by the Sessions Court were not complied with and the accused persons absconded. \n\n3.5 Since the accused persons failed to cooperate with the investigation and did not comply with the terms and conditions of the anticipatory bail order the petitioner herein in his capacity as the first informant filed petitions in this Court praying for the cancellation of the anticipatory bail order. \n\n3.6 The learned Single Judge of this Court adjudicated the applications filed by the petitioner herein for cancellation of the anticipatory bail order adjudicated the same and vide order dated 17th September, 2014 allowed the applications cancelling the anticipatory bail granted by the Sessions Court in favour of the accused persons i.e. respondent no.3 in the two applications herein. \n\n3.7 Since the subject matter of debate is with regard to the correct interpretation of the order passed by the learned Single Judge, I deem it necessary to quote the two relevant paragraphs of the said order. \n\n \"64."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Non-compliance with the appearance condition.",
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Absconding/failure to cooperate.",
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The informant petitioned and the Single Judge cancelled the orders.",
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_006040",
+        "chunk_id": "judgment_006040_chunk_0005",
+        "doc_url": "https://indiankanoon.org/doc/137616601"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C12",
+    "question": "What did the Kerala High Court say about when a woman treated socially as a wife may be considered a 'relative of the husband' for Section 498A IPC?",
+    "category": "case_law_precedent",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says that where the woman is regarded as a wife rather than a mere mistress, she may be treated as a wife and consequently as a relative of the husband for Section 498A. It says proof of a legally valid marriage in the strict civil-law sense is unnecessary for that purpose; it also describes a second wife treated as such by the husband, relatives, friends or society.",
+    "required_answer_points": [
+      "Social treatment as a wife rather than a mistress.",
+      "Strict civil-law proof of marriage is stated not to be necessary for the purpose described."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The excerpt also discusses cruelty by such a woman against the legally wedded wife."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001759",
+        "title": "John Idiculla vs State Of Kerala on 23 May, 2005",
+        "court": "Kerala High Court",
+        "year": "2005",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/322582"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001759_chunk_0033",
+        "judgment_id": "judgment_001759",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001759",
+        "chunk_id": "judgment_001759_chunk_0033",
+        "text": "t finds that the woman concerned is regarded as wife and not as a mere mistress, she can be considered to be a `wife' and consequently as `the relative of the husband' for purpose of section 498A IPC. Proof of a legal marriage in the rigid sense as required under civil law is unnecessary for establishing an offence under section 498A IPC. The expression \"marriage\" or \"relative\" can be given only a diluted meaning which a common man or society may attribute to those concepts in the common parlance, for the purpose of section 498A IPC. A second wife who is treated as wife by the husband, relatives, friends or society can be considered to be `the relative of the husband' for the purpose of section 498A of IPC. If she inflicts cruelty on the legally-wedded wife of the husband, an offence under section 498A IPC will lie against her. \n\n 26."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Social treatment as a wife rather than a mistress.",
+        "judgment_id": "judgment_001759",
+        "chunk_id": "judgment_001759_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Strict civil-law proof of marriage is stated not to be necessary for the purpose described.",
+        "judgment_id": "judgment_001759",
+        "chunk_id": "judgment_001759_chunk_0033",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001759",
+        "chunk_id": "judgment_001759_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/322582"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The proposition is fact-sensitive and concerns the court?s interpretation in this judgment; human legal review is advised before generalization."
+    ],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C13",
+    "question": "In Fakrudeen @ Pappi, what did the court say was missing from the evidence needed to infer shared common intention under Section 34?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage explains that Section 34 concerns constructive liability where a person shares common intention with the main accused. It says there was no material showing that Sahid instigated the driver to hit the pickup vehicle or did an overt act from which pre-concert or premeditation could be inferred beyond doubt.",
+    "required_answer_points": [
+      "Section 34 is described as constructive liability for shared common intention.",
+      "No instigation or overt act was shown in the described passage.",
+      "The excerpt says there was no basis to infer pre-concert/premeditation beyond doubt."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The excerpt?s evidentiary conclusion is about the individuals and incident in this case."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001941",
+        "title": "Fakrudeen @ Pappi vs State Of Haryana on 27 November, 2012",
+        "court": "Punjab-Haryana High Court",
+        "year": "2012",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/156104333"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001941_chunk_0028",
+        "judgment_id": "judgment_001941",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "text": "ld guilty of offence punishable under Section 304-II IPC with the aid of Section 34 IPC. Section 34 IPC deals with constructive liability of a person who shares common intention with the main accused. Section 34 IPC reads as under:-\n \"Acts done by several persons in furtherance of common intention.- When a criminal act is done by several persons in furtherance of the common intention of all, each of such persons in liable for that act in the same manner as it were done by him alone.\"\n No doubt, Sahid was travelling by the side of the driver in the dumpher carrying cows and calves, but there is no material or evidence on record suggestive of the fact that he instigated the driver to hit the pick up vehicle or did any overt act from which it can be inferred beyond doubt that there was a pre-concert or pre-mediation between Sahid and Fakrudeen @ Pappi to cause injuries to the occupants of the pick up vehicle."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Section 34 is described as constructive liability for shared common intention.",
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "No instigation or overt act was shown in the described passage.",
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The excerpt says there was no basis to infer pre-concert/premeditation beyond doubt.",
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001941",
+        "chunk_id": "judgment_001941_chunk_0028",
+        "doc_url": "https://indiankanoon.org/doc/156104333"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C14",
+    "question": "Under the Section 73/74 discussion in Indian Oil Corporation v. Lloyds Steel, when does the passage say there is nothing to compensate?",
+    "category": "statutory_interpretation",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says that where the party complaining of breach has suffered no legal injury in the sense of sustaining loss or damage, there is nothing to compensate. It distinguishes that from a case where the extent of actual loss is incapable of proof, for which reasonable compensation may still be awarded under Section 74.",
+    "required_answer_points": [
+      "No legal injury/loss or damage means nothing to compensate.",
+      "Section 74 allows reasonable compensation where actual loss is incapable of proof, as stated in the passage."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This summarizes the cited judgment?s statutory discussion; application depends on the contractual facts."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007885",
+        "title": "Indian Oil Corporation vs Lloyds Steel Industries Ltd. on 31 August, 2007",
+        "court": "Delhi High Court",
+        "year": "2007",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/779005/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007885_chunk_0096",
+        "judgment_id": "judgment_007885",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007885",
+        "chunk_id": "judgment_007885_chunk_0096",
+        "text": "73, and it does not make any departure from the principle behind Section 73 in regard to this matter. Every case of compensation for breach of contract has to be dealt with on the basis of Section 73. The words in Section 74 'Whether or not actual damage or loss is proved to have been caused thereby' have been employed to underscore the departure deliberately made by Indian legislature from the complicated principles of English Common Law, and also to emphasize that reasonable compensation can be granted even in a case where extent of actual loss or damage is incapable of proof or not proved. That is why Section 74 deliberately states that what is to be awarded is reasonable compensation. In a case when the party complaining of breach of the contract has not suffered legal injury in the sense of sustaining loss or damage, there is nothing to compensate him for; there is nothing to recompense, satisfy, or make amends."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "No legal injury/loss or damage means nothing to compensate.",
+        "judgment_id": "judgment_007885",
+        "chunk_id": "judgment_007885_chunk_0096",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Section 74 allows reasonable compensation where actual loss is incapable of proof, as stated in the passage.",
+        "judgment_id": "judgment_007885",
+        "chunk_id": "judgment_007885_chunk_0096",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007885",
+        "chunk_id": "judgment_007885_chunk_0096",
+        "doc_url": "https://indiankanoon.org/doc/779005/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C15",
+    "question": "According to the quoted Meena Vijay Khetan passage, does the need for judicial discretion in specific performance make the dispute non-arbitrable?",
+    "category": "case_law_precedent",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "No. The quoted passage says that the need to exercise discretion in a specific-performance case does not by itself mean only a civil court may exercise that discretion; parties may agree to have the chosen forum exercise it.",
+    "required_answer_points": [
+      "Discretion alone does not reserve the dispute exclusively to civil courts.",
+      "The quote says parties may choose a forum to exercise the discretion."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This question reports a quoted precedent in the selected judgment; it is not a complete arbitrability rule."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_004730",
+        "title": "Mr.L.R.Mehta With Mr.Ramit Mehta ... vs Bakshi (2013) Ilr I Delhi 583 ... on 19 November, 2015",
+        "court": "Rajasthan High Court",
+        "year": "2013",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/164945369/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_004730_chunk_0059",
+        "judgment_id": "judgment_004730",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "text": "sputes relating to specific performance of a contract can be referred to arbitration and Section 34(2)(b)(i) will not be attracted. This Court held : (Meena Vijay Khetan case, SCC p.669, para 36) \"36. Further, as pointed in the Calcutta case, merely because there is need for exercise of discretion in case of specific performance, it cannot be said that only the civil court can exercise such a discretion. In the above case, Ms Ruma Pal, J. observed:\n '...merely because the sections of the Specific Relief Act confer discretion on courts to grant specific performance of a contract does not means that parties cannot agree that the discretion will be exercised by a forum of their choice."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Discretion alone does not reserve the dispute exclusively to civil courts.",
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The quote says parties may choose a forum to exercise the discretion.",
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_004730",
+        "chunk_id": "judgment_004730_chunk_0059",
+        "doc_url": "https://indiankanoon.org/doc/164945369/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The excerpt is a quotation of precedent; surrounding holdings and later legal developments are not assessed."
+    ],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C16",
+    "question": "How does S. Purushotham describe Article 14's protection against arbitrariness in State action?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says Article 14 strikes at arbitrariness in State action and ensures fairness and equality of treatment; it also links the Rule of Law to action that is not arbitrary or irrational and satisfies reason.",
+    "required_answer_points": [
+      "Identify arbitrariness in State action.",
+      "Mention fairness and equality of treatment.",
+      "Preserve the passage's link to reason/Rule of Law."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The judgment discusses these propositions alongside Article 14 classification doctrine."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_003998",
+        "title": "S. Purushotham And 4 Ors. vs The State Of A.P. Rep. By Its Chief ... on 21 August, 2006",
+        "court": "Andhra High Court",
+        "year": "2006",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/87629207"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_003998_chunk_0095",
+        "judgment_id": "judgment_003998",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_003998",
+        "chunk_id": "judgment_003998_chunk_0095",
+        "text": "nreasonableness are found there is denial of the Rule of Law. What is a necessary element of the Rule of Law is that the law must not be arbitrary or irrational and it must satisfy the test of reason. The fundamental rights erect a protective armour for the individual against arbitrary or unreasonable executive or legislative action. (Bachan Singh v. State of Punjab ). The content and reach of Article 14 are not limited by the doctrine of classification. Earlier Article 14 came to be identified with the doctrine of classification and the view taken was that that Article 14 forbids discrimination and there would be no discrimination where the classification making the differentia fulfils the twin tests of a valid classification. (Ajay Hasia v. Khalid Mujib Sehravardi ). It is, however, now well-settled that Article 14 strikes at arbitrariness in State action and ensures fairness and equality of treatment."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify arbitrariness in State action.",
+        "judgment_id": "judgment_003998",
+        "chunk_id": "judgment_003998_chunk_0095",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Mention fairness and equality of treatment.",
+        "judgment_id": "judgment_003998",
+        "chunk_id": "judgment_003998_chunk_0095",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Preserve the passage's link to reason/Rule of Law.",
+        "judgment_id": "judgment_003998",
+        "chunk_id": "judgment_003998_chunk_0095",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_003998",
+        "chunk_id": "judgment_003998_chunk_0095",
+        "doc_url": "https://indiankanoon.org/doc/87629207"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C17",
+    "question": "What distinction does B. Mohamed Yousuff draw between the High Court's jurisdiction under Articles 226 and 227?",
+    "category": "statutory_interpretation",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage describes Article 226 jurisdiction as original and Article 227 jurisdiction as supervisory and revisional. It further says Article 226 permits directions, orders or writs for Part III rights and other purposes, while Article 227 is superintendence over courts and tribunals.",
+    "required_answer_points": [
+      "Article 226: original jurisdiction and writ/direction power.",
+      "Article 227: supervisory/revisional jurisdiction and superintendence over courts/tribunals."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The same passage also differentiates their territorial and respondent scope."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001265",
+        "title": "B.Mohamed Yousuff vs M/S.Prabha Singh Jaswant Singh on 27 October, 2006",
+        "court": "Madras High Court",
+        "year": "2006",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/1846072"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001265_chunk_0018",
+        "judgment_id": "judgment_001265",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "text": "of the Intellectual Property Appellate Board. The counsel for the parties advanced detailed arguments on this issue and hence it has become necessary to resolve the same for future application. \n\n 17. PRELIMINARY ISSUE:- A plain reading of Articles 226 and 227 of the Constitution shows\u0017\n\n (a) that the jurisdiction of the High Court under Article 226 is original, while the jurisdiction under Article 227 is supervisory and revisional;\n (b) that the power of the High Court under Article 226 is to issue directions, orders or writs for the enforcement of any of the rights conferred by Part III of the Constitution and for any other purpose, while the power of the High Court under Article 227 is a power of superintendence, both administrative as well as judicial, over courts and Tribunals;\n (c) that the power conferred under Article 226 is not restricted by the location of the seat of the Government or the authority or person against whom it is exercised, if the cause of action for its exercise arose in whole or in part within its territorial limits, while the power conferred under Article 227 is restricted to the courts and Tribunals located within the territories in relation to which the High Court exercises jurisdiction; and\n\n (d) that the jurisdiction under Article 226 extends over any person, authority or the Government, while the jurisdiction under Article 227 is confined to courts and Tribunals including those exercising quasi judicial functions. \n\n 18."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Article 226: original jurisdiction and writ/direction power.",
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Article 227: supervisory/revisional jurisdiction and superintendence over courts/tribunals.",
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001265",
+        "chunk_id": "judgment_001265_chunk_0018",
+        "doc_url": "https://indiankanoon.org/doc/1846072"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C18",
+    "question": "What two limitation periods does Brij Kishore Paswan describe for a Section 18 reference under the Land Acquisition Act, 1894?",
+    "category": "statutory_interpretation",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "For an applicant present or represented when the Collector made the award, the passage states six weeks from the award. For one not present or represented, it states six weeks from receipt of notice or six months from the Collector?s award, whichever expires first.",
+    "required_answer_points": [
+      "Present/represented: six weeks from award.",
+      "Not present/represented: six weeks from notice or six months from award, whichever first expires."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the 1894 Act and the judgment?s description; do not apply it to a different statutory regime without checking the governing law."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000008",
+        "title": "Brij Kishore Paswan & Ors vs The State Of Bihar & Ors on 18 April, 2014",
+        "court": "Patna High Court",
+        "year": "2014",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/189543577/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000008_chunk_0028",
+        "judgment_id": "judgment_000008",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000008",
+        "chunk_id": "judgment_000008_chunk_0028",
+        "text": "above, it may be pointed out that Section 18 of the Land Acquisition Act, 1894, prescribes two distinct periods of limitation for seeking reference under Section 18 of the Land Acquisition Act, 1894. If a person, who makes an application for compensation, was present or represented before the Collector at the time, when the award was made, the <span class=\"hidden_text\" id=\"span_13\"> Patna High Court LPA No.140 of 2014 (9) dt.182014 14</span> application for reference has to be filed within six weeks from the date of the award. In a case, however, where the applicant was not present or was not represented before the Collector, at the time of making of the award, Section 18(2) provides that such an application for reference shall be made within six weeks from the date of receipt of the notice or within six months from the date of the Collector's award, whichever period shall first expire. \n\n 3. The Supreme Court, in Raja Harish Chandra Raj Singh v."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Present/represented: six weeks from award.",
+        "judgment_id": "judgment_000008",
+        "chunk_id": "judgment_000008_chunk_0028",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Not present/represented: six weeks from notice or six months from award, whichever first expires.",
+        "judgment_id": "judgment_000008",
+        "chunk_id": "judgment_000008_chunk_0028",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000008",
+        "chunk_id": "judgment_000008_chunk_0028",
+        "doc_url": "https://indiankanoon.org/doc/189543577/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Historical statute and exact notice/award facts matter; human review advised before general use."
+    ],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C19",
+    "question": "According to the quoted natural-justice authorities in T. Sudheer, is a personal hearing required in every case?",
+    "category": "case_law_precedent",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "No. The passage quotes authorities stating that personal hearing is not necessary in every situation where a right to make a representation is provided and the decision-maker considers it; it also cites consideration of a show-cause explanation as relevant.",
+    "required_answer_points": [
+      "Personal hearing is not described as mandatory in every situation.",
+      "A meaningful opportunity to represent and consideration of the response are identified in the quotations."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The passage quotes prior decisions; it does not establish that a written representation always suffices in every legal context."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007714",
+        "title": "T.Sudheer vs M.V.Susheela on 9 September, 2009",
+        "court": "Kerala High Court",
+        "year": "2009",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/1920812"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007714_chunk_0022",
+        "judgment_id": "judgment_007714",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007714",
+        "chunk_id": "judgment_007714_chunk_0022",
+        "text": "rinciple of natural justice merely for the reason that the applicants were not given a hearing by the educational authorities before their applications were rejected.\". In Carborundum Universal Co. v. Central Board of Direct Taxes, 1989 (Supp) 2 SCC 462, it was held that, \"Personal hearing, in every situation, is not necessary and there can be W.A. No.378 of 2009\n \ncompliance of the requirements of natural justice of hearing, when a right to represent is given and a decision is made on a consideration thereof.\". In Jain Exports v. Union of India, (1988) 3 SCC 579, the Apex Court held that once the show cause notice is issued and explanation submitted by the parties is considered, natural justice cannot be said to have been violated on the ground that opportunity for personal hearing was not afforded, as a huge amount was at stake. Again in Union of India v."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Personal hearing is not described as mandatory in every situation.",
+        "judgment_id": "judgment_007714",
+        "chunk_id": "judgment_007714_chunk_0022",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "A meaningful opportunity to represent and consideration of the response are identified in the quotations.",
+        "judgment_id": "judgment_007714",
+        "chunk_id": "judgment_007714_chunk_0022",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007714",
+        "chunk_id": "judgment_007714_chunk_0022",
+        "doc_url": "https://indiankanoon.org/doc/1920812"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The excerpt is precedent quotation and the adequacy of a hearing is context-dependent."
+    ],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C20",
+    "question": "How does Pijush Kanti Ghosh describe 'just compensation' under Section 110-B of the Motor Vehicles Act, 1939?",
+    "category": "direct_legal_question",
+    "difficulty": "Easy",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage describes it as fair, moderate and reasonable compensation awardable in the proved circumstances of the particular case, and says the statutory provisions leave no room for arbitrary determination.",
+    "required_answer_points": [
+      "Fair, moderate and reasonable.",
+      "Based on proved circumstances of the case.",
+      "Not arbitrary."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The question refers to the Motor Vehicles Act, 1939, as quoted in this judgment."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_004653",
+        "title": "Pijush Kanti Ghosh vs Sm. Maya Rani Chatterjee And Ors. on 24 March, 1970",
+        "court": "Calcutta High Court",
+        "year": "1970",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/898143"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_004653_chunk_0088",
+        "judgment_id": "judgment_004653",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_004653",
+        "chunk_id": "judgment_004653_chunk_0088",
+        "text": "Act. So \"just compensation\" in Section 110-B of the Motor Vehicles Act, 1939 is what is fair, moderate and rea-sonable compensation, awardable in the proved circumstances of a particular case at hand. The provisions of Sections 110-B, 110-C and 110-D of the Motor Vehicles Act, 1939 leave no room for a Claims Tribunal to determine compensation arbitrarily since the parties have been given right to adduce evidence and to be heard, and, if dissatisfied, with the award determining the quantum of compensation, may come up in appeal to a High Court under Section 110-D of the Motor Vehicles Act, 1939. The legislature has. therefore, laid down the standard for determination of quantum of compensation in Section 110-B of the Motor Vehicles Act by using the two words \"just compensation\", meaning thereby, such fair, moderate and reasonable compensation as the evidence in the particular case at hand would justify the Claims Tribunal to award in the best exercise of its judicial discretion."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Fair, moderate and reasonable.",
+        "judgment_id": "judgment_004653",
+        "chunk_id": "judgment_004653_chunk_0088",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Based on proved circumstances of the case.",
+        "judgment_id": "judgment_004653",
+        "chunk_id": "judgment_004653_chunk_0088",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Not arbitrary.",
+        "judgment_id": "judgment_004653",
+        "chunk_id": "judgment_004653_chunk_0088",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_004653",
+        "chunk_id": "judgment_004653_chunk_0088",
+        "doc_url": "https://indiankanoon.org/doc/898143"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The passage concerns the historical 1939 Act; its provisions should not be confused with the current Motor Vehicles Act framework."
+    ],
+    "generation_rationale": "Question is framed to match the proposition and attribution in the exact passage; scope limits are recorded.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  }
+]

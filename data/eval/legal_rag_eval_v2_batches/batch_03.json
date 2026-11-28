@@ -1,0 +1,870 @@
+[
+  {
+    "question_id": "C21",
+    "question": "Why did the Supreme Court set aside the High Court's order suspending the sentence in Sanjay v. Union of India?",
+    "category": "case_law_precedent",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says the High Court had not considered Section 37 of the NDPS Act for the respondent, although it relied on that provision to deny suspension to another accused. The Supreme Court set aside the order, directed the respondent to be taken into custody to serve the sentence subject to a further application, and clarified that its observations would not affect the appeal merits.",
+    "required_answer_points": [
+      "The High Court had not considered Section 37 for this respondent.",
+      "The Supreme Court set aside the order and gave the stated custody direction.",
+      "The Court preserved the merits of the appeal."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the case-specific procedural result, not a general rule on every sentence-suspension application."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005412",
+        "title": "Sanjay vs Union Of India on 20 August, 2015",
+        "court": "Madhya Pradesh High Court",
+        "year": "2015",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/19252451"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005412_chunk_0027",
+        "judgment_id": "judgment_005412",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005412",
+        "chunk_id": "judgment_005412_chunk_0027",
+        "text": "s, the confession was not retracted. The fact that the appeal cannot be heard early is not a ground for suspension of sentence. Court should made an endeavour to dispose of the appeal at the earliest. We also find that the High Court has not looked at Section 37 of the NDPS Act in so far as the respondent is concerned while on the other hand it has denied suspension of sentence to accused No.2 i.e. Zakir in view of the provisions of Section 37 of the NDPS Act. Under these circumstances, we set aside the order of the High Court and direct that the respondent be taken in custody forthwith to serve the sentence subject to any application that the respondent may move before the High Court. We also request the High Court to hear the matter expeditiously and dispose it of considering the fact that the respondent has already served six years of rigorous imprisonment. We make it clear that our observations will not have any bearing on the merits of the appeal."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "The High Court had not considered Section 37 for this respondent.",
+        "judgment_id": "judgment_005412",
+        "chunk_id": "judgment_005412_chunk_0027",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The Supreme Court set aside the order and gave the stated custody direction.",
+        "judgment_id": "judgment_005412",
+        "chunk_id": "judgment_005412_chunk_0027",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The Court preserved the merits of the appeal.",
+        "judgment_id": "judgment_005412",
+        "chunk_id": "judgment_005412_chunk_0027",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005412",
+        "chunk_id": "judgment_005412_chunk_0027",
+        "doc_url": "https://indiankanoon.org/doc/19252451"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C22",
+    "question": "What does the Gujarat High Court passage say about a divorced woman's Section 125 CrPC maintenance claim after divorce?",
+    "category": "direct_legal_question",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage states that the Supreme Court had ruled Section 125 permits payment to a divorced wife who has not remarried, if she remains unable to maintain herself, irrespective of religion. The passage also records counsel's welfare-legislation argument separately.",
+    "required_answer_points": [
+      "Attribute the proposition to the Supreme Court as recounted in the passage.",
+      "Mention non-remarriage and inability to maintain herself.",
+      "Mention the passage?s stated religion-neutral application."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Do not present counsel?s argument as the court?s holding."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001692",
+        "title": "5 Circulate To All Judicial ... vs State Of Gujarat & on 23 September, 2015",
+        "court": "Gujarat High Court",
+        "year": "2015",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/44002968"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001692_chunk_0099",
+        "judgment_id": "judgment_001692",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "text": "IST 2015 <span class=\"hidden_text\" id=\"span_65\"> R/CR.MA/8290/2015 CAV JUDGMENT</span> maintenance, beyond the period of iddat, to his divorced wife, even if she is unable to maintain herself. \n\n 12. However, Hon'ble Supreme Court has categorically ruled that Section 125 Cr.P.C, provides for payment of maintenance to a wife even after divorce, if she remains without any remarriage with another person and hence, she is entitled to claim maintenance from her husband, irrespective of her religion. Mr. K.Chellapandian, learned Additional Advocate­General argued that the Hon'ble Supreme Court has ruled that statutory law prevails over personal law of any parties, as it is a welfare legislation with a noble object of providing financial assistance to any divorced wife, who is unable to maintain herself, irrespective of any religion. \n\n 13. Relying on the decision of the Hon'ble Apex Court in Javed and others vs."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Attribute the proposition to the Supreme Court as recounted in the passage.",
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Mention non-remarriage and inability to maintain herself.",
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Mention the passage?s stated religion-neutral application.",
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001692",
+        "chunk_id": "judgment_001692_chunk_0099",
+        "doc_url": "https://indiankanoon.org/doc/44002968"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The chunk mixes a court?s description of precedent with counsel?s argument; surrounding judgment context and current statutory amendments require review."
+    ],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C23",
+    "question": "In the 2016 M/S I.C.S.A. v. Swastik Wires passage, what pre-deposit does it describe for a Section 34 challenge to an award of the Micro and Small Enterprises Facilitation Council?",
+    "category": "statutory_interpretation",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage states that to make the Section 34 application maintainable, a mandatory deposit of 75% of the awarded amount must be made in the manner directed by the court, reading the application together with Section 19 of the MSMED Act.",
+    "required_answer_points": [
+      "Identify the 75% of award amount.",
+      "Connect the pre-deposit to maintainability and Section 19 of the MSMED Act."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the 2016 passage?s account of the then-applicable procedure; check current legislation and later authority before generalizing."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000388",
+        "title": "M/S. I. C. S. A. ( India Limited ) vs M/S. Swastik Wires on 25 November, 2016",
+        "court": "Chattisgarh High Court",
+        "year": "2016",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/18842333/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000388_chunk_0033",
+        "judgment_id": "judgment_000388",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "text": "set aside the award under Section 34 of the Act of 1996, only the Court has no discretion to either waive or reduce the amount of 75% of the award as a predeposit for filing of application or appeal. Thus, legal view in this regard is clearly crystallised that the application under Section 34 of the Act of 1996 would be maintainable for setting aside the award passed by the Micro and Small Enterprises Facilitation Council constituted under Section 20 of the Act of 2006 but while filing an application, the appellant has to deposit 75% of the amount in terms of the award in the manner indicated by such court and as such, the application under Section 34 of the Act of 1996 challenging the award passed by the Facilitation Council has to be read along with Section 19 of the Act of 2006 and in order to make the application under Section 34 of the Act of 1996 maintainable and duly constituted, a mandatory deposit of 75% of awarded amount W.P.(Art. 227)No.699/2015 <span class=\"hidden_text\" id=\"span_15\"> </span> has to be made in the manner directed by the court trying that application. \n\n27."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify the 75% of award amount.",
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Connect the pre-deposit to maintainability and Section 19 of the MSMED Act.",
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/18842333/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Historical statutory/procedural statement; later legal developments are not reviewed."
+    ],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C24",
+    "question": "Which territorial-jurisdiction questions did GE Capital Transportation list for Section 138 NI Act cases in the excerpt?",
+    "category": "direct_legal_question",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The excerpt frames questions about jurisdiction based on presentation of the cheque to the drawee bank in New Delhi, dishonour and return of the unpaid cheque there, and issuance of the statutory notice from New Delhi.",
+    "required_answer_points": [
+      "Presentation to drawee bank in New Delhi.",
+      "Dishonour/return of the cheque in New Delhi.",
+      "Issuance of statutory notice from New Delhi."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The selected chunk lists issues for decision; it does not by itself establish how each issue was resolved."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_002803",
+        "title": "Ge Capital Transportation ... vs Rahisuddin Khan on 9 September, 2011",
+        "court": "Delhi High Court",
+        "year": "2011",
+        "case_type": "Industrial&Labour",
+        "doc_url": "https://indiankanoon.org/doc/1987479"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_002803_chunk_0029",
+        "judgment_id": "judgment_002803",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_002803",
+        "chunk_id": "judgment_002803_chunk_0029",
+        "text": "Ld. Counsel submits, thereafter this Court in Religare Invest (supra) has reiterated the aforesaid position of law and the same has been followed by this Court in the case of GE Capital (supra). \n\n21. The issues arising for consideration in the present petition are as under:-\n I) Whether learned Magistrate has a jurisdiction to try the cases under Section 138 NI Act on account of presentation of cheque to the drawee bank (Bank of the respondent/accused) in New Delhi by the petitioner/complainant through its Bank (collecting bank) at New Delhi?; II) Whether Ld.MM has jurisdiction to try the cases under Section 138 NI Act on account of dishonour of cheque at New Delhi by the drawee <span class=\"hidden_text\" id=\"span_16\"> Crl.Rev No.170/2010 </span> bank (bank of the respondent/accused) and return of unpaid cheque because of insufficiency of funds in the account of the respondent/accused by the drawee bank at New Delhi to the petitioner / complainant bank (collecting bank) at New Delhi?;\n III) Whether Ld.MM has jurisdiction to try the cases under Section 138 NI Act on account of issuance of statutory notice to the respondent/accused from New Delhi by the petitioner/complainant in view of the judgment of the Supreme apex Court in case of K.Bhaskran (supra) in spite of the judgment of the Supreme Court in case of M/s Harman Electronics(supra). \n\n22."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Presentation to drawee bank in New Delhi.",
+        "judgment_id": "judgment_002803",
+        "chunk_id": "judgment_002803_chunk_0029",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Dishonour/return of the cheque in New Delhi.",
+        "judgment_id": "judgment_002803",
+        "chunk_id": "judgment_002803_chunk_0029",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Issuance of statutory notice from New Delhi.",
+        "judgment_id": "judgment_002803",
+        "chunk_id": "judgment_002803_chunk_0029",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_002803",
+        "chunk_id": "judgment_002803_chunk_0029",
+        "doc_url": "https://indiankanoon.org/doc/1987479"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Question is about the issues framed, not the holding; a later chunk is needed to evaluate the jurisdictional rule."
+    ],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C25",
+    "question": "What information must a Section 65B(4) certificate contain according to the checklist reproduced in State v. Dayanand?",
+    "category": "statutory_interpretation",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The excerpt lists a certificate identifying the electronic record, describing how it was produced, giving particulars of the device, addressing the applicable Section 65B(2) conditions, and signed by a person occupying a responsible official position concerning the device's operation.",
+    "required_answer_points": [
+      "Identify the record.",
+      "Describe production method.",
+      "Give device particulars.",
+      "Address Section 65B(2) conditions.",
+      "Be signed by a responsible official."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the Evidence Act text/interpretation reproduced in a 2014 trial-court judgment; it is not a statement of current evidence legislation."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_011081",
+        "title": "State vs . Dayanand Etc. on 16 October, 2014",
+        "court": "Delhi District Court",
+        "year": "2014",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/36174180/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_011081_chunk_0152",
+        "judgment_id": "judgment_011081",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "text": "uracy of its contents; and\n\n (iv) The information contained in the record should be a reproduction or derivation from the information fed into the computer in the ordinary course of the said activity. Under Section 65B(4) of the Evidence Act, if it is desired to give a statement in any proceedings pertaining to an electronic record, it is permissible provided the following conditions are satisfied:\n (a) There must be a certificate which identifies the electronic record containing the statement;\n (b) The certificate must describe the manner in which the electronic record was produced;\n (c) The certificate must furnish the particulars of the device involved in the production of that record;\n (d) The certificate must deal with the applicable conditions mentioned under Section 65B(2) of the Evidence Act; and SC no. 108/11 Dtd...16.10.2014 Pg... 63 of 66\n\n (e) The certificate must be signed by a person occupying a responsible official position in relation to the operation of the relevant device."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify the record.",
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Describe production method.",
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Give device particulars.",
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Address Section 65B(2) conditions.",
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "answer_point_index": 4,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Be signed by a responsible official.",
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "answer_point_index": 5,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_011081",
+        "chunk_id": "judgment_011081_chunk_0152",
+        "doc_url": "https://indiankanoon.org/doc/36174180/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C26",
+    "question": "How does Murali v. State of Kerala describe the relationship between Section 113B of the Evidence Act and Section 304B IPC?",
+    "category": "statutory_interpretation",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says Section 113B's presumption is relevant only to a prosecution under Section 304B IPC because it covers dowry deaths and no other offence.",
+    "required_answer_points": [
+      "State the connection to Section 304B prosecution.",
+      "State the passage?s limitation to dowry-death offences."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This reports the 2005 judgment?s interpretation of the statutory provisions."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_001744",
+        "title": "Murali vs State Of Kerala on 7 November, 2005",
+        "court": "Kerala High Court",
+        "year": "2005",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/333155"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_001744_chunk_0029",
+        "judgment_id": "judgment_001744",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_001744",
+        "chunk_id": "judgment_001744_chunk_0029",
+        "text": "he offence of dowry death for the culpable conduct of the husband or his relative - i.e. imprisonment for a term which shall not be less than 7 years, but it may extend to imprisonment for life. \n\n19. It will be apposite to refer to another amendment that has been brought in by the very same amendment by which Section 304B found its way to the Indian Penal Code viz. Section 113B of the Evidence Act. Again, for the sake of convenience, I shall extract Section 113B:\n Section 113B. Presumption as to dowry death: When the question is whether a person has committed the dowry death of a woman and it is shown that soon before her death such woman had been subjected by such person to cruelty or harassment for, or in connection with, any demand for dowry, the Court shall presume that such person had caused the dowry death. Section 113B can have relevance only to a prosecution under Section 304B I.P.C, as it covers only dowry deaths and no other offence at all."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "State the connection to Section 304B prosecution.",
+        "judgment_id": "judgment_001744",
+        "chunk_id": "judgment_001744_chunk_0029",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the passage?s limitation to dowry-death offences.",
+        "judgment_id": "judgment_001744",
+        "chunk_id": "judgment_001744_chunk_0029",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_001744",
+        "chunk_id": "judgment_001744_chunk_0029",
+        "doc_url": "https://indiankanoon.org/doc/333155"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C27",
+    "question": "What forms of conduct does the Hans Raj Sharma passage describe as potentially constituting cruelty or harassment under Section 498A IPC?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage includes mental cruelty or physical torture where conduct creates a reasonable apprehension that living with the husband would harm the woman's life or safety. It also says harassment for failure to meet an unlawful property or valuable-security demand can constitute cruelty, but clarifies that not every kind of harassment is punishable under Section 498A.",
+    "required_answer_points": [
+      "Mental cruelty or physical torture may be included.",
+      "The described conduct may create reasonable apprehension of harm to life or safety.",
+      "Harassment tied to an unlawful property/security demand is addressed.",
+      "Not every form of harassment is punishable under the section."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The answer must retain the passage's limiting qualification that not every harassment is covered."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_007234",
+        "title": "Hans Raj Sharma & Ors. vs State Govt. Of N.C.T. Of Delhi on 2 March, 2010",
+        "court": "Delhi High Court",
+        "year": "2010",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/157370081"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_007234_chunk_0015",
+        "judgment_id": "judgment_007234",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "text": "ill also constitute cruelty, as defined in the explanation to Section 498-A of IPC. Of course, the expression „cruelty‟ would take in its ambit mental cruelty as well as physical torture of the woman. If the conduct of the accused with a woman is likely to cause a reasonable apprehension in her mind that her living with the husband will be harmful and injurious to her life and safety, such a conduct would attract criminal liability, envisaged in Section 498-A of IPC. \n\n11. If the woman has harassed on account of her failure or the failure of her relatives to meet an unlawful demand for property or valuable security, that also constitutes cruelty, within the meaning of Section 498-A of IPC. The expression „harassment‟ has not been defined in Section 498-A of IPC, but its dictionary meaning is to subject someone to continuous vexatious attacks, questions, demands or other unpleasantness, etc. But, it is not harassment of every nature which is punishable under Section 498-A of IPC."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Mental cruelty or physical torture may be included.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The described conduct may create reasonable apprehension of harm to life or safety.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Harassment tied to an unlawful property/security demand is addressed.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Not every form of harassment is punishable under the section.",
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "answer_point_index": 4,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_007234",
+        "chunk_id": "judgment_007234_chunk_0015",
+        "doc_url": "https://indiankanoon.org/doc/157370081"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C28",
+    "question": "In Dnyaneshwar, how does the passage distinguish proof of Section 498A cruelty from proof of abetment under Section 306?",
+    "category": "case_law_precedent",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage recounts a cited case where cruelty and harassment under Section 498A were proved but the evidence did not justify an active role in instigating suicide under Section 306. It then says that in Dnyaneshwar itself there was insufficient material for abetment. Thus proof of cruelty did not, in the passage, establish the separate instigation element.",
+    "required_answer_points": [
+      "Distinguish cruelty/harassment from instigation to suicide.",
+      "State the prior case?s separate conclusion.",
+      "State the passage?s finding of insufficient abetment material in the present matter."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The passage discusses distinct offences and case records; do not infer that Section 498A automatically proves Section 306."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005074",
+        "title": "Dnyaneshwar vs The State Of Maharashtra on 9 October, 2013",
+        "court": "Bombay High Court",
+        "year": "2013",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/136118014"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005074_chunk_0050",
+        "judgment_id": "judgment_005074",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005074",
+        "chunk_id": "judgment_005074_chunk_0050",
+        "text": "gh Dhanjal vs. State of Maharashtra, reported in 2006 Cri. L.J., Page No.185, it was the case of abetment to commit suicide under Section 306 and there was charge under Section 498-A of I.P.C. \n also. The Hon'ble Court discussed the evidence of that matter and found that even though the prosecution had proved the case of cruelty and harassment as contemplated under Section 498-A, still there was nothing to justify more active role played by accused No.1 of instigation to commit suicide. \n cria160.12 . In the present matter also there is no sufficient material regarding abetment to commit suicide. \n\n 27. Section 498-A of I.P.C. reads as under:-\n \"498-A. Husband or relative of husband of a woman subjecting her to cruelty.- Whoever, being the husband or the relative of the husband of a woman, subjects such woman to cruelty shall be punished with imprisonment for a term which may extend to three years and shall also be liable to fine."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish cruelty/harassment from instigation to suicide.",
+        "judgment_id": "judgment_005074",
+        "chunk_id": "judgment_005074_chunk_0050",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the prior case?s separate conclusion.",
+        "judgment_id": "judgment_005074",
+        "chunk_id": "judgment_005074_chunk_0050",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the passage?s finding of insufficient abetment material in the present matter.",
+        "judgment_id": "judgment_005074",
+        "chunk_id": "judgment_005074_chunk_0050",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005074",
+        "chunk_id": "judgment_005074_chunk_0050",
+        "doc_url": "https://indiankanoon.org/doc/136118014"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The chunk relies on a prior case and reports the present case; full neighboring reasoning is needed before treating as a general doctrinal rule."
+    ],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C29",
+    "question": "Which factors does Morgan Stanley Mutual Fund list for deciding whether to grant an ex parte injunction?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The excerpt lists possible serious or irreparable harm to the plaintiff; whether refusal would cause greater injustice than grant; when the plaintiff learned of the act; acquiescence; utmost good faith; limiting any order's duration; and general prima facie case, balance of convenience and irreparable-loss considerations.",
+    "required_answer_points": [
+      "Address harm/mischief and comparative injustice.",
+      "Address timing of notice and acquiescence.",
+      "Address utmost good faith.",
+      "Address limited duration and general interim-relief factors."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The excerpt says these factors should weigh in the decision; it does not make each a mechanically mandatory element in every case."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_004948",
+        "title": "Morgan Stanley Mutual Fund vs Kartick Das on 20 May, 1994",
+        "court": "Supreme Court of India",
+        "year": "1994",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1120137/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_004948_chunk_0046",
+        "judgment_id": "judgment_004948",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_004948",
+        "chunk_id": "judgment_004948_chunk_0046",
+        "text": "auses' would require to be evolved.judicially as has been done in cases such as Sanchaita case I etc. ? \n\n36. As a principle, ex parte injunction could be granted only under exceptional circumstances. The factors which should weigh with the court in the grant of ex parte injunction are-\n(a) whether irreparable or serious mischief will ensue to the plaintiff;\n(b) whether the refusal of ex parte injunction would involve greater injustice than the grant of it would involve;\n+ Ed.: After amendment by Act 50 of 1993 (w.e.f. 18 1993), S. 2(1)(r) of the Consumer Protection Act, 1986 provides its own definition of 'unfair trade practice'. \n\n (c) the court will also consider the time at which the plaintiff first had notice of the act complained so that the making of improper order against a party in his absence is prevented;\n (d) the court will consider whether the plaintiff had acquiesced for sometime and in such circumstances it will not grant ex parte injunction;\n (e) the court would expect a party applying for ex parte injunction to show utmost good faith in making the application. \n\n (f) even if granted, the ex parte injunction would be for a limited period of time. \n\n (g) General principles like prima facie case balance of convenience and irreparable loss would also be considered by the court. \n\n 37."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Address harm/mischief and comparative injustice.",
+        "judgment_id": "judgment_004948",
+        "chunk_id": "judgment_004948_chunk_0046",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Address timing of notice and acquiescence.",
+        "judgment_id": "judgment_004948",
+        "chunk_id": "judgment_004948_chunk_0046",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Address utmost good faith.",
+        "judgment_id": "judgment_004948",
+        "chunk_id": "judgment_004948_chunk_0046",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Address limited duration and general interim-relief factors.",
+        "judgment_id": "judgment_004948",
+        "chunk_id": "judgment_004948_chunk_0046",
+        "answer_point_index": 4,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_004948",
+        "chunk_id": "judgment_004948_chunk_0046",
+        "doc_url": "https://indiankanoon.org/doc/1120137/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "held_out_test",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C30",
+    "question": "What did Mawahedduddin hold about whether an arbitrator could award solatium under Section 8(1)(e) in the case before it?",
+    "category": "case_law_precedent",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The court held that, on the facts and circumstances, compensation under Section 8(1)(e) included solatium; it said the arbitrator could award 15% solatium and directed payment of that amount, with 4% interest on the solatium.",
+    "required_answer_points": [
+      "Tie the interpretation to Section 8(1)(e) and the case?s facts.",
+      "State the 15% solatium and 4% interest directions."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is a 1983, case-specific award under the statute discussed; do not treat the rate or rule as universal or current."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000078",
+        "title": "Mawahedduddin And Ors. vs The Collector, Hyderabad on 23 December, 1983",
+        "court": "Andhra High Court",
+        "year": "1983",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1367219/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000078_chunk_0045",
+        "judgment_id": "judgment_000078",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "text": "lands. The solatium is part of compensation and the compensation is intended to amend or recompensate the loss occasioned to the owner or injuri9es effected on the owner by exercise of eminent domain. We therefore, hold that the word 'compensation' under Section 8 (1) (e) encompasses within its ambit the payment of solatium under the given facts and circumstances of a case. The Arbitrator while awarding just compensation in considering the facts and circumstances is also competent to award solatium at the rate of 15%. The Act by necessary implication did not exclude the application of this principle of payment of solatium. Accordingly, we direct the Competent Authority on the facts of this case to pay solatium on the total amount of compensation at 15% awarded to the appellants as part of the compensation determing by the authorities below and the appellants are also entitled for payment of interest at 4% per annum on solatium as well."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Tie the interpretation to Section 8(1)(e) and the case?s facts.",
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State the 15% solatium and 4% interest directions.",
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000078",
+        "chunk_id": "judgment_000078_chunk_0045",
+        "doc_url": "https://indiankanoon.org/doc/1367219/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Historical statute and case-specific rates; broader applicability requires legal review."
+    ],
+    "generation_rationale": "The question is bounded to the exact quoted or decided proposition in the selected judgment; qualifications record attribution and temporal limits.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  }
+]

@@ -1,6 +1,7 @@
 FROM python:3.11.9-slim
 
 WORKDIR /app
+ENV HF_HOME=/models/huggingface
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

@@ -1,0 +1,368 @@
+{
+  "verification_scope": "Codex single-model self-review only; no independent LLM or human legal validation.",
+  "active_candidate_count": 99,
+  "self_review_passed_count": 55,
+  "self_review_flagged_count": 44,
+  "rejected_count": 1,
+  "flagged_candidates": [
+    {
+      "question_id": "C02",
+      "question": "In Patel Maganbhi Chaturbhai (1966), what date does the judgment identify for determining market value under Section 23(1) of the Land Acquisition Act?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical statutory text and later amendments are outside this passage; human review should confirm intended temporal framing."
+      ]
+    },
+    {
+      "question_id": "C03",
+      "question": "What conclusion did the Supreme Court reach in Union of India v. Filip Tiago de Gama about higher Section 23(2) solatium in the case before it?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The statutory transition context is important; the full judgment should be consulted before using this as a general rule."
+      ]
+    },
+    {
+      "question_id": "C06",
+      "question": "According to the Associate Builders discussion reproduced in MBL Infrastructures, which four sub-heads are listed under Public Policy of India for Section 34 review?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "This is a precedent summary within another judgment, not a standalone full statement of Section 34 doctrine; review against surrounding discussion before benchmark use."
+      ]
+    },
+    {
+      "question_id": "C07",
+      "question": "In Dr. Vijay Mallya v. Delhi International Airport, who does the Section 138 notice go to when the cheque drawer is a company, and does the passage require a separate notice to Section 141 persons?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The judgment is from a district court and the case-specific procedural posture may matter; human legal review is recommended before treating the proposition as a general rule."
+      ]
+    },
+    {
+      "question_id": "C08",
+      "question": "What evidentiary consequence did Abhay Singh state when the CD copy of a memory card lacked a Section 65B(4) certificate obtained at the time of taking the documents?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical Evidence Act framing; current statutory regime is not evaluated in this question."
+      ]
+    },
+    {
+      "question_id": "C10",
+      "question": "In the version of Section 20 quoted in Md. Anzar, what circumstances are listed as grounds on which a court may decline specific performance?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The passage is statutory text quoted in a 2016 judgment; amendments and the outcome of the case are outside this question."
+      ]
+    },
+    {
+      "question_id": "C12",
+      "question": "What did the Kerala High Court say about when a woman treated socially as a wife may be considered a 'relative of the husband' for Section 498A IPC?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The proposition is fact-sensitive and concerns the court?s interpretation in this judgment; human legal review is advised before generalization."
+      ]
+    },
+    {
+      "question_id": "C15",
+      "question": "According to the quoted Meena Vijay Khetan passage, does the need for judicial discretion in specific performance make the dispute non-arbitrable?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The excerpt is a quotation of precedent; surrounding holdings and later legal developments are not assessed."
+      ]
+    },
+    {
+      "question_id": "C18",
+      "question": "What two limitation periods does Brij Kishore Paswan describe for a Section 18 reference under the Land Acquisition Act, 1894?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical statute and exact notice/award facts matter; human review advised before general use."
+      ]
+    },
+    {
+      "question_id": "C19",
+      "question": "According to the quoted natural-justice authorities in T. Sudheer, is a personal hearing required in every case?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The excerpt is precedent quotation and the adequacy of a hearing is context-dependent."
+      ]
+    },
+    {
+      "question_id": "C20",
+      "question": "How does Pijush Kanti Ghosh describe 'just compensation' under Section 110-B of the Motor Vehicles Act, 1939?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The passage concerns the historical 1939 Act; its provisions should not be confused with the current Motor Vehicles Act framework."
+      ]
+    },
+    {
+      "question_id": "C22",
+      "question": "What does the Gujarat High Court passage say about a divorced woman's Section 125 CrPC maintenance claim after divorce?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The chunk mixes a court?s description of precedent with counsel?s argument; surrounding judgment context and current statutory amendments require review."
+      ]
+    },
+    {
+      "question_id": "C23",
+      "question": "In the 2016 M/S I.C.S.A. v. Swastik Wires passage, what pre-deposit does it describe for a Section 34 challenge to an award of the Micro and Small Enterprises Facilitation Council?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical statutory/procedural statement; later legal developments are not reviewed."
+      ]
+    },
+    {
+      "question_id": "C24",
+      "question": "Which territorial-jurisdiction questions did GE Capital Transportation list for Section 138 NI Act cases in the excerpt?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Question is about the issues framed, not the holding; a later chunk is needed to evaluate the jurisdictional rule."
+      ]
+    },
+    {
+      "question_id": "C28",
+      "question": "In Dnyaneshwar, how does the passage distinguish proof of Section 498A cruelty from proof of abetment under Section 306?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The chunk relies on a prior case and reports the present case; full neighboring reasoning is needed before treating as a general doctrinal rule."
+      ]
+    },
+    {
+      "question_id": "C30",
+      "question": "What did Mawahedduddin hold about whether an arbitrator could award solatium under Section 8(1)(e) in the case before it?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical statute and case-specific rates; broader applicability requires legal review."
+      ]
+    },
+    {
+      "question_id": "C32",
+      "question": "Compare the valuation date discussed in Patel Maganbhi with the transition issue for higher solatium in Filip Tiago de Gama. What date-related question does each address?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The two passages concern different statutory provisions and historical amendment periods; legal reviewer should confirm comparison framing."
+      ]
+    },
+    {
+      "question_id": "C33",
+      "question": "How does the Section 125 maintenance framework in M.P. Mary relate to the divorced-wife situation described in the Gujarat passage?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Requires careful distinction between a court?s account of precedent and counsel?s submissions; current statutory scope not independently reviewed."
+      ]
+    },
+    {
+      "question_id": "C34",
+      "question": "What is the difference between the Section 34 challenge grounds summarized in MBL Infrastructures and the pre-deposit issue in I.C.S.A. v. Swastik Wires?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Different statutory aspects and historical procedural law; current legal effect not independently verified."
+      ]
+    },
+    {
+      "question_id": "C35",
+      "question": "How do the Section 65B passages in Dayanand and Abhay Singh address certificate content versus certificate adequacy in the facts?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Both passages are historical Evidence Act material; applicability under current evidence legislation needs legal review."
+      ]
+    },
+    {
+      "question_id": "C37",
+      "question": "How do the prosecutor-notice statements differ between the anticipatory-bail principles summarized in Siddharam and the Section 37 NDPS bail passage in K.K. Ashraf?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Statutory contexts differ; legal reviewer should confirm that the contrast is not read as a universal conflict."
+      ]
+    },
+    {
+      "question_id": "C39",
+      "question": "How do the two arbitration-related passages treat discretion: the public-policy review in MBL Infrastructures and forum choice for specific-performance disputes in the Delhi judgment?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The relationship is comparative but involves distinct issues and a quoted precedent; full-context legal review recommended."
+      ]
+    },
+    {
+      "question_id": "C40",
+      "question": "How do Mawahedduddin and Filip Tiago de Gama discuss solatium under different land-acquisition provisions?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical statutory regimes and different provisions; human reviewer should confirm comparison framing."
+      ]
+    },
+    {
+      "question_id": "C44",
+      "question": "Which jurisdictional principles does Sm. Krishnamoni Dasi list for deciding whether a civil court may examine a special tribunal?s authority?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The judgment is old and the excerpt is part of a multi-principle list; human review should check the complete list and current precedent."
+      ]
+    },
+    {
+      "question_id": "C46",
+      "question": "How does Narayana Raju distinguish the Section 6 declaration time limit before and after the 1984 amendment to the Land Acquisition Act?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical transition rules should not be used without checking dates and amendments applicable to a particular acquisition."
+      ]
+    },
+    {
+      "question_id": "C49",
+      "question": "What minimum period of continuous desertion appears in the Section 13(1)(ib) clause quoted in Vegi Jagadesh Kumar?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Historical statutory text; current law and amendments require separate review."
+      ]
+    },
+    {
+      "question_id": "C53",
+      "question": "Why does the Koli Bharatbhai passage say cancellation of bail should not be lightly ordered?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Precedent summary, not complete bail-cancellation doctrine."
+      ]
+    },
+    {
+      "question_id": "C54",
+      "question": "What consequence does Wigman Electrical state follows when a special law sets a limitation period for a refund application?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Broad, statute-dependent statement should be human-reviewed."
+      ]
+    },
+    {
+      "question_id": "C56",
+      "question": "How do Fakrudeen and Pahar Singh connect Sections 34 and 149 IPC to proof of shared intention in their respective cases?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Legal reviewer should assess sufficiency of this cross-case comparison."
+      ]
+    },
+    {
+      "question_id": "C57",
+      "question": "According to petitioners' counsel's contentions recorded in A. K. Roy, why did counsel argue that an ordinance could not deprive a person of life or liberty under Article 21?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Retained only as a source-attribution extraction candidate. Do not use it to test the Court's holding; human review should confirm the question's intended use."
+      ]
+    },
+    {
+      "question_id": "C59",
+      "question": "What conduct appears as the adultery ground in the Section 13 text quoted in Vegi Jagadesh Kumar?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Temporal framing requires human legal review."
+      ]
+    },
+    {
+      "question_id": "C64",
+      "question": "For an NIA Special Court bail order, what route does the passage in Bharat Mohan Rateshwar describe for a party seeking to challenge the decision?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The selected passage quotes another decision; current statutory procedure and the judgment?s full holding need legal review."
+      ]
+    },
+    {
+      "question_id": "C68",
+      "question": "What separate procedural barriers to challenging an arbitral award appear in I.C.S.A. v. Swastik Wires and Reliance Communications?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Different statutory regimes and dates; the comparison should not imply the pre-deposit applies to every arbitration challenge."
+      ]
+    },
+    {
+      "question_id": "C71",
+      "question": "What defects did the High Court identify in the dismissal orders discussed in U.P. State Co-operative Land Development Bank v. Chandra Bhan Dubey?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The excerpt describes the High Court?s view and may not be the final holding of the Supreme Court case."
+      ]
+    },
+    {
+      "question_id": "C74",
+      "question": "What future-income adjustment does the motor-accident passage discuss for a self-employed person or a person on fixed wages?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The excerpt is a secondary case summary of an older rule; current Supreme Court guidance must be checked."
+      ]
+    },
+    {
+      "question_id": "C76",
+      "question": "How does the Section 20 quotation in Md. Anzar characterize judicial discretion, and what position did counsel take in K.S. Vidyanadam about a rise in prices?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The second proposition is explicitly counsel?s argument; final judgment context must be read before using it as a legal rule."
+      ]
+    },
+    {
+      "question_id": "C83",
+      "question": "What prejudice rule does the Biomedical Lifescience passage quote for an alleged natural-justice breach?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The passage is a precedent quotation with an explicit caution and exception; full context should be checked."
+      ]
+    },
+    {
+      "question_id": "C85",
+      "question": "How do Chanderwati and Parvathi Amma address different proof or adjustment issues arising in partition disputes?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Cross-case synthesis connects distinct partition issues; review whether this is useful as a benchmark reasoning item."
+      ]
+    },
+    {
+      "question_id": "C90",
+      "question": "What did the Supreme Court decide in its 2023 judgment about the 2019 changes to Article 370 and the timeline for restoration of statehood?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Related records are search leads only, not direct decisions on the requested issue and not qrels; mapped IDs have no judged supporting excerpts."
+      ]
+    },
+    {
+      "question_id": "C94",
+      "question": "How does Jigneshkumar distinguish statutory divorce grounds from the High Court?s limits, and how does that compare with the Section 13 grounds quoted in Vegi Jagadesh Kumar?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Human reviewer should confirm the intended cross-judgment comparison and current-law scope."
+      ]
+    },
+    {
+      "question_id": "C97",
+      "question": "Is the Citizenship (Amendment) Act, 2019 constitutional, and who is eligible under it?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "No human review of all citizenship-related judgments; the scoped search cannot establish absolute absence."
+      ]
+    },
+    {
+      "question_id": "C98",
+      "question": "Can an individual be designated as a terrorist under the 2019 amendment to the Unlawful Activities (Prevention) Act, and what process applies?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "Broader UAPA search leads were not fully reviewed; do not treat this as proof the corpus lacks the material."
+      ]
+    },
+    {
+      "question_id": "C99",
+      "question": "Does the Bharatiya Nagarik Suraksha Sanhita, 2023 permit an electronic FIR under Section 173, and what follow-up is required?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "No complete manual review of all FIR/electronic-communication discussions; absence is not conclusive."
+      ]
+    },
+    {
+      "question_id": "C100",
+      "question": "What conditions does Section 61 or 62 of the Bharatiya Sakshya Adhiniyam, 2023 impose for proving electronic records?",
+      "verification_status": "self_review_flagged",
+      "issues": [
+        "The related passages concern former Evidence Act Section 65B, not the requested BSA provisions; human review is required before judging relevance."
+      ]
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "question_id": "C95",
+      "question": "How do Murali and Radhey Shyam describe the relationship between the Section 304B IPC offence and the Section 113B Evidence Act presumption?",
+      "reason": "Substantially duplicates the Section 304B/113B proposition already covered by C09, C26 and C36; rejected rather than retained as a superficial paraphrase."
+    }
+  ]
+}

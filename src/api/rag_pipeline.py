@@ -440,6 +440,42 @@ def build_judgment_sources(chunks: list[dict]) -> list[dict]:
     return sources
 
 
+def _build_evaluation_context(chunks: list[dict], sources: list[dict] | None = None) -> dict:
+    """Build private evidence provenance for the offline answer evaluator."""
+    sources = sources if sources is not None else build_judgment_sources(chunks)
+    source_records = []
+    for source in sources:
+        chunk_ids = list(source.get("chunk_ids") or [])
+        judgment_id = None
+        for chunk_id in chunk_ids:
+            match = re.match(r"^(.*)_chunk_\d+$", chunk_id)
+            if match:
+                judgment_id = match.group(1)
+                break
+        source_records.append({
+            "source_id": str(source.get("source_id", "")),
+            "judgment_id": judgment_id,
+            "chunk_ids": chunk_ids,
+            "doc_url": source.get("url", ""),
+        })
+
+    evidence = []
+    for chunk in chunks:
+        meta = chunk.get("metadata") or {}
+        evidence.append({
+            "chunk_id": meta.get("chunk_id"),
+            "text": chunk.get("text", ""),
+            "metadata": {
+                key: meta.get(key)
+                for key in (
+                    "doc_url", "judgment_title", "court_type", "year", "case_type",
+                )
+                if meta.get(key) is not None
+            },
+        })
+    return {"chunks": evidence, "sources": source_records}
+
+
 def validate_source_references(answer: str, sources: list[dict]) -> dict:
     """Check citation IDs exist; this does not assess evidentiary support."""
     valid_ids = {str(source.get("source_id")) for source in sources}
@@ -494,7 +530,9 @@ def rag_query(
     query: str,
     retriever: HybridRetriever,
     top_k: int = 5,
-    filter_case_type: str = None
+    filter_case_type: str = None,
+    *,
+    include_evaluation_context: bool = False,
 ) -> dict:
     """
     Full RAG pipeline with self-healing.
@@ -686,7 +724,7 @@ def rag_query(
         answer = generate_answer(query, chunks, intent)
     except Exception as exc:
         answer_generation_ms = (time.perf_counter() - generation_started) * 1000
-        raise RAGGenerationError(
+        error = RAGGenerationError(
             "Answer generation", relevance_score, False, exc,
             rewrite_attempted=rewrite_attempted,
             retry_attempted=retry_attempted,
@@ -695,7 +733,10 @@ def rag_query(
             retry_succeeded=retry_succeeded,
             retry_failed=retry_failed,
             retrieval_diagnostics=retrieval_diagnostics,
-        ) from exc
+        )
+        if include_evaluation_context:
+            error._evaluation_context = _build_evaluation_context(chunks)
+        raise error from exc
     answer_generation_ms = (time.perf_counter() - generation_started) * 1000
 
     # Recovery requires adequate retry relevance and a completed answer.
@@ -772,7 +813,7 @@ def rag_query(
     if os.getenv("RAG_DIAGNOSTICS", "").strip().lower() in {"1", "true", "yes"}:
         logger.info("rag_diagnostics=%s", json.dumps(trace, ensure_ascii=False))
 
-    return {
+    result = {
         "query": query,
         "answer": answer,
         "sources": sources,
@@ -813,6 +854,12 @@ def rag_query(
             ])) or None
         )
     }
+    # Evaluation-only passage text is opt-in and is not part of QueryResponse.
+    if include_evaluation_context:
+        result["_evaluation_context"] = _build_evaluation_context(
+            chunks, grouped_sources,
+        )
+    return result
 
 
 if __name__ == "__main__":

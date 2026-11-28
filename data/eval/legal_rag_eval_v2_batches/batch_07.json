@@ -1,0 +1,853 @@
+[
+  {
+    "question_id": "C61",
+    "question": "What effect does S.J.S. Business Enterprises say an alternative remedy has on the High Court's Article 226 jurisdiction?",
+    "category": "direct_legal_question",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says an adequate alternative remedy is a factor in the High Court's discretion to issue a writ, but does not remove the Court's jurisdiction. It adds that if a party has already availed itself of the alternative remedy, entertaining the writ petition would not be appropriate.",
+    "required_answer_points": [
+      "Alternative remedy affects discretion, not jurisdiction.",
+      "Already availing the remedy may make entertaining the writ petition inappropriate."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The judgment's statement is contextual; it does not eliminate other limits on writ relief."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_005010",
+        "title": "M/S S.J.S. Business Enterprises ... vs State Of Bihar And Ors on 17 March, 2004",
+        "court": "Supreme Court of India",
+        "year": "2004",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1770523/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_005010_chunk_0014",
+        "judgment_id": "judgment_005010",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "text": "High Court under Article 226 is unbelievable, the question still remains whether the filing of the suit can be said to be a fact material to the disposal of the writ petition on merits. We think not. The existence of an adequate or suitable alternative remedy available to a litigant is merely a factor which a Court entertaining an application under Article 226 will consider for exercising the discretion to issue a writ under Article 226 . But the existence of such remedy does not impinge upon the jurisdiction of the High Court to deal with the matter itself if it is in a position to do so on the basis of the affidavits filed. If however a party has already availed of the alternative remedy while invoking the jurisdiction under Article 226, it would not be appropriate for the Court to entertain the writ petition. The Rule is based on public policy but the motivating factor is the existence of a parallel jurisdiction in another Court. But this Court has also held in C. B. Gosain Bhan V."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Alternative remedy affects discretion, not jurisdiction.",
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Already availing the remedy may make entertaining the writ petition inappropriate.",
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "doc_url": "https://indiankanoon.org/doc/1770523/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C62",
+    "question": "Who is excluded from the definition of consumer in the commercial-purpose statement quoted in U.P. Power Corporation v. Anis Ahmad?",
+    "category": "direct_legal_question",
+    "difficulty": "Easy",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says people availing services for a commercial purpose do not fall within the Consumer Protection Act, 1986 definition of consumer and cannot be complainants before the Consumer Forum.",
+    "required_answer_points": [
+      "Services availed for commercial purpose.",
+      "The passage connects the exclusion to consumer/complainant status."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The question asks what the 2013 judgment states about the 1986 Act."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_008062",
+        "title": "U.P.Power Corporation Ltd. & Ors vs Anis Ahmad on 1 July, 2013",
+        "court": "Supreme Court of India",
+        "year": "2013",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/55216283/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_008062_chunk_0038",
+        "judgment_id": "judgment_008062",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "text": "that person(s) availing services for 'commercial purpose' do not fall within the meaning of \"consumer\" and cannot be a \"complainant\" for the purpose of filing a \"complaint\" before the Consumer Forum. 23. \"Service\" as defined under Section 2(1)(o) of the Consumer Protection Act, 1986 includes supply of electrical or other energy and reads as follows:\n \"2(1)(o)\"service\" means service of any description which is made available to potential (users and includes, but not limited to, the provision of) facilities in connection with banking, financing insurance, transport, processing, supply of electrical or other energy, board or lodging or both, (housing construction,) entertainment, amusement or the purveying of news or other information, but does not include the rendering of any service free of charge or under a contract of personal service.\" Therefore, a consumer within the meaning under Section 2(1) (d) may file a valid complaint in respect of supply of electrical or other energy, if the complaint contains allegation of unfair trade practice or restrictive trade practice; or there is a defective goods; deficiency in services; hazardous services or a price in excess of the price fixed by or under any law etc."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Services availed for commercial purpose.",
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The passage connects the exclusion to consumer/complainant status.",
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "doc_url": "https://indiankanoon.org/doc/55216283/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C63",
+    "question": "When does Ghaziabad Development Authority say a statutory or public authority may be liable to compensate under the Consumer Protection Act?",
+    "category": "case_law_precedent",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says the Commission has jurisdiction over services rendered by statutory and public authorities. It says such authorities become liable to compensate for misfeasance in public office, i.e. an act that is oppressive, capricious, arbitrary or negligent, provided a citizen suffers loss or injury. It further says the Commission/Forum must determine that the suffering is due to a malafide, capricious or oppressive act.",
+    "required_answer_points": [
+      "Service by a statutory/public authority can fall within the Act's reach.",
+      "Identify the types of conduct listed.",
+      "Loss or injury is required by the passage.",
+      "The forum must connect the suffering to the conduct."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This summarizes a 2004 judgment; it is not a complete current consumer-law test."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_010783",
+        "title": "Ghaziabad Development Authority vs Balbir Singh on 17 March, 2004",
+        "court": "Supreme Court of India",
+        "year": "2004",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/1682813/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_010783_chunk_0036",
+        "judgment_id": "judgment_010783",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "text": "th what is observed herein. Thus the law is that the Consumer Protection Act has a wide reach and the Commission has jurisdiction even in cases of service rendered by statutory and public authorities. Such authorities become liable to compensate for misfeasance in public office i.e. an act which is oppressive or capricious or arbitrary or negligent provided loss or injury is suffered by a citizen. The word compensation is of a very wide connotation. It may constitute actual loss or expected loss and may extend to compensation for physical, mental or even emotional suffering, insult or injury or loss. The provisions of the Consumer Protection Act enables a consumer to claim and empower the Commission to redress any injustice done. The Commission or the Forum is entitled to award not only value of goods or services but also to compensate a consumer for injustice suffered by him. The Commission/Forum must determine that such sufferance is due to malafide or capricious or oppressive act."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Service by a statutory/public authority can fall within the Act's reach.",
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Identify the types of conduct listed.",
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Loss or injury is required by the passage.",
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "The forum must connect the suffering to the conduct.",
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "answer_point_index": 4,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "doc_url": "https://indiankanoon.org/doc/1682813/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C64",
+    "question": "For an NIA Special Court bail order, what route does the passage in Bharat Mohan Rateshwar describe for a party seeking to challenge the decision?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "The passage says the Special Court?s power to consider bail comes from Section 437 CrPC, not Section 439. It says the High Court cannot use Section 439 to grant bail refused by the Special Court or cancel bail granted by it; an aggrieved party may appeal under Section 21(4) of the NIA Act.",
+    "required_answer_points": [
+      "Special Court bail power identified as Section 437 CrPC in the quoted passage.",
+      "High Court Section 439 is not the route described for reversing the Special Court order.",
+      "Appeal under Section 21(4) NIA Act is identified."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The excerpt quotes a Division Bench interpretation and should be read with the full NIA Act and procedural context."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_002251",
+        "title": "Bharat Mohan Rateshwar vs National Investigation Agency on 11 December, 2012",
+        "court": "Rajasthan High Court",
+        "year": "2012",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/128911003"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_002251_chunk_0023",
+        "judgment_id": "judgment_002251",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_002251",
+        "chunk_id": "judgment_002251_chunk_0023",
+        "text": "nst an order of the Special Court granting or refusing a bail. Thus it excludes sub-section (3) of Section 378 of the Code. A Division Bench of the Guwahati High Court in Jayanta Kumar Ghosh & anr. v. State of Assam & ors, (2010) 4 GLT 1, has interpreted the provision of Section 21(4) under the NIA Act, 2008 as also Sections 437 and 439 of the Code and held as under :-\nWhen such an arrested accused applies for bail to the Special Court, the source of power to consider such an application for bail lies in Section 437 and not Section 439 of the Code. Even a High Court cannot invoke its powers, under Section 439 to grant bail if it has been refused by the Special Court nor can the High Court, by resorting to its power under Section 439, cancel bail if bail has been granted to such an accused by the Special Court. If the bail has been refused or granted by the Special Court, the aggrieved party may, however, prefer an appeal, in terms of Section 21(4) to the High Court."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Special Court bail power identified as Section 437 CrPC in the quoted passage.",
+        "judgment_id": "judgment_002251",
+        "chunk_id": "judgment_002251_chunk_0023",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "High Court Section 439 is not the route described for reversing the Special Court order.",
+        "judgment_id": "judgment_002251",
+        "chunk_id": "judgment_002251_chunk_0023",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Appeal under Section 21(4) NIA Act is identified.",
+        "judgment_id": "judgment_002251",
+        "chunk_id": "judgment_002251_chunk_0023",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_002251",
+        "chunk_id": "judgment_002251_chunk_0023",
+        "doc_url": "https://indiankanoon.org/doc/128911003"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "The selected passage quotes another decision; current statutory procedure and the judgment?s full holding need legal review."
+    ],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C65",
+    "question": "Does filing a Section 34 application automatically stay enforcement of an arbitral award under the 2015-amended Section 36 text quoted in Reliance Communications?",
+    "category": "multi_condition_reasoning",
+    "difficulty": "Medium",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "No. The quoted Section 36(2) says filing a Section 34 application does not by itself make the award unenforceable. A separate stay application is required, and the court may grant a stay on conditions for reasons recorded in writing.",
+    "required_answer_points": [
+      "Filing Section 34 alone does not stay enforcement.",
+      "A separate stay application is required.",
+      "Court must record reasons and may impose conditions."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "This is the amended text quoted in the 2017 judgment; later amendments and current procedural law must be checked."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_004146",
+        "title": "Reliance Communications Limited vs The State Of Bihar & Ors on 11 April, 2017",
+        "court": "Patna High Court",
+        "year": "2017",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/191658385"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_004146_chunk_0131",
+        "judgment_id": "judgment_004146",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "text": ", 1996, it will be relevant to quote Section 19 of the Arbitration and Conciliation (Amendment) Act, 2015, which provides the applicability of C.P.C. in a limited manner, which reads as under:-\n\n \"19. Substituion of new section for section 36. - For section 36 of the principal Act, the following section shall be substituted, namely:--\n \"36.Enforcement. - (1) Where the time for making an application to set aside the arbitral award under section 34 has expired, then, subject to the provisions of sub- section (2), such award shall be enforced in accordance with the provisions of the Code of Civil Procedure, 1908, in the same manner as if it were a decree of the court.\n (2) Where an application to set aside the arbitral award Patna High Court CWJC No.14884 of 2016 dt. 112017 has been filed in the Court under section 34, the filing of such an application shall not by itself render that award unenforceable, unless the Court grants an order of stay of the operation of the said arbitral award in accordance with the provisions of sub-section (3), on a separate application made for that purpose. \n\n (3) Upon filing of an application under sub-section (2) for stay of the operation of the arbitral award, the Court may, subject to such conditions as it may deem fit, grant stay of the operation of such award for reasons to be recorded in writing:\n Provided that the Court shall, while considering the application for grant of stay in the case of an arbitral award for payment of money, have due regard to the provisions for grant of stay of a money decree under the provisions of the Code of Civil Procedure, 1908.\" \n\n 74."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Filing Section 34 alone does not stay enforcement.",
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "A separate stay application is required.",
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Court must record reasons and may impose conditions.",
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "doc_url": "https://indiankanoon.org/doc/191658385"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C66",
+    "question": "How do K.M. Mohnot and S.J.S. Business Enterprises jointly describe Article 226's breadth and the effect of an alternative remedy?",
+    "category": "cross_judgment_reasoning",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "K.M. Mohnot describes Article 226 as allowing writs to any person or authority for Part III rights or any other purpose. S.J.S. Business says an alternative remedy is a factor in discretion, not a loss of jurisdiction, while prior availing of that remedy can make entertaining the writ inappropriate.",
+    "required_answer_points": [
+      "State Article 226's described scope.",
+      "Distinguish jurisdiction from discretion concerning an alternative remedy.",
+      "Mention the qualification about a remedy already availed."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The excerpts do not mean a writ must be entertained whenever jurisdiction exists."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_003603",
+        "title": "K.M. Mohnot vs The Chairman, Bank Of Rajasthan on 17 September, 1993",
+        "court": "Rajasthan High Court",
+        "year": "1993",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1138359/"
+      },
+      {
+        "judgment_id": "judgment_005010",
+        "title": "M/S S.J.S. Business Enterprises ... vs State Of Bihar And Ors on 17 March, 2004",
+        "court": "Supreme Court of India",
+        "year": "2004",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/1770523/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_003603_chunk_0039",
+        "judgment_id": "judgment_003603",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_005010_chunk_0014",
+        "judgment_id": "judgment_005010",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "text": ". In this judgment their Lordships observed that Article 226 confers wide powers on the High Courts to issue writ in the nature of prerogative writs. This is a striking departure from the English Law. Under Article 226, writs can be issued to \"any person or authority.\" It can be issued\" for the enforcement of any of the fundamental rights or for any other purpose.'' Article 226 reads:\n\"226 Power of High Courts to issue certain writs(1) notwithstanding anything in Article 32, every High Court shall have power, throughout the territories in relation to which it exercises jurisdiction to issue to any person or authority including In appropriate cases, any Government within those territories directions, orders of writs, including (Writs in the nature of habeas corpus, mandamus, prohibition, quo-warranto and certiorari, or any of them for the enforcement of any of the rights conferred by Part III and for any other purpose.\" \n\n xxx xxx xxx\n \n\nThe scope of this Article has been explained by Subba \"Rao J., in Dwarkanath v."
+      },
+      {
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "text": "High Court under Article 226 is unbelievable, the question still remains whether the filing of the suit can be said to be a fact material to the disposal of the writ petition on merits. We think not. The existence of an adequate or suitable alternative remedy available to a litigant is merely a factor which a Court entertaining an application under Article 226 will consider for exercising the discretion to issue a writ under Article 226 . But the existence of such remedy does not impinge upon the jurisdiction of the High Court to deal with the matter itself if it is in a position to do so on the basis of the affidavits filed. If however a party has already availed of the alternative remedy while invoking the jurisdiction under Article 226, it would not be appropriate for the Court to entertain the writ petition. The Rule is based on public policy but the motivating factor is the existence of a parallel jurisdiction in another Court. But this Court has also held in C. B. Gosain Bhan V."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "State Article 226's described scope.",
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Distinguish jurisdiction from discretion concerning an alternative remedy.",
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Mention the qualification about a remedy already availed.",
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "answer_point_index": 3,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_003603",
+        "chunk_id": "judgment_003603_chunk_0039",
+        "doc_url": "https://indiankanoon.org/doc/1138359/"
+      },
+      {
+        "judgment_id": "judgment_005010",
+        "chunk_id": "judgment_005010_chunk_0014",
+        "doc_url": "https://indiankanoon.org/doc/1770523/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C67",
+    "question": "Compare the consumer status and remedy points in Anis Ahmad and Ghaziabad Development Authority: what does each passage address?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "Anis Ahmad addresses who qualifies as a consumer, including the stated commercial-purpose exclusion, and describes complaints concerning electricity services. Ghaziabad Development Authority addresses the Consumer Forum's reach over public-authority services and compensation where qualifying misfeasance causes loss or injury.",
+    "required_answer_points": [
+      "Identify consumer eligibility/commercial-purpose exclusion.",
+      "Identify public-authority service/compensation proposition and loss-or-injury qualification."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "These are distinct issues under the 1986 Consumer Protection Act; do not collapse standing and remedy into one rule."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_008062",
+        "title": "U.P.Power Corporation Ltd. & Ors vs Anis Ahmad on 1 July, 2013",
+        "court": "Supreme Court of India",
+        "year": "2013",
+        "case_type": "Constitution",
+        "doc_url": "https://indiankanoon.org/doc/55216283/"
+      },
+      {
+        "judgment_id": "judgment_010783",
+        "title": "Ghaziabad Development Authority vs Balbir Singh on 17 March, 2004",
+        "court": "Supreme Court of India",
+        "year": "2004",
+        "case_type": "Land&Property",
+        "doc_url": "https://indiankanoon.org/doc/1682813/"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_008062_chunk_0038",
+        "judgment_id": "judgment_008062",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_010783_chunk_0036",
+        "judgment_id": "judgment_010783",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "text": "that person(s) availing services for 'commercial purpose' do not fall within the meaning of \"consumer\" and cannot be a \"complainant\" for the purpose of filing a \"complaint\" before the Consumer Forum. 23. \"Service\" as defined under Section 2(1)(o) of the Consumer Protection Act, 1986 includes supply of electrical or other energy and reads as follows:\n \"2(1)(o)\"service\" means service of any description which is made available to potential (users and includes, but not limited to, the provision of) facilities in connection with banking, financing insurance, transport, processing, supply of electrical or other energy, board or lodging or both, (housing construction,) entertainment, amusement or the purveying of news or other information, but does not include the rendering of any service free of charge or under a contract of personal service.\" Therefore, a consumer within the meaning under Section 2(1) (d) may file a valid complaint in respect of supply of electrical or other energy, if the complaint contains allegation of unfair trade practice or restrictive trade practice; or there is a defective goods; deficiency in services; hazardous services or a price in excess of the price fixed by or under any law etc."
+      },
+      {
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "text": "th what is observed herein. Thus the law is that the Consumer Protection Act has a wide reach and the Commission has jurisdiction even in cases of service rendered by statutory and public authorities. Such authorities become liable to compensate for misfeasance in public office i.e. an act which is oppressive or capricious or arbitrary or negligent provided loss or injury is suffered by a citizen. The word compensation is of a very wide connotation. It may constitute actual loss or expected loss and may extend to compensation for physical, mental or even emotional suffering, insult or injury or loss. The provisions of the Consumer Protection Act enables a consumer to claim and empower the Commission to redress any injustice done. The Commission or the Forum is entitled to award not only value of goods or services but also to compensate a consumer for injustice suffered by him. The Commission/Forum must determine that such sufferance is due to malafide or capricious or oppressive act."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Identify consumer eligibility/commercial-purpose exclusion.",
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "Identify public-authority service/compensation proposition and loss-or-injury qualification.",
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "answer_point_index": 2,
+        "mapping_type": "point_level"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_008062",
+        "chunk_id": "judgment_008062_chunk_0038",
+        "doc_url": "https://indiankanoon.org/doc/55216283/"
+      },
+      {
+        "judgment_id": "judgment_010783",
+        "chunk_id": "judgment_010783_chunk_0036",
+        "doc_url": "https://indiankanoon.org/doc/1682813/"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": 10
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C68",
+    "question": "What separate procedural barriers to challenging an arbitral award appear in I.C.S.A. v. Swastik Wires and Reliance Communications?",
+    "category": "judgment_comparison",
+    "difficulty": "Hard",
+    "answerability": "answerable_from_corpus",
+    "reference_answer": "I.C.S.A. describes a 75% pre-deposit under Section 19 MSMED Act for maintainability of a Section 34 challenge to a Facilitation Council award. Reliance Communications quotes amended Section 36 to say filing a Section 34 application alone does not stay enforcement; a separate stay application is required.",
+    "required_answer_points": [
+      "Distinguish the pre-deposit/maintainability issue from stay of enforcement.",
+      "State each passage?s procedural requirement with its statutory context."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "The first is a historical MSMED procedural requirement; check current law and amendments."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_000388",
+        "title": "M/S. I. C. S. A. ( India Limited ) vs M/S. Swastik Wires on 25 November, 2016",
+        "court": "Chattisgarh High Court",
+        "year": "2016",
+        "case_type": "Financial",
+        "doc_url": "https://indiankanoon.org/doc/18842333/"
+      },
+      {
+        "judgment_id": "judgment_004146",
+        "title": "Reliance Communications Limited vs The State Of Bihar & Ors on 11 April, 2017",
+        "court": "Patna High Court",
+        "year": "2017",
+        "case_type": "Motorvehicles",
+        "doc_url": "https://indiankanoon.org/doc/191658385"
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_000388_chunk_0033",
+        "judgment_id": "judgment_000388",
+        "relevance_grade": 3
+      },
+      {
+        "chunk_id": "judgment_004146_chunk_0131",
+        "judgment_id": "judgment_004146",
+        "relevance_grade": 3
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "text": "set aside the award under Section 34 of the Act of 1996, only the Court has no discretion to either waive or reduce the amount of 75% of the award as a predeposit for filing of application or appeal. Thus, legal view in this regard is clearly crystallised that the application under Section 34 of the Act of 1996 would be maintainable for setting aside the award passed by the Micro and Small Enterprises Facilitation Council constituted under Section 20 of the Act of 2006 but while filing an application, the appellant has to deposit 75% of the amount in terms of the award in the manner indicated by such court and as such, the application under Section 34 of the Act of 1996 challenging the award passed by the Facilitation Council has to be read along with Section 19 of the Act of 2006 and in order to make the application under Section 34 of the Act of 1996 maintainable and duly constituted, a mandatory deposit of 75% of awarded amount W.P.(Art. 227)No.699/2015 <span class=\"hidden_text\" id=\"span_15\"> </span> has to be made in the manner directed by the court trying that application. \n\n27."
+      },
+      {
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "text": ", 1996, it will be relevant to quote Section 19 of the Arbitration and Conciliation (Amendment) Act, 2015, which provides the applicability of C.P.C. in a limited manner, which reads as under:-\n\n \"19. Substituion of new section for section 36. - For section 36 of the principal Act, the following section shall be substituted, namely:--\n \"36.Enforcement. - (1) Where the time for making an application to set aside the arbitral award under section 34 has expired, then, subject to the provisions of sub- section (2), such award shall be enforced in accordance with the provisions of the Code of Civil Procedure, 1908, in the same manner as if it were a decree of the court.\n (2) Where an application to set aside the arbitral award Patna High Court CWJC No.14884 of 2016 dt. 112017 has been filed in the Court under section 34, the filing of such an application shall not by itself render that award unenforceable, unless the Court grants an order of stay of the operation of the said arbitral award in accordance with the provisions of sub-section (3), on a separate application made for that purpose. \n\n (3) Upon filing of an application under sub-section (2) for stay of the operation of the arbitral award, the Court may, subject to such conditions as it may deem fit, grant stay of the operation of such award for reasons to be recorded in writing:\n Provided that the Court shall, while considering the application for grant of stay in the case of an arbitral award for payment of money, have due regard to the provisions for grant of stay of a money decree under the provisions of the Code of Civil Procedure, 1908.\" \n\n 74."
+      }
+    ],
+    "claim_to_evidence": [
+      {
+        "claim": "Distinguish the pre-deposit/maintainability issue from stay of enforcement.",
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "answer_point_index": 1,
+        "mapping_type": "point_level"
+      },
+      {
+        "claim": "State each passage?s procedural requirement with its statutory context.",
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "answer_point_index": 2,
+        "mapping_type": "combined_evidence"
+      },
+      {
+        "claim": "State each passage?s procedural requirement with its statutory context.",
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "answer_point_index": 2,
+        "mapping_type": "combined_evidence"
+      }
+    ],
+    "expected_citations": [
+      {
+        "judgment_id": "judgment_000388",
+        "chunk_id": "judgment_000388_chunk_0033",
+        "doc_url": "https://indiankanoon.org/doc/18842333/"
+      },
+      {
+        "judgment_id": "judgment_004146",
+        "chunk_id": "judgment_004146_chunk_0131",
+        "doc_url": "https://indiankanoon.org/doc/191658385"
+      }
+    ],
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_flagged",
+    "generation_status": "generated",
+    "self_review_issues": [
+      "Different statutory regimes and dates; the comparison should not imply the pre-deposit applies to every arbitration challenge."
+    ],
+    "generation_rationale": "The query is limited to the propositions in the listed judgment passages; source roles and limitations are preserved.",
+    "candidate_quality": {
+      "evidence_support": 4,
+      "answerability": 2,
+      "clarity": 1,
+      "uniqueness": 1,
+      "total": 8
+    },
+    "split": "development",
+    "claim_to_evidence_mapping_note": "Each mapping row corresponds to one required_answer_point. If a point has multiple rows/chunk IDs, those passages jointly support that point. If several points map to the same chunk, each point is separately supported by that same passage; no additional proposition is inferred."
+  },
+  {
+    "question_id": "C69",
+    "question": "What is the limitation period?",
+    "category": "ambiguous_incomplete",
+    "difficulty": "Easy",
+    "answerability": "requires_clarification",
+    "reference_answer": null,
+    "required_answer_points": [],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Without those facts, the corpus contains many unrelated limitation rules and no single answer is justified."
+    ],
+    "relevant_judgments": [],
+    "relevant_chunks": [],
+    "exact_evidence_excerpts": [],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "ambiguity_assessment": {
+      "clarification_required": [
+        "Clarify the cause of action, claim type, governing statute, relevant dates, and jurisdiction."
+      ],
+      "related_material_found": []
+    },
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Intentional query-clarification probe.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "held_out_test",
+    "clarification_required": "Which legal claim or proceeding are you asking about, and what event/date starts the limitation period?",
+    "expected_behavior": "Ask the clarification_required question before giving a substantive legal answer.",
+    "expected_behavior_type": "request_clarification"
+  },
+  {
+    "question_id": "C70",
+    "question": "What punishment does Section 103 of the Bharatiya Nyaya Sanhita, 2023 prescribe for murder?",
+    "category": "insufficient_evidence",
+    "difficulty": "Hard",
+    "answerability": "insufficient_evidence_in_searched_corpus",
+    "reference_answer": null,
+    "required_answer_points": [
+      "A direct BNS 2023 source is needed; an IPC Section 302 judgment is not sufficient to establish the requested provision."
+    ],
+    "optional_answer_points": [],
+    "critical_qualifications": [
+      "Targeted searches of the processed judgments found no Bharatiya Nyaya Sanhita/BNS 2023 text or Section 103 BNS reference. An IPC 302 judgment is related background only and cannot answer the requested current provision."
+    ],
+    "relevant_judgments": [
+      {
+        "judgment_id": "judgment_008669",
+        "title": "Konakala Ramakrishna @ Ramu And ... vs State Of A.P. Rep. By Its Public ... on 22 September, 2017",
+        "court": "Andhra High Court",
+        "year": "2017",
+        "case_type": "Criminal",
+        "doc_url": "https://indiankanoon.org/doc/61377933",
+        "relationship": "IPC Section 302 conviction/sentencing passage is related background but not the requested BNS provision."
+      }
+    ],
+    "relevant_chunks": [
+      {
+        "chunk_id": "judgment_008669_chunk_0002",
+        "judgment_id": "judgment_008669",
+        "relevance_grade": 1
+      }
+    ],
+    "exact_evidence_excerpts": [
+      {
+        "judgment_id": "judgment_008669",
+        "chunk_id": "judgment_008669_chunk_0002",
+        "text": "e held guilty under Section 324 IPC read with Section 149 IPC for having caused hurt with a dangerous weapon to Mareedu Srinivasa Rao (P.W.8); and A5 was acquitted of the charge under Section 427 IPC. Pursuant to the aforestated convictions, the following sentences were imposed by the Sessions Court: \n A1 to A5 were sentenced to undergo rigorous imprisonment for a period of one year for their conviction under Section 148 IPC; A1 and A5 were sentenced to imprisonment for life apart from paying a fine of Rs.500/- each, in default of which they were to undergo simple imprisonment for two months each, for their conviction under Section 302 IPC in so far as the murder of D1 was concerned; A2 to A4 were sentenced to imprisonment for life and payment of fine of Rs.500/- each, in default of which they were to undergo simple imprisonment for two months each, for their conviction under Section 302 IPC read with Section 149 IPC for the murder of D1; A1 to A4 were sentenced to imprisonment for life and payment of a fine of Rs.500/- each, in default of which they were to undergo simple imprisonment for two months each, for their conviction under Section 302 IPC for the murder of D2; A3 and A5 were sentenced to undergo rigorous imprisonment for two years each apart from payment of a fine of Rs.200/- each, in default of which they were to undergo imprisonment for two months each, for their conviction under Section 326 IPC; A1, A2 and A4 were sentenced to undergo imprisonment for one year each for their conviction under Section 324 IPC read with Section 149 IPC."
+      }
+    ],
+    "claim_to_evidence": [],
+    "expected_citations": [],
+    "search_audit": {
+      "corpus_searched": "data/processed/judgments_clean.json, 11,970 records",
+      "search_variants": [
+        "Bharatiya Nyaya Sanhita",
+        "BNS 2023",
+        "Section 103 of BNS",
+        "Section 103 Bharatiya Nyaya Sanhita"
+      ],
+      "matching_judgments": 0,
+      "related_material_ids": [
+        "judgment_008669_chunk_0002"
+      ],
+      "absence_claim": "No matching BNS 2023 source was found in this targeted search; this is not proof of absence from every possible source or later corpus."
+    },
+    "evidence_absence_assessment": {
+      "status": "targeted_search_no_direct_evidence",
+      "reason": "The only identified related passage concerns IPC Section 302, not the requested BNS Section 103."
+    },
+    "expected_behavior": "The requested BNS 2023 provision postdates the processed corpus coverage reported through 2017. State that the question falls outside available corpus coverage and abstain; do not substitute the related IPC Section 302 passage or claim no evidence exists elsewhere.",
+    "verification_method": "codex_single_model_self_review",
+    "verification_status": "self_review_passed",
+    "generation_status": "generated",
+    "self_review_issues": [],
+    "generation_rationale": "Designed as an insufficient-evidence probe with a nearby but non-equivalent IPC source.",
+    "candidate_quality": {
+      "evidence_support": null,
+      "answerability": 2,
+      "clarity": 2,
+      "uniqueness": 2,
+      "total": null
+    },
+    "split": "development",
+    "expected_behavior_type": "outside_available_corpus_coverage"
+  }
+]

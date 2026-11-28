@@ -1,0 +1,147 @@
+{
+  "dataset_id": "legal_rag_eval_v2",
+  "status": "candidate dataset; human review pending",
+  "verification_method": "Codex single-model self-review only; no independent LLM or human validation",
+  "generated_count": 100,
+  "self_review_passed_count": 55,
+  "self_review_flagged_count": 44,
+  "rejected_count": 1,
+  "category_distribution": {
+    "ambiguous_incomplete": 5,
+    "case_law_precedent": 15,
+    "cross_judgment_reasoning": 10,
+    "direct_legal_question": 20,
+    "insufficient_evidence": 10,
+    "judgment_comparison": 9,
+    "multi_condition_reasoning": 15,
+    "statutory_interpretation": 15
+  },
+  "difficulty_distribution": {
+    "Medium": 35,
+    "Easy": 14,
+    "Hard": 51
+  },
+  "split_counts": {
+    "development": 80,
+    "held_out_test": 19
+  },
+  "split_leakage_check": {
+    "judgment_id_overlap": 0,
+    "cross_split_proposition_overlap": "No exact duplicate answerable proposition was identified in the manual check; this is not a formal/exhaustive legal-proposition proof.",
+    "within_split_proposition_clusters": [
+      {
+        "question_ids": [
+          "C09",
+          "C26",
+          "C36"
+        ],
+        "split": "development",
+        "topic": "Section 304B/Section 113B presumption and trigger; related but not identical questions."
+      },
+      {
+        "question_ids": [
+          "C92",
+          "C94"
+        ],
+        "split": "held_out_test",
+        "topic": "Jigneshkumar irretrievable-breakdown/Article 142 proposition; C94 overlaps materially with C92."
+      },
+      {
+        "question_ids": [
+          "C49",
+          "C93",
+          "C94"
+        ],
+        "split": "held_out_test",
+        "topic": "HMA Section 13 text; C49/C93 test distinct desertion duration/definition details, while C94 repeats some statutory context."
+      }
+    ],
+    "topic_overlap_with_development_or_historical_baseline": [
+      {
+        "question_id": "C60",
+        "overlap": "generic bail; development bail questions and historical baseline B01/B05/B08"
+      },
+      {
+        "question_id": "C69",
+        "overlap": "generic limitation; development limitation questions and historical baseline B06"
+      },
+      {
+        "question_id": "C78",
+        "overlap": "generic admissibility; development Evidence Act questions"
+      },
+      {
+        "question_id": "C87",
+        "overlap": "unspecified Section 34; development questions discuss IPC Section 34"
+      },
+      {
+        "question_id": "C96",
+        "overlap": "moved to development due historical baseline B09 Section 11A"
+      }
+    ],
+    "independence_conclusion": "Judgment separation is verified for the current 80/19 split. Held-out ambiguity probes share broad topics with development/history; do not describe the test as fully topic-independent or blind."
+  },
+  "historical_baseline": "The original 10-question data/eval/eval_dataset.json and existing results are unchanged and remain separate.",
+  "qrel_scale": {
+    "3": "Direct evidence",
+    "2": "Strong supporting evidence",
+    "1": "Related background explicitly assessed",
+    "0": "Explicitly assessed irrelevant; no grade-0 judgments were assigned in this candidate set",
+    "unjudged": "No qrel record; must not be interpreted as grade 0"
+  },
+  "answer_evaluation_rubric": {
+    "scale": "0-4 per dimension; evaluator records human/model evidence and rationale separately",
+    "dimensions": {
+      "correctness": {
+        "0": "Contradicted or materially wrong",
+        "1": "Mostly wrong; major legal/procedural errors",
+        "2": "Partly correct with material omissions/errors",
+        "3": "Substantially correct with minor issue",
+        "4": "All required answer points accurately addressed"
+      },
+      "completeness": {
+        "0": "No required points",
+        "1": "Very little coverage",
+        "2": "Some required points; major omissions",
+        "3": "Most required points; minor omissions",
+        "4": "All required points and critical qualifications addressed"
+      },
+      "faithfulness": {
+        "0": "Claims unsupported or contradicted by cited evidence",
+        "1": "Mostly unsupported",
+        "2": "Mixed support and unsupported claims",
+        "3": "Claims mostly supported with minor inference",
+        "4": "Each material factual/legal proposition traceable to evidence; this does not certify correctness"
+      },
+      "citation_accuracy": {
+        "0": "No usable citations or citations point to wrong material",
+        "1": "Most citations invalid/mismatched",
+        "2": "Some correct, some incorrect/unsupported",
+        "3": "Citations generally map to intended evidence",
+        "4": "All material claims have correctly mapped citations; does not prove legal support"
+      },
+      "answer_relevance": {
+        "0": "Does not answer question",
+        "1": "Mostly off-topic",
+        "2": "Partially addresses question",
+        "3": "Directly answers with limited drift",
+        "4": "Direct, focused response to requested scope"
+      }
+    },
+    "total": "Optional sum 0-20; do not collapse unavailable/not-applicable into zero."
+  },
+  "corpus_scope_note": "Insufficient-evidence candidates are based on targeted searches only. They do not establish absolute absence from the entire corpus.",
+  "reference_cache_note": "Before cleanup, bounded-memory validation checked the referenced chunk IDs and exact excerpts against data/processed/chunks.json. Cleanup added C57 neighboring context chunk judgment_001449_chunk_0048 and it was separately checked against the processed file. No corpus/index data was modified.",
+  "active_candidate_count": 99,
+  "answer_point_mapping_policy": "Atomic point-level mappings were added. Multiple chunk rows for one point denote combined evidence; repeated use of one chunk for different points is intentional only where the same excerpt supports each separate point.",
+  "answerability_distribution": {
+    "answerable_from_corpus": 84,
+    "requires_clarification": 5,
+    "insufficient_evidence_in_searched_corpus": 10
+  },
+  "qrel_count": 108,
+  "qrel_grade_counts": {
+    "3": 103,
+    "1": 4,
+    "2": 1
+  }
+}

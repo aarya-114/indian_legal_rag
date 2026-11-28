@@ -6,10 +6,10 @@ from dotenv import load_dotenv
 import chromadb
 from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer, CrossEncoder
-from rank_bm25 import BM25Okapi
 import re
 import threading
 import time
+from src.retrieval.bm25_index import load_bm25_index, preprocess_for_bm25, resolve_index_path
 
 load_dotenv()
 logging.basicConfig(
@@ -46,21 +46,6 @@ def get_collection():
     return client.get_collection(COLLECTION_NAME)
 
 
-def preprocess_for_bm25(text: str) -> list[str]:
-    """
-    Tokenize text for BM25.
-    BM25 works on token lists not raw strings.
-    Legal text: lowercase, split on whitespace,
-    remove punctuation but keep legal numbers like '138'
-    """
-    text = text.lower()
-    text = re.sub(r'[^\w\s]', ' ', text)
-    tokens = text.split()
-    # remove very short tokens — noise in legal text
-    tokens = [t for t in tokens if len(t) > 2]
-    return tokens
-
-
 class HybridRetriever:
     """
     Combines dense retrieval (ChromaDB) with sparse retrieval (BM25).
@@ -85,15 +70,16 @@ class HybridRetriever:
         with open(chunks_path, "r", encoding="utf-8") as f:
             self.all_chunks = json.load(f)
 
-        # build BM25 index
-        logger.info("Building BM25 index...")
-        tokenized_corpus = [
-            preprocess_for_bm25(c['text'])
-            for c in self.all_chunks
-        ]
-        self.bm25 = BM25Okapi(tokenized_corpus)
+        # Load only a persisted index validated against this exact chunks file.
+        # Index creation is an explicit offline command so startup cannot trigger
+        # an unexpected memory-intensive rebuild.
+        index_path = resolve_index_path()
+        logger.info("Validating and loading BM25 index from %s", index_path)
+        self.bm25 = load_bm25_index(
+            index_path, chunks_path, len(self.all_chunks)
+        )
         self.chunk_ids = [c['chunk_id'] for c in self.all_chunks]
-        logger.info(f"BM25 index built — {len(self.all_chunks)} documents")
+        logger.info("BM25 index loaded — %d documents", len(self.all_chunks))
 
     def reset_stage_timings(self):
         """Start a per-thread timing snapshot for one retrieval attempt."""
