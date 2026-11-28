@@ -31,14 +31,20 @@ class FakeElement {
   }
 }
 
-function makeResponse(answer, sources, unknownIds = []) {
+function makeResponse(answer, sources, unknownIds = [], fetchImpl = null, overrides = {}) {
   const selectors = [
     "#query-form", "#query", "#query-count", "#submit-button", ".button-label",
     "#request-status", "#results", "#answer-text", "#metrics", "#sources",
     "#source-count", "#empty-sources", "#warning", "#citation-warning",
     "#disclaimer", "#result-intent", "#diagnostics",
+    "#evaluation-form", "#evaluation-type", "#evaluation-split", "#load-evaluation",
+    "#evaluation-status", "#evaluation-report", "#evaluation-report-title",
+    "#evaluation-updated", "#evaluation-caveat", "#evaluation-summary",
+    "#evaluation-judge-summary", "#evaluation-questions",
   ];
   const elements = new Map(selectors.map((selector) => [selector, new FakeElement()]));
+  elements.get("#evaluation-type").value = "retrieval";
+  elements.get("#evaluation-split").value = "development";
   elements.get("#submit-button").setAttribute = function (name, value) {
     this.attributes[name] = value;
   };
@@ -54,10 +60,11 @@ function makeResponse(answer, sources, unknownIds = []) {
     scores: {},
     metadata: {},
     disclaimer: "Legal disclaimer",
+    ...overrides,
   };
   const context = {
     window: {}, document, URL,
-    fetch: async () => ({ ok: true, json: async () => response }),
+    fetch: fetchImpl || (async () => ({ ok: true, json: async () => response })),
   };
   const appPath = path.join(__dirname, "app.js");
   vm.runInNewContext(fs.readFileSync(appPath, "utf8"), context);
@@ -100,6 +107,165 @@ test("Markdown principle table renders as stacked sections with direct judgment 
     "https://court.example/judgment/two",
   ]);
   assert.ok(links.every((link) => link.target === "_blank" && link.rel === "noopener noreferrer"));
+});
+
+test("evaluation report view distinguishes unavailable from zero and shows judged coverage and per-query ranks", async () => {
+  const report = {
+    evaluation: "retrieval_only",
+    split: "development",
+    summary: {
+      selected_question_count: 2,
+      answerable_question_count: 2,
+      insufficient_evidence_question_count: 0,
+      clarification_question_count: 0,
+      retrieval_error_count: 0,
+      metrics: {
+        precision_at_5: null,
+        precision_at_5_judged_only: 0,
+        recall_at_5_judged_pool: 0,
+        mrr_at_5: null,
+        ndcg_at_5_judged_pool: null,
+        hit_rate_at_5: null,
+      },
+      metric_sample_counts: {
+        precision_at_5: 0,
+        precision_at_5_judged_only: 1,
+        recall_at_5_judged_pool: 2,
+        mrr_at_5: 0,
+        ndcg_at_5_judged_pool: 0,
+        hit_rate_at_5: 0,
+      },
+    },
+    results: [{
+      question_id: "C01",
+      question: "Question with an unjudged top result",
+      answerability: "answerable_from_corpus",
+      retrieval_latency_ms: 25,
+      qrel_count: 1,
+      metrics: {
+        precision_at_5: null,
+        precision_at_5_status: "unavailable: returned chunks are unjudged",
+        precision_at_5_judged_only: 0,
+        recall_at_5_judged_pool: 0,
+        mrr_at_5: null,
+        mrr_at_5_status: "unavailable: unjudged result precedes known relevant result",
+        ndcg_at_5_judged_pool: null,
+        ndcg_at_5_status: "unavailable: returned chunks are unjudged",
+        hit_rate_at_5: null,
+        hit_rate_at_5_status: "unavailable: unjudged results remain unknown",
+        judged_coverage_at_5: 0,
+      },
+      retrieved_ranking: [
+        { rank: 1, chunk_id: "chunk-unjudged", judgment_status: "unjudged", relevance_grade: null },
+        { rank: 2, chunk_id: "chunk-target", judgment_status: "judged", relevance_grade: 3 },
+      ],
+    }],
+  };
+  let requestedUrl = "";
+  const harness = makeResponse("", [], [], async (url) => {
+    requestedUrl = url;
+    return { ok: true, json: async () => ({
+      evaluation_type: "retrieval",
+      split: "development",
+      artifact_modified_at: "2026-01-01T00:00:00+00:00",
+      report,
+    }) };
+  });
+  await harness.elements.get("#evaluation-form").onsubmit({ preventDefault() {} });
+  const summary = harness.elements.get("#evaluation-summary");
+  assert.match(requestedUrl, /\/evaluation\/reports\/retrieval\/development$/);
+  assert.match(summary.textContent, /Unavailable/);
+  assert.match(summary.textContent, /0\.000/);
+  assert.match(summary.textContent, /Mean judged coverage@5/);
+  const rows = harness.elements.get("#evaluation-questions");
+  assert.match(rows.textContent, /chunk-unjudged/);
+  assert.match(rows.textContent, /grade 3/);
+  assert.match(rows.textContent, /unjudged/);
+});
+
+test("answer report renders only available LLM judge dimensions and preserves failure reason", async () => {
+  const report = {
+    summary: {
+      selected_question_count: 1,
+      answerable: { metrics: { correctness: null }, metric_sample_counts: { correctness: 0 } },
+      generation_failure_count: 0,
+      annotation_reviewed_count: 0,
+    },
+    judge: {
+      enabled: true,
+      score_label: "Automated estimates only.",
+      aggregate_all_selected: {
+        answer_relevance: { mean: 3, successful_count: 1, failed_count: 0, unavailable_count: 0 },
+        correctness: { mean: null, successful_count: 0, failed_count: 1, unavailable_count: 0 },
+      },
+    },
+    results: [{
+      question_id: "C02",
+      question: "An answer evaluation question",
+      answerability: "answerable_from_corpus",
+      annotation_review_status: "unreviewed",
+      answer_status: "completed",
+      rag_query_latency_ms: 120,
+      answer: "A generated answer.",
+      metrics: { correctness: { value: null, status: "unavailable", reason: "No human-reviewed annotation." } },
+      judge_status: "failed",
+      judge_failure_reason: "Judge response could not be validated.",
+      judge_scores: { answer_relevance: null, correctness: null },
+    }],
+  };
+  const harness = makeResponse("", [], [], async () => ({ ok: true, json: async () => ({
+    evaluation_type: "answer",
+    split: "development",
+    report,
+  }) }));
+  harness.elements.get("#evaluation-type").value = "answer";
+  await harness.elements.get("#evaluation-form").onsubmit({ preventDefault() {} });
+  assert.match(harness.elements.get("#evaluation-judge-summary").textContent, /3\.00 \/ 4/);
+  assert.match(harness.elements.get("#evaluation-judge-summary").textContent, /Unavailable/);
+  assert.match(harness.elements.get("#evaluation-questions").textContent, /Judge response could not be validated/);
+  assert.match(harness.elements.get("#evaluation-questions").textContent, /No human-reviewed annotation/);
+});
+
+test("live diagnostics show the original and rewritten query without claiming answer improvement", async () => {
+  const harness = makeResponse(
+    "An answer with no citation.",
+    [],
+    [],
+    null,
+    {
+      query: "Original question about bail conditions",
+      scores: { relevance: 0.52, faithfulness: 0.4 },
+      metadata: {
+        detected_intent: "Criminal",
+        self_healed: false,
+        rewrite_attempted: true,
+        rewrite_succeeded: true,
+        rewrite_failed: false,
+        rewritten_query: "bail conditions for accused",
+        retry_attempted: true,
+        retry_succeeded: true,
+        retry_failed: false,
+        fallback_activated: false,
+        initial_chunk_ids: ["chunk-initial"],
+        final_chunk_ids: ["chunk-retry"],
+        case_type_filter: {
+          initial_status: "applied_inferred",
+          initial_value: "Criminal",
+          retry_status: "removed_inferred",
+        },
+        timings_ms: { total_pipeline_ms: 145 },
+      },
+    },
+  );
+  await harness.submit({ preventDefault() {} });
+  const diagnostics = harness.elements.get("#metrics");
+  assert.match(diagnostics.textContent, /Original question about bail conditions/);
+  assert.match(diagnostics.textContent, /bail conditions for accused/);
+  assert.match(diagnostics.textContent, /Recovery outcome/);
+  assert.match(diagnostics.textContent, /Not recovered/);
+  assert.match(diagnostics.textContent, /chunk-initial/);
+  assert.match(diagnostics.textContent, /chunk-retry/);
+  assert.doesNotMatch(diagnostics.textContent, /answer improved/i);
 });
 
 test("bold category table and separator row render as labeled stacked content", async () => {
