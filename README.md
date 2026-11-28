@@ -1,257 +1,194 @@
 # Indian Legal RAG
 
-A portfolio research prototype for developers, recruiters and technical interviews: it finds passages in Indian court judgments and generates source-labeled answers using local hybrid retrieval, FastAPI and a static browser UI. It is not a legal-advice product and does not establish that an answer is legally correct.
+An experimental legal research assistant that retrieves passages from a prepared corpus of Indian court judgments and uses them as context for a generated answer. It is intended for learning, portfolio demonstrations and technical review. It is not a source of legal advice, and its scores and citations do not establish that an answer is legally correct.
 
-## What it does
+## What is implemented
 
-- Prepares judgment text from OpenNyAI Hugging Face datasets using scripts under **src/ingestion/**.
-- Chunks cleaned judgments and stores local embeddings in persistent ChromaDB.
-- Combines dense and BM25 search using Reciprocal Rank Fusion, then cross-encoder reranking.
-- Applies rule-based query classification and metadata filters, with bounded retry and statutory-section fallback paths.
-- Sends retrieved passages to a Groq-compatible chat-completions endpoint and returns source records, retry/timing metadata, and heuristic scores; richer bounded chunk provenance is opt-in server logging.
-- Provides a static HTML/CSS/JavaScript frontend and optional PostgreSQL query telemetry.
+- Offline scripts load OpenNyAI judgment data, clean text, extract available metadata, split judgments into overlapping chunks, and create local embeddings in ChromaDB.
+- Runtime retrieval combines Sentence Transformers dense search and BM25 lexical search with Reciprocal Rank Fusion (RRF), then reranks candidates with a cross-encoder.
+- The API classifies queries for metadata filtering and has bounded statutory-reference and low-relevance recovery paths.
+- A Groq-hosted model generates an answer from retrieved passages. Response source IDs are checked against the sources supplied for that request.
+- FastAPI exposes query, health and optional statistics routes. A separate static HTML/CSS/JavaScript frontend calls the API.
+- Historical, retrieval and answer-evaluation code exists. A separate optional Groq LLM-as-a-Judge path is available in answer evaluation.
 
-See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for function-level details and interview preparation. AWS instructions are proposals, not deployed or validated.
+These features do not provide semantic proof that a passage supports a claim, comprehensive corpus coverage, or current legal advice. See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for implementation details and limitations.
 
 ## Architecture
 
-PostgreSQL is optional telemetry only. Offline data/index preparation is separate from the live API.
-
-~~~mermaid
+```mermaid
 flowchart LR
-  subgraph Build["Offline preparation"]
-    HF["Hugging Face datasets"] --> Loader["data_loader.py"]
-    Loader --> Raw["data/raw"]
-    Raw --> Cleaner["text_cleaner.py"]
-    Cleaner --> Processed["clean judgments"]
-    Processed --> Chunker["legal_chunker.py"]
-    Chunker --> Chunks["chunks.json"]
-    Chunks --> Embedder["embedder.py"]
-    Embedder --> Chroma[("Persistent ChromaDB")]
+  subgraph Offline[Offline preparation]
+    HF[OpenNyAI datasets] --> Load[Load and clean]
+    Load --> Chunks[Judgment chunks and metadata]
+    Chunks --> Embed[Sentence Transformers embeddings]
+    Embed --> Chroma[(Persistent ChromaDB)]
+    Chunks --> Build[Explicit BM25 index builder]
+    Build --> BM25File[(Serialized BM25 index)]
   end
-  subgraph Runtime["Query service"]
-    Browser["Browser"] --> UI["Static frontend"]
-    UI --> API["FastAPI"]
-    API --> Guards["Validation · body cap · rate limit"]
-    Guards --> RAG["rag_query"]
-    RAG --> Classify["Keyword classification and filters"]
-    Classify --> Dense["Dense search"]
-    Classify --> Sparse["BM25 search"]
-    Chroma --> Dense
-    Chunks --> Sparse
-    Dense --> RRF["RRF"]
+
+  subgraph Runtime[Query runtime]
+    Client[Browser or API client] --> API[FastAPI validation and limits]
+    API --> RAG[Query classification and RAG orchestration]
+    RAG --> Dense[Dense Chroma search]
+    RAG --> Sparse[BM25 search]
+    Dense --> RRF[RRF fusion]
     Sparse --> RRF
-    RRF --> Rank["Cross-encoder reranker"]
-    Rank --> Recovery["Bounded section fallback or<br/>low-relevance rewrite/retry"]
-    Recovery --> LLM["Groq-compatible model"]
-    LLM --> Check["Citation-ID check and<br/>rule-based faithfulness score"]
-    Check --> API
-    API -. optional .-> PG[("PostgreSQL query logs")]
+    RRF --> Rank[Cross-encoder reranking]
+    Rank --> Recovery[Bounded reference/relevance recovery]
+    Recovery --> LLM[Groq-compatible generation]
+    LLM --> Sources[Judgment-level sources and ID validation]
+    Sources --> API
+    API -. optional query telemetry .-> PG[(PostgreSQL)]
   end
-  subgraph Verify["Evaluation and CI"]
-    Dataset["Golden questions"] --> Eval["Local evaluation runner"]
-    Eval --> Gate["Score gate"]
-    Eval -. in-process query .-> RAG
-    CI["GitHub Actions"] --> Tests["Mocked tests"]
-    CI --> Docker["Linux Docker build"]
+
+  subgraph Checks[Evaluation and build checks]
+    Data[Evaluation annotations and qrels] --> Eval[Historical, retrieval and answer evaluators]
+    Eval --> Reports[Separate evaluation reports]
+    Tests[Lightweight tests] --> CI[GitHub Actions]
+    CI --> Docker[Docker build check]
   end
-~~~
+```
+
+The preparation path is separate from serving: the API expects the processed chunks, persistent Chroma collection and compatible BM25 index to be available. PostgreSQL is optional query telemetry, not corpus or vector storage. Evaluation and CI are not part of the online query response.
+
+## Retrieval and answer flow
+
+For each request, the API validates the query, applies the body-size and in-memory rate limits, then calls `src/api/rag_pipeline.py`. Query classification can infer a case type; explicit caller filters are preserved. Dense and sparse retrieval each produce ranked candidates, RRF combines their ranks, and the cross-encoder reranks the fused candidates before the final top results are selected.
+
+The RAG orchestration can use one bounded recovery opportunity: if an explicit statutory reference is missing from initial evidence it can retry without an inferred case-type constraint; otherwise low initial relevance can lead to a guarded query rewrite and retry. Recovery is bounded and does not guarantee better evidence. The answer prompt receives passages grouped by judgment and labeled with query-local source IDs. The response includes source records and checks whether cited IDs exist among those records; this is ID validation, not claim-level legal verification.
 
 ## Technology
 
-| Technology | Role here |
+| Component | Use in this repository |
 | --- | --- |
-| Python 3.11 | Data preparation, embeddings, retrieval, API, evaluation |
-| FastAPI, Pydantic, Uvicorn | HTTP service and schema validation |
-| Sentence Transformers | Local embeddings and cross-encoder reranking |
-| ChromaDB | Persistent cosine-similarity vector index |
-| rank-bm25 | Sparse ranking over chunk JSON loaded at startup |
-| OpenAI Python client | Chat completions via configured Groq-compatible endpoint |
-| Hugging Face datasets | Offline source dataset downloads |
-| HTML/CSS/JavaScript | Static frontend; no build framework |
-| PostgreSQL/psycopg2 | Optional query logs and stats only |
-| Docker/GitHub Actions | Image build check and lightweight tests |
+| Python / FastAPI / Pydantic | API routes, request validation and response models. |
+| Sentence Transformers | Local query/document embeddings and cross-encoder reranking. |
+| ChromaDB | Persistent dense vector collection. |
+| rank-bm25 | Sparse lexical retrieval over prepared chunk text. |
+| OpenAI Python client | OpenAI-compatible client configured for the Groq endpoint. |
+| PostgreSQL / psycopg2 | Optional query statistics/logging only. |
+| Plain HTML, CSS, JavaScript | Static frontend; no frontend framework is required. |
+| Docker / GitHub Actions | Container image build and lightweight CI checks. |
 
-## Repository map
+## Data and indexes
 
-- **src/ingestion/** — dataset loading, metadata extraction and cleaning.
-- **src/chunking/legal_chunker.py** — chunks and optional debug limit.
-- **src/embeddings/embedder.py** — local vector generation and Chroma writes.
-- **src/retrieval/hybrid_retriever.py** — dense/BM25 retrieval, RRF, reranking and reference fallback.
-- **src/api/** — FastAPI service and RAG orchestration.
-- **src/evaluation/** — benchmark runner and score gate.
-- **frontend/** — static interface, config and Node tests.
-- **tests/** — Python unittest modules, fixtures and mocks.
-- **data/eval/eval_dataset.json** — tracked 10-question evaluation set.
-- **Dockerfile**, **.dockerignore**, **.github/workflows/rag-eval.yml** — image, context exclusions and CI.
+`src/ingestion/data_loader.py` loads OpenNyAI judgment and rhetorical-role datasets. `src/ingestion/text_cleaner.py` cleans judgment text and writes UTF-8 JSON. `src/chunking/legal_chunker.py` splits text using sentence/numbered-paragraph boundaries with a character target and overlap; it is not a semantic or full legal-document-structure parser. `src/embeddings/embedder.py` creates normalized local embeddings and persists the `indian_legal_judgments` collection in `data/chroma_db`.
 
-Generated corpus, processed data and Chroma index are local artifacts, not in the Docker image.
+BM25 persistence is built explicitly from the processed chunks; the API does not silently rebuild a missing or stale index. On startup, the retriever loads the configured BM25 artifact and validates its corpus fingerprint. The JSON chunks, Chroma database and BM25 artifact must correspond to the same corpus version.
 
-## Local setup
+After preparing `data/processed/chunks.json` and ChromaDB using the ingestion/chunking/embedding scripts, build BM25 from the repository root:
 
-Use Python 3.11. In Windows PowerShell:
+```powershell
+python -m src.retrieval.bm25_index --chunks data/processed/chunks.json --index data/indexes/bm25_index.pkl
+```
 
-~~~powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-~~~
+For an intentional rebuild, pass `--force`. The builder reads/tokenizes the full chunk collection and can use substantial RAM; do not run it casually. The corpus and index are local data artifacts and are not included in the Docker build context.
 
-The runtime requirements mark **uvloop** for non-Windows platforms, so Windows skips that package while installing the remaining dependencies. **requirements-ci.txt** is intentionally a lightweight test set; it is not a substitute for runtime requirements when serving the real retriever.
+The full preparation sequence is separate and can take significant time and storage. Run it only when intentionally creating the local corpus and vector index:
 
-Set **GROQ_API_KEY** and **LLM_MODEL** before model requests. Do not commit credentials or put them in browser configuration. **HF_TOKEN** is only needed if Hugging Face requires authentication.
-
-| Setting | Use |
-| --- | --- |
-| **GROQ_API_KEY** | Backend-only credential for answer and rewrite calls. |
-| **LLM_MODEL** | Required provider model ID; no hardcoded Python fallback. |
-| **LLM_REQUEST_TIMEOUT_SECONDS** | Optional provider timeout; default 60. |
-| **LLM_MAX_OUTPUT_TOKENS** / **LLM_MAX_REWRITE_TOKENS** | Optional caps; defaults 4096 / 2048. |
-| **DATABASE_URL** | Optional PostgreSQL query telemetry; leave unset without a DB. |
-| **HF_TOKEN** | Optional Hugging Face authentication for data downloads. |
-| **QUERY_RATE_LIMIT_REQUESTS** / **QUERY_RATE_LIMIT_WINDOW_SECONDS** | Optional per-process limit; defaults 30 / 60 seconds. |
-| **RAG_DIAGNOSTICS** | Optional bounded server-side retrieval/timing logs; default false. |
-
-See the deep-dive configuration table for exact readers/default behavior. Never put credentials in **frontend/config.js**.
-
-### Build data and index
-
-These commands process the full available train splits by default and may consume substantial time, disk, and memory:
-
-~~~powershell
+```powershell
 python src/ingestion/data_loader.py
 python src/ingestion/text_cleaner.py
 python src/chunking/legal_chunker.py
 python src/embeddings/embedder.py
-~~~
+python -m src.retrieval.bm25_index --chunks data/processed/chunks.json --index data/indexes/bm25_index.pkl
+```
 
-Use **python src/chunking/legal_chunker.py --limit N** for a limited debug chunking run. Runtime requires matching **data/processed/chunks.json** and **data/chroma_db/**. These generated files are not committed or copied into Docker.
+Embedding and BM25 construction operate on the full prepared inputs unless their CLI options specify otherwise. Skip these commands if the matching processed data and indexes already exist.
 
-### Start API and frontend
+## Run locally
 
-From the repo root:
+Use Python 3.11 and install the declared dependencies in a virtual environment:
 
-~~~powershell
-$env:PYTHONPATH = "."
-python -m uvicorn src.api.main:app --reload --port 8000
-~~~
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
 
-FastAPI startup loads models, the local Chroma collection and chunk JSON. Visit **http://127.0.0.1:8000/docs**.
+Set the required provider configuration in `.env` using your own secret locally. Do not commit `.env`. Then start the API from the repository root:
 
-In a second terminal:
+```powershell
+uvicorn src.api.main:app --reload
+```
 
-~~~powershell
-python -m http.server 5173 --bind 127.0.0.1 --directory frontend
-~~~
+The API defaults to port 8000. Open `http://127.0.0.1:8000/docs` for the schema-backed API documentation. Serve the static frontend separately, for example:
 
-Visit **http://127.0.0.1:5173**. **frontend/config.js** contains the public API base URL, defaulting to **http://127.0.0.1:8000**. Current backend allows all CORS origins; browser code contains no provider key.
+```powershell
+python -m http.server 5500 --directory frontend
+```
 
-## API
+Open `http://127.0.0.1:5500`. `frontend/config.js` defaults the API URL to `http://127.0.0.1:8000`; change its configured base URL for another deployment. Browser cross-origin requests are permitted by the current API CORS configuration. The frontend never receives the provider API key.
 
-- **GET /health** reports status, retriever-loaded state and version; it does not ping provider/database.
-- **POST /query** accepts query, optional top-k and optional case-type filter; returns answer, judgment-level sources, citation-ID validation, scores, metadata and disclaimer.
-- **GET /stats** returns an availability message or PostgreSQL aggregates from a manually provisioned **query_logs** table.
+### Environment configuration
 
-Query strings must be nonblank and 10–4,000 characters. Body cap is 65,536 bytes. The configurable in-memory rate limit defaults to 30 requests per client per 60 seconds. See the deep dive for models and errors.
+Start from `.env.example`; variable names and defaults can change as code evolves. Important settings include:
 
-## Retrieval and answer interpretation
+| Variable | Purpose |
+| --- | --- |
+| `GROQ_API_KEY`, `LLM_MODEL` | Answer generation and query rewriting provider credentials/model. |
+| `LLM_REQUEST_TIMEOUT_SECONDS`, `LLM_MAX_OUTPUT_TOKENS`, `LLM_MAX_REWRITE_TOKENS` | Provider timeout and bounded generation/rewrite budgets. |
+| `GROQ_JUDGE_API_KEY`, `GROQ_JUDGE_MODEL` | Optional LLM judge for answer evaluation. |
+| `BM25_INDEX_PATH` | BM25 artifact path; default is `data/indexes/bm25_index.pkl`. |
+| `DATABASE_URL` | Optional PostgreSQL query telemetry connection. |
+| `HF_TOKEN` | Optional Hugging Face access for dataset loading where needed. |
+| `QUERY_RATE_LIMIT_REQUESTS`, `QUERY_RATE_LIMIT_WINDOW_SECONDS` | Per-process `/query` rate limit. |
+| `RAG_DIAGNOSTICS` | Controls opt-in diagnostic details where implemented. |
 
-Dense and sparse retrieval each return up to 20 candidates before fusion; the reranker normally selects five chunks. Relevance is a normalized reranker score, not a probability of correctness. Faithfulness is a narrow numeric/legal-reference substring heuristic, not semantic entailment or legal verification. Citation validation checks that answer source IDs exist in this response; it does not prove the cited judgment supports a claim.
+Use placeholders only in shared configuration. Never place secrets in browser files, Docker images, logs or Git.
 
-A missing explicit section reference can trigger one broader-filter fallback when absent from selected evidence (top five by default). Otherwise relevance below 0.55 can trigger one guarded query rewrite/retrieval retry. These branches share one recovery opportunity.
+## API and frontend
+
+- `GET /health` reports service/retriever state; it is not a provider or database readiness probe.
+- `POST /query` accepts a validated question and optional query settings, and returns an answer, source records, citation-ID validation, scores, metadata and disclaimer.
+- `GET /stats` reports optional PostgreSQL-backed query statistics where available.
+
+The API enforces query length and request-body limits and returns bounded client errors for invalid input, body size, rate limits and processing/provider failures. PostgreSQL logging is optional and should not discard a successful answer if logging fails. The frontend renders answer content safely, links resolved inline source IDs to original judgment URLs, shows supporting judgment cards, and keeps diagnostics separate from the legal disclaimer.
 
 ## Evaluation
 
-The live benchmark uses the tracked 10 questions, local index and configured provider; it may incur usage:
+There are three separate evaluation paths:
 
-~~~powershell
-python src/evaluation/eval_runner.py
-python src/evaluation/score_gate.py data/eval/eval_results.json
-~~~
+- `src/evaluation/eval_runner.py` preserves the historical small question set and existing scoring/gate behavior.
+- `src/evaluation/retrieval_eval.py` evaluates top-five retrieval against qrels with Precision@5, judged-pool Recall@5, MRR@5, nDCG@5 and Hit Rate@5, plus judged coverage and availability.
+- `src/evaluation/answer_eval.py` and `answer_eval_runner.py` calculate deterministic answer diagnostics and can optionally call the Groq judge in `src/evaluation/llm_judge.py`.
 
-The current worktree artifact **data/eval/eval_results.json** records relevance **0.805**, faithfulness **0.749**, answer overlap **0.149**, latency **12,830.08 ms**, **2/2** successful recoveries/eligible cases, and overall pass **true**. This file is modified in the worktree. These are values read from the saved file, not a rerun for this documentation task, and differ from other values previously quoted. A small benchmark pass is not legal correctness or production readiness.
+`data/eval/legal_rag_eval_v2.json` and its metadata/qrels are candidate annotations pending human review, not a validated legal benchmark. Qrels are incomplete: a missing judgment is *unjudged*, not irrelevant. Retrieval metrics therefore describe the judged pool and can be unavailable when top results are unjudged. The deterministic answer checks are lexical/annotation checks, not legal entailment. LLM-judge outputs are model judgments, not human validation. No live benchmark is run as part of ordinary API use.
 
-## Tests and CI
+Lightweight checks can be run with:
 
-~~~powershell
-python -m pip install -r requirements-ci.txt
-python -m unittest tests.test_phase1 -v
-python -m unittest tests.test_self_healing_telemetry -v
-python -m unittest tests.test_evaluation_audit tests.test_text_cleaner_encoding -v
-node --test frontend/app.test.js
-node --check frontend/app.js
-~~~
+```powershell
+python -m unittest tests.test_phase1 tests.test_self_healing_telemetry
+python -m unittest tests.test_retrieval_eval tests.test_answer_eval tests.test_llm_judge
+```
 
-GitHub Actions runs on push, pull request and manual dispatch. It installs **requirements-ci.txt**, runs four Python unittest modules and separately builds Docker on Linux. Tests use mocks/lightweight paths; CI does not ingest data, build the Chroma index, run live evaluation or push/deploy. The workflow was inspected but not run for this documentation change.
+GitHub Actions runs the test modules explicitly listed in `.github/workflows/rag-eval.yml` and a Linux Docker image build. It does not download the legal corpus, build Chroma/BM25 indexes, call the provider or run the full candidate benchmark. Check the workflow file for the exact current module list.
 
 ## Docker
 
-The Dockerfile uses **python:3.11.9-slim**, installs runtime requirements, copies **src/** and starts Uvicorn on container port 8000. It excludes **data/**, **frontend/** and **.env**. Image build does not supply runtime corpus/index.
+The Dockerfile packages the API application and Python dependencies; it intentionally omits the large corpus, ChromaDB files, frontend and BM25 artifact. Provide matching runtime data through a mounted persistent volume and set `BM25_INDEX_PATH` to its BM25 file. Provider credentials belong in runtime environment/secret configuration, not in the image. The container listens on port 8000. The image build alone does not demonstrate that the required models and data are mounted or that a deployed service is healthy.
 
-~~~powershell
+With the expected local data tree and a private `.env` in the repository root, basic local commands are:
+
+```powershell
 docker build -t indian-legal-rag .
-docker run --rm -p 8000:8000 -v "$(Resolve-Path data):/app/data" --env-file .env indian-legal-rag
-~~~
+docker run --rm -p 8000:8000 --env-file .env -v "${PWD}/data:/app/data" -v "${PWD}/model_cache:/models/huggingface" indian-legal-rag
+```
 
-The mount must include matching processed chunks and Chroma files. This documentation task did not build or run the container.
+These bind mounts are examples for local Docker Desktop; verify path syntax and volume permissions on the target host. Do not bake `.env` into an image.
 
-## AWS plan — proposed, not deployed or validated
+## Limitations and future deployment
 
-The existing proposal uses one Linux EC2 instance, Docker, host Nginx and persistent EBS for chunk JSON and Chroma. Nginx would serve the static frontend and proxy the API. Provider credentials stay backend-side, optionally through a managed secret store. There is no AWS infrastructure code, Nginx/TLS config, registry integration or deploy workflow.
+- Chunking preserves basic metadata but does not model all legal structure, argument/holding roles or provision-to-paragraph links.
+- Retrieval can return semantically related but insufficient passages; metadata filtering and bounded retries cannot establish corpus completeness.
+- Relevance is based on reranker score normalization, not probability of correctness. Faithfulness checks are limited heuristics. Citation validation checks IDs, not support.
+- BM25 construction and runtime loading have material memory costs. Model startup and reranking add latency.
+- The rate limiter is in-memory and process-local; no authentication or distributed limiter is implemented.
+- The README’s AWS deployment direction is a proposal only. No AWS resources or deployed service are represented as complete or verified here.
 
-EC2/EBS fits a single local-file index with fewer components than ECS/Fargate, but requires host maintenance and has a single failure domain. AWS summarizes the operational trade-off in its [EC2/Fargate comparison](https://aws.amazon.com/compare/ec2-and-fargate/). Fargate's [task storage](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-storage.html) is not automatically a persistent Chroma volume. S3 can stage/backup artifacts but is not a drop-in Chroma SQLite store. A separate frontend origin needs production API URL and CORS review. Account-specific steps remain unvalidated. See the [AWS Pricing Calculator](https://calculator.aws/) before provisioning.
+### AWS direction (proposal, not validated)
 
-For the frontend, serving **frontend/** from Nginx on the same EC2 host is the fewest-service option and can keep browser/API traffic on one origin. A managed static host such as Amplify Hosting reduces static-server work; S3 website hosting with CloudFront is another option but adds services and needs API-origin/CORS configuration. An S3 website endpoint by itself is HTTP-only; see AWS guidance for [S3 website hosting](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html) and [secure CloudFront/S3 hosting](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/getting-started-secure-static-website-cloudformation-template.html). None is configured in this repository.
+A minimal portfolio deployment could use one Linux EC2 instance with Docker and a persistent EBS volume for the prepared chunk JSON, ChromaDB and BM25 artifact; the static frontend could be served by a web server on that host or hosted separately after configuring its public API base URL and reviewing CORS. Keep Groq/database credentials in runtime secret configuration. EC2/EBS adds host maintenance and a single failure domain, while ECS/Fargate and separate static hosting introduce additional image, storage and networking decisions. No resources have been created, no deployment steps have been validated, and actual memory/storage sizing must be measured against the real artifacts before choosing an instance.
 
-Indicative sequence to validate in your own AWS account:
-
-1. Measure the existing chunk JSON, Chroma directory, model cache and retriever peak memory before selecting EC2/EBS size. Do not build the corpus on the instance as part of deployment.
-2. Provision one Linux EC2 host and persistent EBS volume. Restrict ingress and administrative access; do not expose Uvicorn directly.
-3. Transfer the prepared **data/processed/chunks.json** and **data/chroma_db/** to the mounted volume. Keep backups separate.
-4. Check out the application and build the existing Dockerfile. GitHub Actions builds but does not publish an image.
-5. Provide **GROQ_API_KEY** and **LLM_MODEL** through a protected host environment file or separately configured secret store. Mount data at **/app/data** and bind Uvicorn to loopback behind Nginx.
-6. Configure Nginx/TLS to serve **frontend/** and proxy **/query**, **/health**, and **/stats**. Set the deployed API origin in **frontend/config.js**. Restrict wildcard CORS before public exposure.
-7. Check logs and **/health**, then send one controlled query to verify mounted data, model availability, outbound provider access and browser routing. This repository has not executed or validated these AWS steps.
-
-For this proposal EC2, EBS and network/security configuration are needed. Systems Manager Parameter Store SecureString or Secrets Manager can hold backend credentials, but integration is deployment work and is not in this codebase. S3 artifact staging/backup, centralized logging, a separate static host, ECR, load balancer, database, DNS and CDN are optional or unnecessary for a first single-host deployment. PostgreSQL is not required by query generation. This is not a high-availability design.
-
-## Optional PostgreSQL query statistics
-
-The application does not create its table. If PostgreSQL logging is desired, provision a compatible table before setting **DATABASE_URL**:
-
-~~~sql
-CREATE TABLE query_logs (
-    id SERIAL PRIMARY KEY,
-    query TEXT,
-    answer_preview TEXT,
-    relevance_score FLOAT,
-    faithfulness_score FLOAT,
-    latency_ms FLOAT,
-    cost_usd FLOAT,
-    self_healed BOOLEAN,
-    detected_intent TEXT,
-    created_at TIMESTAMP
-);
-~~~
-
-## Security and limitations
-
-- No authentication. In-memory rate limiting is per process, resets at restart and is not distributed abuse protection.
-- CORS is wildcard; production needs an explicit origin/network policy.
-- Corpus/index are local, ignored by Git and excluded from Docker.
-- Runtime needs local embedding/reranker models and remote Groq-compatible generation.
-- Faithfulness and citation-ID checks do not establish legal correctness or evidence support.
-- Rhetorical spans are prepared offline but unused in runtime retrieval. Citation-graph retrieval, NLI verification, agents and deployment automation are not implemented.
-- PostgreSQL is optional telemetry only. Logging errors do not discard successful answers; **/stats** needs an accessible database and manually created table.
-
-See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for schemas, exact flow, metrics, configuration and interview preparation.
-
-## Troubleshooting
-
-- **API startup cannot load retriever:** confirm **data/processed/chunks.json**, **data/chroma_db/** and collection **indian_legal_judgments** are present and from the same build; local model files may also need to be downloaded.
-- **Model request fails:** verify backend-only **GROQ_API_KEY**, provider-supported **LLM_MODEL**, outbound network access and configured timeout. A missing model setting is rejected at import.
-- **Docker starts but cannot retrieve:** mount the matching data directory at **/app/data**; the Docker build intentionally contains no corpus/index.
-- **Browser cannot reach API:** verify **frontend/config.js**, API origin, backend availability and CORS. Current CORS is wildcard, but deployed proxy/origin settings still need checking.
-- **PostgreSQL stats unavailable:** leave DATABASE_URL unset if unused; otherwise confirm the database is reachable and the query_logs table was created. Database failure is optional for query generation.
+See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for a detailed source-grounded walkthrough, metric definitions, dataset caveats and interview preparation.
