@@ -69,8 +69,13 @@ class SelfHealingTelemetryTests(unittest.TestCase):
 
 
     def run_query(self, retriever, rewrite):
+        rewrite_patch = (
+            {"side_effect": rewrite}
+            if isinstance(rewrite, BaseException)
+            else {"return_value": rewrite}
+        )
         with (
-            patch.object(rag_pipeline, "rewrite_query", side_effect=rewrite),
+            patch.object(rag_pipeline, "rewrite_query", **rewrite_patch),
             patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
             patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
         ):
@@ -85,6 +90,98 @@ class SelfHealingTelemetryTests(unittest.TestCase):
         self.assertEqual(result["metadata"]["rewrite_attempted"], True)
         self.assertEqual(result["metadata"]["retry_attempted"], True)
         self.assertEqual(result["metadata"]["self_healed"], True)
+
+    def test_query_result_includes_rewrite_and_case_filter_diagnostics(self):
+        retriever = SequenceRetriever([chunk(-1)], [chunk(2)])
+        with (
+            patch.object(rag_pipeline, "rewrite_query", return_value="rewritten bail question"),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query(
+                "What bail conditions apply to an accused person?", retriever,
+            )
+
+        metadata = result["metadata"]
+        self.assertEqual(metadata["rewritten_query"], "rewritten bail question")
+        self.assertEqual(metadata["initial_chunk_ids"], [None])
+        self.assertEqual(metadata["final_chunk_ids"], [None])
+        self.assertEqual(metadata["case_type_filter"]["initial_status"], "applied_inferred")
+        self.assertEqual(metadata["case_type_filter"]["retry_status"], "removed_inferred")
+        self.assertTrue(metadata["retry_succeeded"])
+        rewrite_trace = result["execution_trace"]["rewrite"]
+        self.assertEqual(rewrite_trace["attempted"], True)
+        self.assertEqual(rewrite_trace["provider_succeeded"], True)
+        self.assertEqual(rewrite_trace["changed"], True)
+        self.assertEqual(rewrite_trace["validation_status"], "accepted")
+        self.assertEqual(rewrite_trace["retry_executed"], True)
+        self.assertEqual(rewrite_trace["retrieval_outcome"], "completed")
+
+    def test_unchanged_rewrite_is_valid_but_not_reported_as_changed(self):
+        retriever = SequenceRetriever([chunk(-1)], [chunk(2)])
+        result = self.run_query(retriever, "A legal question")
+        rewrite_trace = result["execution_trace"]["rewrite"]
+        self.assertTrue(rewrite_trace["provider_succeeded"])
+        self.assertEqual(rewrite_trace["validation_status"], "accepted")
+        self.assertFalse(rewrite_trace["changed"])
+        self.assertEqual(rewrite_trace["rewritten_query"], "A legal question")
+        self.assertTrue(rewrite_trace["retry_executed"])
+        self.assertEqual(rewrite_trace["retrieval_outcome"], "completed")
+
+    def test_valid_changed_rewrite_reports_change_without_claiming_improvement(self):
+        retriever = SequenceRetriever([chunk(-1)], [chunk(1)])
+        with (
+            patch.object(rag_pipeline, "rewrite_query", return_value="What is bail process?"),
+            patch.object(rag_pipeline, "score_relevance", side_effect=[0.45, 0.45]),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query("What is the bail process?", retriever)
+        trace = result["execution_trace"]["rewrite"]
+        self.assertTrue(trace["provider_succeeded"])
+        self.assertTrue(trace["changed"])
+        self.assertEqual(trace["validation_status"], "accepted")
+        self.assertEqual(trace["retrieval_outcome"], "completed")
+        self.assertFalse(result["metadata"]["self_healed"])
+
+    def test_rewrite_validation_rejection_falls_back_to_original_and_retries(self):
+        response = types.SimpleNamespace(choices=[types.SimpleNamespace(
+            message=types.SimpleNamespace(content="What is bail under CrPC?", refusal=None),
+            finish_reason="stop",
+        )])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=response),
+        )))
+        retriever = SequenceRetriever([chunk(-1)], [chunk(2)])
+        with (
+            patch.object(rag_pipeline, "groq_client", client),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query("What is bail?", retriever)
+        trace = result["execution_trace"]["rewrite"]
+        self.assertTrue(trace["provider_succeeded"])
+        self.assertEqual(trace["validation_status"], "rejected")
+        self.assertIsNone(trace["rewritten_query"])
+        self.assertEqual(retriever.requests[1]["query"], "What is bail?")
+        self.assertEqual(trace["retrieval_outcome"], "completed")
+
+    def test_rewrite_provider_failure_is_distinct_from_validation_failure(self):
+        retriever = SequenceRetriever([chunk(-1)], [chunk(2)])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(side_effect=TimeoutError("provider timeout")),
+        )))
+        with (
+            patch.object(rag_pipeline, "groq_client", client),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query("What is bail?", retriever)
+        trace = result["execution_trace"]["rewrite"]
+        self.assertFalse(trace["provider_succeeded"])
+        self.assertEqual(trace["validation_status"], "not_run")
+        self.assertTrue(trace["retry_executed"])
+        self.assertEqual(retriever.requests[1]["query"], "What is bail?")
 
     def test_answer_generation_accepts_complete_and_rejects_truncated_output(self):
         good_response = types.SimpleNamespace(
@@ -758,3 +855,361 @@ class CitationIntegrityTests(unittest.TestCase):
         self.assertEqual(context["chunks"][0]["text"], "Internal evidence passage")
         self.assertEqual(context["sources"][0]["source_id"], "1")
         self.assertEqual(context["sources"][0]["judgment_id"], "judgment_1")
+
+
+class QueryDecompositionTests(unittest.TestCase):
+    @staticmethod
+    def evidence(chunk_id, text, case_type="General"):
+        return {
+            "text": text,
+            "metadata": {
+                "chunk_id": chunk_id,
+                "doc_url": f"https://court.example/{chunk_id.split('_chunk_')[0]}",
+                "judgment_title": chunk_id.split("_chunk_")[0],
+                "court_type": "HC",
+                "year": "2024",
+                "case_type": case_type,
+            },
+            "rerank_score": 2.0,
+        }
+
+    @staticmethod
+    def response(answer="Structured answer [Source 1] [Source 2]"):
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(
+            message=types.SimpleNamespace(content=answer, refusal=None),
+            finish_reason="stop",
+        )])
+
+    def test_deterministic_analysis_candidates_cover_complex_signals_but_not_simple_queries(self):
+        simple = rag_pipeline.analyze_query_complexity("What is anticipatory bail?")
+        comparison = rag_pipeline.analyze_query_complexity("Compare bail and parole rules.")
+        multi_issue = rag_pipeline.analyze_query_complexity(
+            "What is a warrant in a rape case, what punishment applies, and how does bail work?"
+        )
+        implicit_multi_hop = rag_pipeline.analyze_query_complexity(
+            "How does conduct before arrest affect bail, and what happens after a breach?"
+        )
+        coordinated_actions = rag_pipeline.analyze_query_complexity(
+            "Explain how a court may modify dismissal punishment and reinstate a worker."
+        )
+        incidental_and = rag_pipeline.analyze_query_complexity(
+            "What happens when bail and arrest are discussed?"
+        )
+        self.assertFalse(simple["candidate"])
+        self.assertTrue(comparison["candidate"])
+        self.assertIn("explicit_comparison", comparison["signals"])
+        self.assertTrue(multi_issue["candidate"])
+        self.assertIn("multiple_interrogative_clauses", multi_issue["signals"])
+        self.assertTrue(implicit_multi_hop["candidate"])
+        self.assertIn("multi_hop_relationship", implicit_multi_hop["signals"])
+        self.assertTrue(coordinated_actions["candidate"])
+        self.assertIn("coordinated_legal_actions", coordinated_actions["signals"])
+        self.assertFalse(incidental_and["candidate"])
+
+    def test_all_five_reported_examples_have_expected_candidate_detection(self):
+        cases = [
+            ("What are the conditions for anticipatory bail under Indian law?", False),
+            ("Compare regular bail and anticipatory bail.", True),
+            ("Can bail be granted again after cancellation for failure to appear?", True),
+            ("Explain the legal principles governing attachment of immovable property and recovery of fines through a criminal court warrant.", True),
+            ("what is bail warrant process and land related cases", True),
+        ]
+        for query, expected_candidate in cases:
+            with self.subTest(query=query):
+                self.assertEqual(
+                    rag_pipeline.analyze_query_complexity(query)["candidate"],
+                    expected_candidate,
+                )
+
+    def test_candidate_examples_request_a_conditional_decision_without_forcing_decomposition(self):
+        cases = [
+            "Compare regular bail and anticipatory bail.",
+            "Can bail be granted again after cancellation for failure to appear?",
+            "Explain the legal principles governing attachment of immovable property and recovery of fines through a criminal court warrant.",
+            "what is bail warrant process and land related cases",
+        ]
+        for query in cases:
+            with self.subTest(query=query):
+                retriever = SequenceRetriever([self.evidence("judgment_1_chunk_0001", "Evidence")])
+                with (
+                    patch.object(rag_pipeline, "decompose_query", return_value={
+                        "decision": "single", "reason": "Retain one retrieval unit.",
+                        "sub_questions": [],
+                    }) as decide,
+                    patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+                    patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+                    patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+                ):
+                    result = rag_pipeline.rag_query(query, retriever)
+                decide.assert_called_once_with(query)
+                trace = result["execution_trace"]["decomposition"]
+                self.assertTrue(trace["candidate"])
+                self.assertTrue(trace["decision_requested"])
+                self.assertEqual(trace["llm_decision"], "single")
+                self.assertEqual(trace["status"], "single")
+                self.assertEqual(retriever.calls, 1)
+
+    def test_classifier_preserves_single_intent_and_reports_mixed_topics(self):
+        criminal = rag_pipeline.classify_query_intent("What are anticipatory bail conditions?")
+        property = rag_pipeline.classify_query_intent("How is land acquisition compensation assessed?")
+        mixed = rag_pipeline.classify_query_intent(
+            "What is the bail warrant process and what applies to land related cases?"
+        )
+        self.assertEqual(criminal["case_type"], "Criminal")
+        self.assertEqual(criminal["case_types"], ["Criminal"])
+        self.assertEqual(property["case_type"], "Land&Property")
+        self.assertEqual(property["case_types"], ["Land&Property"])
+        self.assertIsNone(mixed["case_type"])
+        self.assertEqual(mixed["case_types"], ["Criminal", "Land&Property"])
+        self.assertEqual(mixed["detected_intent"], "Criminal + Land&Property")
+
+    def test_mixed_topic_query_does_not_apply_only_the_first_inferred_filter(self):
+        query = "what is bail warrant process and land related cases"
+        retriever = SequenceRetriever([self.evidence("judgment_1_chunk_0001", "Evidence")])
+        with (
+            patch.object(rag_pipeline, "decompose_query", return_value={
+                "decision": "single", "reason": "Keep the request intact.", "sub_questions": [],
+            }),
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query(query, retriever)
+        self.assertIsNone(retriever.requests[0]["filter_case_type"])
+        self.assertEqual(result["metadata"]["detected_intent"], "Criminal + Land&Property")
+        self.assertEqual(result["execution_trace"]["retrieval_units"][0]["case_type_filter"], None)
+        self.assertEqual(result["execution_trace"]["decomposition"]["llm_decision"], "single")
+
+    def test_llm_single_decision_keeps_original_as_one_retrieval_unit(self):
+        query = "Compare bail and parole rules."
+        retriever = SequenceRetriever([self.evidence("judgment_1_chunk_0001", "Evidence")])
+        decision = {"decision": "single", "reason": "One combined issue is sufficient.", "sub_questions": []}
+        with (
+            patch.object(rag_pipeline, "decompose_query", return_value=decision) as decide,
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer [Source 1]"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query(query, retriever)
+        decide.assert_called_once_with(query)
+        trace = result["execution_trace"]
+        self.assertEqual(trace["decomposition"]["llm_decision"], "single")
+        self.assertEqual(trace["decomposition"]["status"], "single")
+        self.assertEqual([unit["query"] for unit in trace["retrieval_units"]], [query])
+
+    def test_llm_clarify_decision_returns_clarification_without_retrieval_or_generation(self):
+        query = "Compare the treatment of these issues in my case."
+        retriever = SequenceRetriever()
+        with (
+            patch.object(rag_pipeline, "decompose_query", return_value={
+                "decision": "clarify", "reason": "The legal issues are not identified.",
+                "sub_questions": [],
+            }),
+            patch.object(rag_pipeline, "generate_answer") as generate,
+        ):
+            result = rag_pipeline.rag_query(query, retriever)
+        self.assertEqual(retriever.calls, 0)
+        generate.assert_not_called()
+        self.assertIn("Please clarify", result["answer"])
+        self.assertIsNone(result["scores"]["relevance"])
+        self.assertEqual(result["execution_trace"]["decomposition"]["llm_decision"], "clarify")
+        self.assertEqual(result["execution_trace"]["decomposition"]["status"], "clarify")
+        self.assertEqual(result["execution_trace"]["retrieval_units"], [])
+
+    def test_invalid_json_and_invalid_decisions_fall_back_to_original(self):
+        query = "Compare bail and parole rules."
+        retriever = SequenceRetriever([self.evidence("judgment_1_chunk_0001", "Evidence")])
+        invalid_response = types.SimpleNamespace(choices=[types.SimpleNamespace(
+            message=types.SimpleNamespace(content="not json", refusal=None), finish_reason="stop",
+        )])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=invalid_response),
+        )))
+        with (
+            patch.object(rag_pipeline, "groq_client", client),
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query(query, retriever)
+        trace = result["execution_trace"]["decomposition"]
+        self.assertEqual(trace["status"], "fallback")
+        self.assertEqual(trace["validation_status"], "failed")
+        self.assertIsNone(trace["llm_decision"])
+        self.assertEqual(result["execution_trace"]["retrieval_units"][0]["query"], query)
+
+    def test_duplicate_and_irrelevant_subquestions_are_rejected(self):
+        query = "Compare bail and parole rules."
+        base = {"decision": "decompose", "reason": "Two issues.", "sub_questions": []}
+        for questions in (
+            ["What are bail rules?", "What are bail rules?"],
+            ["What are bail rules?", "How is tax assessed?"],
+        ):
+            with self.subTest(questions=questions), self.assertRaises(rag_pipeline.LLMResponseError):
+                rag_pipeline._validate_query_decision({**base, "sub_questions": questions}, query)
+
+    def test_provider_structured_decision_accepts_relevant_subquestions(self):
+        response = self.response(
+            '{"decision":"decompose","reason":"Two independently searchable topics.",'
+            '"sub_questions":["What rules apply to bail?", "What rules apply to parole?"]}'
+        )
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=response),
+        )))
+        with patch.object(rag_pipeline, "groq_client", client):
+            result = rag_pipeline.decompose_query("Compare bail and parole rules.")
+        self.assertEqual(result["decision"], "decompose")
+        self.assertEqual(len(result["sub_questions"]), 2)
+        request = client.chat.completions.create.call_args.kwargs
+        self.assertEqual(request["model"], rag_pipeline.LLM_MODEL)
+        self.assertLessEqual(request["max_completion_tokens"], rag_pipeline.MAX_DECOMPOSITION_OUTPUT_TOKENS)
+
+    def test_normal_single_question_skips_decomposition(self):
+        retriever = SequenceRetriever([
+            self.evidence("judgment_1_chunk_0001", "Evidence one"),
+        ])
+        with (
+            patch.object(rag_pipeline, "decompose_query") as decompose,
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer [Source 1]"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query("What is anticipatory bail?", retriever)
+
+        decompose.assert_not_called()
+        self.assertEqual(retriever.calls, 1)
+        self.assertEqual(retriever.requests[0]["query"], "What is anticipatory bail?")
+        self.assertEqual(result["execution_trace"]["decomposition"]["status"], "not_applicable")
+        self.assertFalse(result["execution_trace"]["decomposition"]["triggered"])
+        self.assertEqual(len(result["execution_trace"]["retrieval_units"]), 1)
+        self.assertEqual(result["execution_trace"]["retrieval_units"][0]["query"], "What is anticipatory bail?")
+        self.assertEqual(
+            result["execution_trace"]["retrieval_units"][0]["case_type_filter"],
+            retriever.requests[0]["filter_case_type"],
+        )
+
+    def test_decomposition_failure_falls_back_to_original_single_query(self):
+        query = "What is a warrant in a criminal case, and how does bail work?"
+        retriever = SequenceRetriever([
+            self.evidence("judgment_1_chunk_0001", "Evidence one"),
+        ])
+        with (
+            patch.object(rag_pipeline, "decompose_query", side_effect=TimeoutError),
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer [Source 1]"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query(query, retriever)
+
+        self.assertEqual(retriever.calls, 1)
+        self.assertEqual(retriever.requests[0]["query"], query)
+        self.assertEqual(result["query"], query)
+        decomposition = result["execution_trace"]["decomposition"]
+        self.assertTrue(decomposition["triggered"])
+        self.assertEqual(decomposition["status"], "fallback")
+        self.assertIn("TimeoutError", decomposition["fallback_reason"])
+        self.assertGreaterEqual(decomposition["duration_ms"], 0)
+        self.assertEqual(result["execution_trace"]["retrieval_units"][0]["query"], query)
+
+    def test_invalid_decomposition_result_falls_back_without_added_statute(self):
+        query = "What is anticipatory bail, and when may it be granted?"
+        invalid = self.response(
+            '{"questions":["What is anticipatory bail?", '
+            '"When may anticipatory bail be granted under Section 438 CrPC?"]}'
+        )
+        retriever = SequenceRetriever([
+            self.evidence("judgment_1_chunk_0001", "Evidence one", "Criminal"),
+        ])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=invalid),
+        )))
+        with (
+            patch.object(rag_pipeline, "groq_client", client),
+            patch.object(rag_pipeline, "score_relevance", return_value=0.8),
+            patch.object(rag_pipeline, "generate_answer", return_value="Answer [Source 1]"),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+        ):
+            result = rag_pipeline.rag_query(query, retriever)
+
+        self.assertEqual(retriever.calls, 1)
+        self.assertEqual(retriever.requests[0]["query"], query)
+        self.assertEqual(client.chat.completions.create.call_count, 1)
+        self.assertEqual(result["query"], query)
+        self.assertEqual(result["execution_trace"]["decomposition"]["status"], "fallback")
+        self.assertEqual(result["execution_trace"]["retrieval_units"][0]["query"], query)
+
+    def test_three_part_query_classifies_each_retrieval_and_covers_prompt(self):
+        query = "How is land compensation calculated, what affects anticipatory bail, and how are worker dismissals reviewed?"
+        sub_questions = [
+            "How is land compensation calculated?",
+            "What affects anticipatory bail?",
+            "How are worker dismissals reviewed?",
+        ]
+        retriever = SequenceRetriever(
+            [self.evidence("judgment_1_chunk_0001", "Land evidence", "Land&Property")],
+            [self.evidence("judgment_2_chunk_0001", "Bail evidence", "Criminal")],
+            [self.evidence("judgment_3_chunk_0001", "Worker evidence", "Industrial&Labour")],
+        )
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=self.response()),
+        )))
+        with (
+            patch.object(rag_pipeline, "decompose_query", return_value={
+                "decision": "decompose", "reason": "Three independent legal issues.",
+                "sub_questions": sub_questions,
+            }),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+            patch.object(rag_pipeline, "groq_client", client),
+        ):
+            result = rag_pipeline.rag_query(query, retriever, top_k=5)
+
+        self.assertEqual([request["query"] for request in retriever.requests], sub_questions)
+        self.assertEqual(
+            [request["filter_case_type"] for request in retriever.requests],
+            ["Land&Property", "Criminal", "Industrial&Labour"],
+        )
+        prompt = client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
+        for index, sub_question in enumerate(sub_questions, start=1):
+            self.assertIn(f"Sub-question {index}: {sub_question}", prompt)
+        self.assertEqual(result["citation_validation"]["unknown_source_ids"], [])
+        self.assertEqual([source["source_id"] for source in result["sources"]], ["1", "2", "3"])
+        decomposition = result["execution_trace"]["decomposition"]
+        self.assertTrue(decomposition["triggered"])
+        self.assertEqual(decomposition["status"], "success")
+        self.assertEqual(decomposition["sub_questions"], sub_questions)
+        units = result["execution_trace"]["retrieval_units"]
+        self.assertEqual([unit["query"] for unit in units], sub_questions)
+        self.assertEqual([unit["detected_intent"] for unit in units], [
+            rag_pipeline.classify_query_intent(question)["detected_intent"]
+            for question in sub_questions
+        ])
+        self.assertEqual([unit["case_type_filter"] for unit in units], [
+            "Land&Property", "Criminal", "Industrial&Labour",
+        ])
+        self.assertTrue(all("filters" in unit for unit in units))
+
+    def test_duplicate_chunks_are_merged_with_subquestion_associations(self):
+        query = "What is bail, and how are bail conditions determined?"
+        shared = self.evidence("judgment_shared_chunk_0001", "Shared bail evidence", "Criminal")
+        first = self.evidence("judgment_first_chunk_0001", "First evidence", "Criminal")
+        second = self.evidence("judgment_second_chunk_0001", "Second evidence", "Criminal")
+        retriever = SequenceRetriever([shared, first], [shared, second])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=self.response("Answer [Source 1]")),
+        )))
+        with (
+            patch.object(rag_pipeline, "decompose_query", return_value={
+                "decision": "decompose", "reason": "Two related legal questions.",
+                "sub_questions": ["What is bail?", "How are bail conditions determined?"],
+            }),
+            patch.object(rag_pipeline, "score_faithfulness", return_value=0.8),
+            patch.object(rag_pipeline, "groq_client", client),
+        ):
+            result = rag_pipeline.rag_query(query, retriever, top_k=5)
+
+        self.assertEqual(result["metadata"]["final_chunk_ids"].count("judgment_shared_chunk_0001"), 1)
+        prompt = client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
+        self.assertEqual(prompt.count("Shared bail evidence"), 1)
+        self.assertIn("Relevant to: Sub-question 1: What is bail?", prompt)
+        self.assertIn("Sub-question 2: How are bail conditions determined?", prompt)
+        self.assertEqual(result["citation_validation"]["unknown_source_ids"], [])

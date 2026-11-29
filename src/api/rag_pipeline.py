@@ -41,6 +41,9 @@ except ValueError as exc:
 if LLM_MAX_REWRITE_TOKENS <= 0:
     raise RuntimeError("LLM_MAX_REWRITE_TOKENS must be a positive integer.")
 
+MAX_DECOMPOSED_QUESTIONS = 3
+MAX_DECOMPOSITION_OUTPUT_TOKENS = 512
+
 groq_client = OpenAI(
     api_key=os.getenv("GROQ_API_KEY"),
     base_url="https://api.groq.com/openai/v1",
@@ -61,6 +64,15 @@ class LLMResponseError(RuntimeError):
 
     def __init__(self, message: str, finish_reason: str | None = None):
         self.finish_reason = finish_reason
+        super().__init__(message)
+
+
+class QueryRewriteError(LLMResponseError):
+    """Rewrite response failure that records provider and validation state."""
+
+    def __init__(self, message: str, provider_succeeded: bool, validation_status: str):
+        self.provider_succeeded = provider_succeeded
+        self.validation_status = validation_status
         super().__init__(message)
 
 
@@ -158,34 +170,36 @@ def classify_query_intent(query: str) -> dict:
     Precision improves dramatically.
     """
     query_lower = query.lower()
-
-    # case type detection
-    case_type = None
-    if any(word in query_lower for word in [
-        "bail", "criminal", "accused", "arrested", "fir",
-        "murder", "theft", "ipc", "crpc", "bnss"
-    ]):
-        case_type = "Criminal"
-    elif any(word in query_lower for word in [
-        "land", "property", "acquisition", "compensation",
-        "eviction", "rent", "lease", "possession"
-    ]):
-        case_type = "Land&Property"
-    elif any(word in query_lower for word in [
-        "tax", "income", "gst", "revenue", "assessment",
-        "penalty", "refund", "deduction"
-    ]):
-        case_type = "Tax"
-    elif any(word in query_lower for word in [
-        "labour", "worker", "employee", "termination",
-        "industrial", "strike", "union", "wages"
-    ]):
-        case_type = "Industrial&Labour"
-    elif any(word in query_lower for word in [
-        "constitution", "fundamental", "article", "rights",
-        "writ", "mandamus", "certiorari"
-    ]):
-        case_type = "Constitution"
+    topic_terms = {
+        "Criminal": (
+            "bail", "criminal", "accused", "arrested", "arrest", "fir",
+            "murder", "theft", "ipc", "crpc", "bnss", "warrant", "fine", "fines",
+        ),
+        "Land&Property": (
+            "land", "property", "immovable", "attachment", "acquisition",
+            "compensation", "eviction", "rent", "lease", "possession",
+        ),
+        "Tax": ("tax", "income", "gst", "revenue", "assessment", "penalty", "refund", "deduction"),
+        "Industrial&Labour": (
+            "labour", "worker", "employee", "termination", "industrial", "strike", "union", "wages",
+        ),
+        "Constitution": (
+            "constitution", "fundamental", "article", "rights", "writ", "mandamus", "certiorari",
+        ),
+    }
+    detected_case_types = [
+        case_type for case_type, terms in topic_terms.items()
+        if any(re.search(rf"\b{re.escape(term)}\b", query_lower) for term in terms)
+    ]
+    # The retriever accepts only one case-type filter. Keep the historical
+    # scalar for single-topic queries; for mixed topics expose every detected
+    # type and avoid silently filtering away a secondary topic.
+    case_type = detected_case_types[0] if len(detected_case_types) == 1 else None
+    detected_intent = (
+        detected_case_types[0] if len(detected_case_types) == 1
+        else " + ".join(detected_case_types) if detected_case_types
+        else "General"
+    )
 
     # court type preference
     court_type = None
@@ -196,9 +210,189 @@ def classify_query_intent(query: str) -> dict:
 
     return {
         "case_type": case_type,
+        "case_types": detected_case_types,
         "court_type": court_type,
-        "detected_intent": case_type or "General"
+        "detected_intent": detected_intent,
     }
+
+
+def analyze_query_complexity(query: str) -> dict:
+    """Identify strong linguistic signals that merit an LLM query decision."""
+    signals = []
+    if re.search(r"\b(?:compare|comparison|contrast|difference between|distinguish|versus|vs\.?)\b", query, re.I):
+        signals.append("explicit_comparison")
+
+    interrogatives = re.findall(
+        r"\b(?:what|how|why|when|where|which|who|whether)\b", query, re.I,
+    )
+    if query.count("?") > 1:
+        signals.append("multiple_question_marks")
+    if len(interrogatives) > 1 and re.search(
+        r"[,;:]\s*(?:(?:and|or)\s+)?(?:what|how|why|when|where|which|who|whether)\b|"
+        r"\b(?:and|or)\s+(?:what|how|why|when|where|which|who|whether)\b",
+        query, re.I,
+    ):
+        signals.append("multiple_interrogative_clauses")
+
+    topic_terms = {
+        "criminal": r"\b(?:bail|warrant|criminal|accused|arrest(?:ed)?|fir|murder|theft|fine|fines|ipc|crpc|bnss)\b",
+        "property": r"\b(?:land|property|immovable|attachment|acquisition|compensation|eviction|rent|lease|possession)\b",
+        "tax": r"\b(?:tax|income|gst|revenue|assessment|penalty|refund|deduction)\b",
+        "labour": r"\b(?:labou?r|worker|employee|termination|industrial|strike|union|wages)\b",
+        "constitutional": r"\b(?:constitution|fundamental|article|rights|writ|mandamus|certiorari)\b",
+    }
+    coordination = list(re.finditer(r"\b(?:and|or|as well as)\b", query, re.I))
+    for connector in coordination:
+        left = query[max(0, connector.start() - 140):connector.start()]
+        right = query[connector.end():min(len(query), connector.end() + 140)]
+        left_topics = {name for name, pattern in topic_terms.items() if re.search(pattern, left, re.I)}
+        right_topics = {name for name, pattern in topic_terms.items() if re.search(pattern, right, re.I)}
+        if left_topics and right_topics and left_topics != right_topics:
+            signals.append("coordinated_legal_topics")
+            break
+
+    action_patterns = (
+        r"\b(?:appeal|challenge|file|grant|deny|arrest|charge|convict|dismiss|reinstate|"
+        r"award|cancel(?:lation|led)?|quash|review|enforce(?:ment)?|recover(?:y|ed)?|"
+        r"detain|release|investigate|prosecute|modify|reduce|attach(?:ment|ed)?|assess)\b",
+    )
+    action_matches = [match.span() for pattern in action_patterns
+                      for match in re.finditer(pattern, query, re.I)]
+    for connector in coordination:
+        before = [span for span in action_matches if span[1] <= connector.start()]
+        after = [span for span in action_matches if span[0] >= connector.end()]
+        if before and after and connector.start() - before[-1][1] <= 100 and after[0][0] - connector.end() <= 100:
+            signals.append("coordinated_legal_actions")
+            break
+    if re.search(r"\b(?:both\b.{1,100}\band|on the one hand.{1,150}on the other hand)\b", query, re.I):
+        signals.append("coordinated_issues")
+    if re.search(
+        r"\b(?:before.{1,100}\bafter|after.{1,100}\bbefore|"
+        r"conditions?\b.{1,100}\b(?:consequences?|effect|result)|"
+        r"(?:consequences?|effect|result)\b.{1,100}\bconditions?|"
+        r"what happens if|how\b.{1,80}\baffects?|whether\b.{1,100}\band\s+(?:how|whether)|"
+        r"(?:again|reapply|renew|regrant|granted again)\b.{0,80}\bafter\b.{0,100}\b(?:cancel|revok)|"
+        r"\bafter\b.{0,100}\b(?:cancel|revok).{0,100}\b(?:failure to|because|due to|for failing))\b",
+        query, re.I,
+    ):
+        signals.append("multi_hop_relationship")
+    if re.search(r"\b(?:if|unless|provided that|subject to|in the event that)\b", query, re.I):
+        signals.append("conditional_relationship")
+
+    # Deduplicate overlapping deterministic signals while preserving order.
+    signals = list(dict.fromkeys(signals))
+
+    reason = (
+        "Potentially multiple legal issues or a comparison were detected."
+        if signals else "No strong comparison, multi-issue, or multi-hop signal was detected."
+    )
+    return {"candidate": bool(signals), "signals": signals, "reason": reason}
+
+
+def looks_compound_query(query: str) -> bool:
+    """Compatibility wrapper for deterministic candidate detection."""
+    return analyze_query_complexity(query)["candidate"]
+
+
+def _validate_query_decision(payload: object, query: str) -> dict:
+    if not isinstance(payload, dict):
+        raise LLMResponseError("Query analysis returned an invalid JSON object.")
+    if set(payload) != {"decision", "reason", "sub_questions"}:
+        raise LLMResponseError("Query analysis returned an unexpected JSON shape.")
+    decision = payload.get("decision")
+    reason = payload.get("reason")
+    questions = payload.get("sub_questions")
+    if decision not in {"single", "decompose", "clarify"}:
+        raise LLMResponseError("Query analysis returned an invalid decision.")
+    if not isinstance(reason, str) or not reason.strip() or len(reason.strip()) > 300:
+        raise LLMResponseError("Query analysis returned an invalid decision reason.")
+    if not isinstance(questions, list):
+        raise LLMResponseError("Query analysis returned invalid sub-questions.")
+    if decision in {"single", "clarify"}:
+        if questions:
+            raise LLMResponseError("Single/clarify decisions must not include sub-questions.")
+        return {"decision": decision, "reason": reason.strip(), "sub_questions": []}
+    if not 2 <= len(questions) <= MAX_DECOMPOSED_QUESTIONS:
+        raise LLMResponseError("Query analysis returned an invalid sub-question count.")
+
+    normalized = []
+    for question in questions:
+        if (not isinstance(question, str) or not question.strip()
+                or not question.strip().endswith("?") or len(question.strip()) > 500
+                or "\n" in question):
+            raise LLMResponseError("Query analysis returned an invalid sub-question.")
+        normalized.append(question.strip())
+    if len({question.casefold() for question in normalized}) != len(normalized):
+        raise LLMResponseError("Query analysis returned duplicate sub-questions.")
+
+    def content_tokens(value: str) -> set[str]:
+        ignored = {
+            "a", "an", "the", "and", "or", "of", "to", "for", "in", "on", "at",
+            "by", "with", "is", "are", "was", "were", "be", "being", "been",
+            "what", "how", "why", "when", "where", "which", "who", "whether",
+            "do", "does", "did", "can", "could", "may", "might", "should", "would",
+            "under", "from", "about", "into", "as", "after", "before", "it", "they",
+            "their", "this", "that", "these", "those", "court", "consider", "considered",
+        }
+        return {token.casefold() for token in re.findall(r"[\w]+", value)
+                if len(token) > 1 and token.casefold() not in ignored}
+
+    original_tokens = content_tokens(query)
+    for question in normalized:
+        if not content_tokens(question).intersection(original_tokens):
+            raise LLMResponseError("Query analysis returned an irrelevant sub-question.")
+
+    # Preserve named statutory references, years, acronyms, and case names;
+    # reject the same kinds of unsupported authority additions as before.
+    protected_patterns = (
+        r"\b(?:section|sec\.?|article)\s*\d+[a-z]?\b",
+        r"\b\d{4}\b",
+        r"\b[A-Z][A-Za-z]*(?:\s+[A-Z][A-Za-z]*){0,5}\s+(?:Act|Code|Rules|Constitution)\b",
+        r"\b[A-Z]{2,}\b",
+        r"\b[A-Z][\w.&'-]*(?:\s+[A-Z][\w.&'-]*){0,4}\s+(?:v\.?|vs\.?|versus)\s+[A-Z][\w.&'-]*(?:\s+[A-Z][\w.&'-]*){0,4}\b",
+    )
+    original = query.casefold()
+    joined = " ".join(normalized)
+    for index, pattern in enumerate(protected_patterns):
+        # Named statute, acronym, and case-name patterns are case-sensitive;
+        # otherwise ordinary lowercase words would be mistaken for entities.
+        flags = re.IGNORECASE if index < 2 else 0
+        original_entities = {
+            match.group(0).casefold()
+            for match in re.finditer(pattern, query, flags=flags)
+        }
+        output_entities = {
+            match.group(0).casefold()
+            for match in re.finditer(pattern, joined, flags=flags)
+        }
+        if original_entities - output_entities:
+            raise LLMResponseError("Query analysis omitted a named legal reference.")
+        if any(entity not in original for entity in output_entities):
+            raise LLMResponseError("Query analysis introduced an unsupported legal reference.")
+    return {"decision": decision, "reason": reason.strip(), "sub_questions": normalized}
+
+
+def decompose_query(query: str) -> dict:
+    """Ask the configured provider whether to keep, decompose, or clarify a candidate query."""
+    prompt = f"""Analyze the user's legal research query. Decide whether it should remain one query, be split into independent legal research questions, or needs clarification because its intended issues are ambiguous.
+Return only valid JSON with exactly these fields: {{"decision":"single|decompose|clarify","reason":"brief reason","sub_questions":[]}}.
+For single or clarify, sub_questions MUST be empty. For decompose, provide 2 or 3 focused, independently searchable questions.
+Preserve user intent and all named parties, statutes, sections, case names, dates, and factual details. Do not add legal facts, authorities, assumptions, or topics. Each sub-question must be relevant to the user's query. Do not answer the query.
+
+User query: {query}"""
+    response = groq_client.chat.completions.create(
+        model=LLM_MODEL,
+        messages=[{"role": "user", "content": prompt}],
+        max_completion_tokens=MAX_DECOMPOSITION_OUTPUT_TOKENS,
+        temperature=0,
+        reasoning_effort="low",
+    )
+    raw = extract_response_text(response, "query decomposition")
+    try:
+        payload = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        raise LLMResponseError("Query analysis returned invalid JSON.") from exc
+    return _validate_query_decision(payload, query)
 
 
 def extract_statutory_section_reference(query: str) -> str | None:
@@ -292,7 +486,14 @@ Original query: {query}"""
         temperature=0,
         reasoning_effort="low",
     )
-    rewritten = extract_response_text(response, "query rewrite")
+    try:
+        rewritten = extract_response_text(response, "query rewrite")
+    except Exception as exc:
+        raise QueryRewriteError(
+            f"The query rewrite response was unusable: {exc}",
+            provider_succeeded=True,
+            validation_status="rejected",
+        ) from exc
     words = rewritten.split()
     original_lower = query.casefold()
     articles = {"a", "an", "the"}
@@ -339,8 +540,10 @@ Original query: {query}"""
         or unsupported_reference
         or unsupported_case_name
     ):
-        raise LLMResponseError(
-            "LLM query rewrite response was not one safe, concise query."
+        raise QueryRewriteError(
+            "LLM query rewrite response was not one safe, concise query.",
+            provider_succeeded=True,
+            validation_status="rejected",
         )
     logger.info(f"Query rewritten: '{query}' → '{rewritten}'")
     return rewritten
@@ -349,7 +552,8 @@ Original query: {query}"""
 def generate_answer(
     query: str,
     chunks: list[dict],
-    query_intent: dict
+    query_intent: dict,
+    sub_questions: list[str] | None = None,
 ) -> str:
     """
     Generate a bounded, grounded answer using the configured Groq model.
@@ -365,10 +569,26 @@ def generate_answer(
         ) if value)
         suffix = f" ({court_year})" if court_year else ""
         label = f"[Source {source['source_id']}: {label_title}{suffix}]"
+        if sub_questions and source.get("sub_question_ids"):
+            associated = ", ".join(
+                f"Sub-question {number}: {sub_questions[number - 1]}"
+                for number in source["sub_question_ids"]
+            )
+            label += f"\nRelevant to: {associated}"
         passages = "\n\n".join(source["passages"])
         context_parts.append(f"{label}\n{passages}")
 
     context = "\n\n---\n\n".join(context_parts)
+
+    if sub_questions:
+        question_section = "Address every sub-question separately, using a clear heading for each. If evidence is insufficient for one, say so for that part."
+        question_section += "\n\n" + "\n".join(
+            f"Sub-question {index}: {sub_question}"
+            for index, sub_question in enumerate(sub_questions, start=1)
+        )
+        question_section += f"\n\nOriginal query: {query}"
+    else:
+        question_section = f"Question: {query}"
 
     prompt = f"""You are an Indian legal research assistant. Answer the question using ONLY the provided legal sources.
 
@@ -379,7 +599,7 @@ STRICT RULES:
 4. Never make up case names, section numbers, or legal facts
 5. Keep the answer focused and precise; use no more than 400 words
 
-Question: {query}
+{question_section}
 
 Legal Sources:
 {context}
@@ -432,6 +652,10 @@ def build_judgment_sources(chunks: list[dict]) -> list[dict]:
             grouped[identity]["passages"].append(text)
         if chunk_id and chunk_id not in grouped[identity]["chunk_ids"]:
             grouped[identity]["chunk_ids"].append(chunk_id)
+        for sub_question_id in chunk.get("_sub_question_ids", []):
+            sub_question_ids = grouped[identity].setdefault("sub_question_ids", [])
+            if sub_question_id not in sub_question_ids:
+                sub_question_ids.append(sub_question_id)
     sources = [source for source in grouped.values() if source["passages"]]
     # IDs are assigned after removing empty passages so prompt and API numbers
     # remain contiguous and only identify evidence actually supplied to the LLM.
@@ -526,6 +750,263 @@ def _bounded_chunk_diagnostics(chunks: list[dict], excerpt_limit: int = 240) -> 
     return records
 
 
+def _rewrite_trace(
+    query: str,
+    *,
+    attempted: bool = False,
+    provider_succeeded: bool | None = None,
+    changed: bool | None = None,
+    validation_status: str = "not_attempted",
+    rewritten_query: str | None = None,
+    retry_executed: bool = False,
+    retrieval_outcome: str = "not_attempted",
+) -> dict:
+    return {
+        "attempted": attempted,
+        "provider_succeeded": provider_succeeded,
+        "changed": changed,
+        "validation_status": validation_status,
+        "original_query": query,
+        "rewritten_query": rewritten_query,
+        "retry_executed": retry_executed,
+        "retrieval_outcome": retrieval_outcome,
+    }
+
+
+def _rag_query_decomposed(
+    query: str,
+    sub_questions: list[str],
+    retriever: HybridRetriever,
+    top_k: int,
+    filter_case_type: str | None,
+    pipeline_started: float,
+    include_evaluation_context: bool,
+    decomposition_ms: float,
+    decomposition_trace: dict,
+) -> dict:
+    """Run one bounded retrieval per sub-question and answer them together."""
+    retrieval_started = time.perf_counter()
+    stage_totals = {}
+    retrieval_units = []
+    reset_timings = getattr(retriever, "reset_stage_timings", None)
+    get_timings = getattr(retriever, "get_stage_timings", None)
+    try:
+        ranked_lists = []
+        intents = []
+        for sub_question in sub_questions:
+            intent = classify_query_intent(sub_question)
+            intents.append(intent)
+            if callable(reset_timings):
+                reset_timings()
+            applied_filters = {}
+            if intent["court_type"] is not None:
+                applied_filters["court_type"] = intent["court_type"]
+            case_type_filter = filter_case_type or intent["case_type"]
+            ranked = retriever.retrieve(
+                query=sub_question,
+                top_k=top_k,
+                filter_case_type=case_type_filter,
+                filter_court_type=intent["court_type"],
+            )
+            retrieval_units.append({
+                "query": sub_question,
+                "detected_intent": intent["detected_intent"],
+                "case_type_filter": case_type_filter,
+                "filters": applied_filters,
+            })
+            ranked_lists.append(ranked)
+            stages = get_timings() if callable(get_timings) else {}
+            if isinstance(stages, Mapping):
+                for name in stages:
+                    stage_totals[name] = stage_totals.get(name, 0.0) + _stage_duration_ms(
+                        stages, name,
+                    )
+        chunks = _merge_decomposed_results(ranked_lists, top_k)
+    except Exception as exc:
+        raise RAGGenerationError("Decomposed retrieval", 0.0, False, exc) from exc
+    retrieval_ms = (time.perf_counter() - retrieval_started) * 1000
+
+    relevance_values = [
+        score_relevance(sub_question, ranked)
+        for sub_question, ranked in zip(sub_questions, ranked_lists)
+    ]
+    relevance_score = sum(relevance_values) / len(relevance_values)
+    answer_started = time.perf_counter()
+    try:
+        answer = generate_answer(query, chunks, intents[0], sub_questions=sub_questions)
+    except Exception as exc:
+        error = RAGGenerationError("Answer generation", relevance_score, False, exc)
+        if include_evaluation_context:
+            error._evaluation_context = _build_evaluation_context(chunks)
+        raise error from exc
+    answer_ms = (time.perf_counter() - answer_started) * 1000
+
+    faithfulness_started = time.perf_counter()
+    faithfulness_score = score_faithfulness(answer, chunks)
+    faithfulness_ms = (time.perf_counter() - faithfulness_started) * 1000
+    grouped_sources = build_judgment_sources(chunks)
+    sources = [{key: source[key] for key in (
+        "source_id", "title", "court", "year", "case_type", "url",
+        "relevance_score",
+    )} for source in grouped_sources]
+    citation_validation = validate_source_references(answer, sources)
+    timings = {
+        "query_decomposition_ms": round(decomposition_ms, 3),
+        "initial_retrieval_ms": round(retrieval_ms, 3),
+        "initial_dense_retrieval_ms": _stage_duration_ms(stage_totals, "dense_retrieval_ms"),
+        "initial_sparse_retrieval_ms": _stage_duration_ms(stage_totals, "sparse_retrieval_ms"),
+        "initial_rrf_fusion_ms": _stage_duration_ms(stage_totals, "rrf_fusion_ms"),
+        "initial_cross_encoder_reranking_ms": _stage_duration_ms(stage_totals, "cross_encoder_reranking_ms"),
+        "query_rewriting_ms": 0.0,
+        "retry_retrieval_ms": 0.0,
+        "retry_dense_retrieval_ms": 0.0,
+        "retry_sparse_retrieval_ms": 0.0,
+        "retry_rrf_fusion_ms": 0.0,
+        "retry_cross_encoder_reranking_ms": 0.0,
+        "answer_generation_ms": round(answer_ms, 3),
+        "faithfulness_check_ms": round(faithfulness_ms, 3),
+        "total_pipeline_ms": round((time.perf_counter() - pipeline_started) * 1000, 3),
+    }
+    result = {
+        "query": query,
+        "answer": answer,
+        "sources": sources,
+        "citation_validation": citation_validation,
+        "scores": {
+            "relevance": round(relevance_score, 3),
+            "faithfulness": round(faithfulness_score, 3),
+        },
+        "metadata": {
+            "detected_intent": ", ".join(dict.fromkeys(
+                intent["detected_intent"] for intent in intents
+            )),
+            "self_healed": False,
+            "rewrite_attempted": False,
+            "rewrite_succeeded": False,
+            "rewrite_failed": False,
+            "rewritten_query": None,
+            "retry_attempted": False,
+            "retry_succeeded": False,
+            "retry_failed": False,
+            "initial_chunk_ids": [
+                chunk.get("metadata", {}).get("chunk_id") for chunk in chunks
+            ],
+            "fallback_candidate_ids": [],
+            "fallback_chunk_ids": [],
+            "final_chunk_ids": [
+                chunk.get("metadata", {}).get("chunk_id") for chunk in chunks
+            ],
+            "fallback_activated": False,
+            "reference_recovered": False,
+            "fallback_error": None,
+            "chunks_retrieved": len(chunks),
+            "model": LLM_MODEL,
+            "case_type_filter": {
+                "initial_status": "retained_explicit" if filter_case_type else "applied_per_sub_question",
+                "initial_value": filter_case_type or [intent["case_type"] for intent in intents],
+                "retry_status": "not_attempted",
+                "retry_value": None,
+            },
+            "timings_ms": timings,
+        },
+        "warning": (
+            "; ".join(filter(None, [
+                "Low faithfulness — verify answer against sources"
+                if faithfulness_score < FAITHFULNESS_THRESHOLD else None,
+                "Answer cites unknown source ID(s): " + ", ".join(
+                    citation_validation["unknown_source_ids"]
+                ) if citation_validation["unknown_source_ids"] else None,
+            ])) or None
+        ),
+        "execution_trace": {
+            "decomposition": decomposition_trace,
+            "retrieval_units": retrieval_units,
+            "rewrite": _rewrite_trace(query),
+        },
+    }
+    if include_evaluation_context:
+        result["_evaluation_context"] = _build_evaluation_context(chunks, grouped_sources)
+    return result
+
+
+def _merge_decomposed_results(ranked_lists, top_k):
+    """Interleave result ranks and deduplicate by chunk ID."""
+    merged = []
+    by_chunk_id = {}
+    positions = [0] * len(ranked_lists)
+    while True:
+        made_progress = False
+        for list_index, ranked in enumerate(ranked_lists):
+            position = positions[list_index]
+            if position >= len(ranked):
+                continue
+            made_progress = True
+            positions[list_index] += 1
+            chunk = ranked[position]
+            metadata = chunk.get("metadata") or {}
+            chunk_id = metadata.get("chunk_id")
+            if isinstance(chunk_id, str) and chunk_id in by_chunk_id:
+                associations = by_chunk_id[chunk_id]["_sub_question_ids"]
+                if list_index + 1 not in associations:
+                    associations.append(list_index + 1)
+                continue
+            copied = dict(chunk)
+            copied["_sub_question_ids"] = [list_index + 1]
+            merged.append(copied)
+            if isinstance(chunk_id, str):
+                by_chunk_id[chunk_id] = copied
+        if not made_progress:
+            break
+    return merged[:top_k]
+
+
+def _clarification_result(query: str, decomposition_trace: dict, pipeline_started: float) -> dict:
+    """Return a clarification prompt without retrieval or legal generation."""
+    return {
+        "query": query,
+        "answer": "Please clarify which legal issue or outcome you want researched. No legal answer was generated for this query.",
+        "sources": [],
+        "citation_validation": {"referenced_source_ids": [], "unknown_source_ids": []},
+        "scores": {"relevance": None, "faithfulness": None},
+        "metadata": {
+            "detected_intent": "General",
+            "self_healed": False,
+            "rewrite_attempted": False,
+            "rewrite_succeeded": False,
+            "rewrite_failed": False,
+            "rewritten_query": None,
+            "retry_attempted": False,
+            "retry_succeeded": False,
+            "retry_failed": False,
+            "initial_chunk_ids": [],
+            "fallback_candidate_ids": [],
+            "fallback_chunk_ids": [],
+            "final_chunk_ids": [],
+            "fallback_activated": False,
+            "reference_recovered": False,
+            "fallback_error": None,
+            "chunks_retrieved": 0,
+            "model": LLM_MODEL,
+            "case_type_filter": {
+                "initial_status": "not_applied",
+                "initial_value": None,
+                "retry_status": "not_attempted",
+                "retry_value": None,
+            },
+            "timings_ms": {
+                "query_decomposition_ms": decomposition_trace["duration_ms"],
+                "total_pipeline_ms": round((time.perf_counter() - pipeline_started) * 1000, 3),
+            },
+        },
+        "warning": "Clarification required; no retrieval or legal answer was produced.",
+        "execution_trace": {
+            "decomposition": decomposition_trace,
+            "retrieval_units": [],
+            "rewrite": _rewrite_trace(query),
+        },
+    }
+
+
 def rag_query(
     query: str,
     retriever: HybridRetriever,
@@ -552,12 +1033,81 @@ def rag_query(
     pipeline_started = time.perf_counter()
     logger.info(f"Processing query: {query[:80]}")
 
+    analysis = analyze_query_complexity(query)
+    decomposition_trace = {
+        "analysis_ran": True,
+        "candidate": analysis["candidate"],
+        "detection_signals": analysis["signals"],
+        "detection_reason": analysis["reason"],
+        "decision_requested": False,
+        "llm_decision": None,
+        "decision_reason": None,
+        "validation_status": "not_applicable",
+        "triggered": analysis["candidate"],
+        "status": "not_applicable",
+        "original_query": query,
+        "sub_questions": [],
+        "fallback_reason": None,
+        "duration_ms": None,
+    }
+    if analysis["candidate"]:
+        decomposition_trace["decision_requested"] = True
+        decomposition_started = time.perf_counter()
+        try:
+            decision = decompose_query(query)
+        except Exception as exc:
+            decomposition_trace.update({
+                "status": "fallback",
+                "validation_status": "failed",
+                "fallback_reason": f"Query analysis failed ({type(exc).__name__}); the original query was used.",
+                "duration_ms": round((time.perf_counter() - decomposition_started) * 1000, 3),
+            })
+            logger.warning(
+                "Query analysis failed (%s); continuing with the original query.",
+                type(exc).__name__,
+            )
+        else:
+            decomposition_trace.update({
+                "llm_decision": decision["decision"],
+                "decision_reason": decision["reason"],
+                "validation_status": "passed",
+                "duration_ms": round((time.perf_counter() - decomposition_started) * 1000, 3),
+            })
+            if decision["decision"] == "decompose":
+                sub_questions = decision["sub_questions"]
+                decomposition_trace.update({
+                    "status": "success",
+                    "sub_questions": sub_questions,
+                })
+                return _rag_query_decomposed(
+                    query=query,
+                    sub_questions=sub_questions,
+                    retriever=retriever,
+                    top_k=top_k,
+                    filter_case_type=filter_case_type,
+                    pipeline_started=pipeline_started,
+                    include_evaluation_context=include_evaluation_context,
+                    decomposition_ms=(time.perf_counter() - decomposition_started) * 1000,
+                    decomposition_trace=decomposition_trace,
+                )
+            if decision["decision"] == "clarify":
+                decomposition_trace["status"] = "clarify"
+                return _clarification_result(query, decomposition_trace, pipeline_started)
+            decomposition_trace["status"] = "single"
+
     # step 1 — classify intent
     intent = classify_query_intent(query)
     logger.info(f"Detected intent: {intent['detected_intent']}")
 
     # step 2 — retrieve
     requested_case_type = filter_case_type or intent["case_type"]
+    retrieval_units = [{
+        "query": query,
+        "detected_intent": intent["detected_intent"],
+        "case_type_filter": requested_case_type,
+        "filters": ({"court_type": intent["court_type"]}
+                    if intent["court_type"] is not None else {}),
+    }]
     required_reference = extract_statutory_section_reference(query)
     retrieval_diagnostics = {
         "initial_chunk_ids": [],
@@ -629,10 +1179,14 @@ def rag_query(
     healed = False
     fallback_activated = retrieval_diagnostics.get("fallback_activated", False)
     rewritten_query = None
+    rewrite_provider_succeeded = False
+    rewrite_changed = None
+    rewrite_validation_status = "not_attempted"
     rewrite_query_ms = 0.0
     retry_retrieval_ms = 0.0
     retry_stages = {}
     retry_filter_case_type = None
+    retry_retrieval_outcome = "not_attempted"
     if fallback_activated:
         # The reference fallback consumes the single recovery/retry budget.
         # retry_succeeded means retrieval completed without an exception;
@@ -640,6 +1194,7 @@ def rag_query(
         retry_attempted = True
         retry_failed = bool(retrieval_diagnostics.get("fallback_error"))
         retry_succeeded = not retry_failed
+        retry_retrieval_outcome = "failed" if retry_failed else "completed"
         retry_retrieval_ms = _stage_duration_ms(
             {"value": retrieval_diagnostics.get("fallback_retrieval_ms", 0.0)},
             "value",
@@ -656,10 +1211,18 @@ def rag_query(
         rewrite_started = time.perf_counter()
         try:
             rewritten_query = rewrite_query(query, "")
+            rewrite_provider_succeeded = True
             rewrite_succeeded = True
+            rewrite_changed = rewritten_query.strip() != query.strip()
+            rewrite_validation_status = "accepted"
             retry_query = rewritten_query
         except Exception as exc:
             rewrite_failed = True
+            if isinstance(exc, QueryRewriteError):
+                rewrite_provider_succeeded = exc.provider_succeeded
+                rewrite_validation_status = exc.validation_status
+            else:
+                rewrite_validation_status = "not_run"
             logger.warning(
                 "Query rewrite failed (%s); retrying the original query with "
                 "the broader filter.", type(exc).__name__,
@@ -669,6 +1232,7 @@ def rag_query(
 
         # Retry once. A rewrite failure falls back to the original query.
         retry_attempted = True
+        retry_retrieval_outcome = "failed"
         retry_filter_case_type = filter_case_type
         if callable(reset_timings):
             reset_timings()
@@ -700,6 +1264,7 @@ def rag_query(
 
         # A successful retrieval call is not itself a successful recovery.
         retry_succeeded = True
+        retry_retrieval_outcome = "completed"
         retrieval_diagnostics["final_chunk_ids"] = [
             c.get("metadata", {}).get("chunk_id") for c in chunks
         ]
@@ -808,6 +1373,16 @@ def rag_query(
         "retry_succeeded": retry_succeeded,
         "self_healed": healed,
         "rewritten_query": rewritten_query,
+        "rewrite": _rewrite_trace(
+            query,
+            attempted=rewrite_attempted,
+            provider_succeeded=rewrite_provider_succeeded if rewrite_attempted else None,
+            changed=rewrite_changed,
+            validation_status=rewrite_validation_status,
+            rewritten_query=rewritten_query,
+            retry_executed=retry_attempted,
+            retrieval_outcome=retry_retrieval_outcome,
+        ),
         "timings_ms": timing_fields,
     }
     if os.getenv("RAG_DIAGNOSTICS", "").strip().lower() in {"1", "true", "yes"}:
@@ -828,6 +1403,10 @@ def rag_query(
             "rewrite_attempted": rewrite_attempted,
             "rewrite_succeeded": rewrite_succeeded,
             "rewrite_failed": rewrite_failed,
+            "rewritten_query": rewritten_query,
+            "rewrite_provider_succeeded": rewrite_provider_succeeded if rewrite_attempted else None,
+            "rewrite_changed": rewrite_changed,
+            "rewrite_validation_status": rewrite_validation_status,
             "retry_attempted": retry_attempted,
             "retry_succeeded": retry_succeeded,
             "retry_failed": retry_failed,
@@ -840,6 +1419,7 @@ def rag_query(
             "fallback_error": retrieval_diagnostics.get("fallback_error"),
             "chunks_retrieved": len(chunks),
             "model": LLM_MODEL,
+            "case_type_filter": trace["case_type_filter"],
             "retry_attempted": retry_attempted,
             "retry_succeeded": retry_succeeded,
             "timings_ms": timing_fields,
@@ -852,7 +1432,12 @@ def rag_query(
                     citation_validation["unknown_source_ids"]
                 ) if citation_validation["unknown_source_ids"] else None,
             ])) or None
-        )
+        ),
+        "execution_trace": {
+            "decomposition": decomposition_trace,
+            "retrieval_units": retrieval_units,
+            "rewrite": trace["rewrite"],
+        },
     }
     # Evaluation-only passage text is opt-in and is not part of QueryResponse.
     if include_evaluation_context:

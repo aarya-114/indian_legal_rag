@@ -35,6 +35,9 @@ body {
   color: #f6f8fa;
   background: var(--navy);
 }
+.site-nav { display: flex; align-items: center; gap: 16px; margin-left: auto; margin-right: 24px; }
+.site-nav a { color: #d8e1e6; font-size: .8rem; text-decoration: none; }
+.site-nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
 .brand {
   display: inline-flex;
@@ -184,6 +187,17 @@ button:disabled { cursor: wait; opacity: .72; }
 .diagnostics[open] summary { border-bottom: 1px solid var(--line); }
 .diagnostics-note { margin: 15px 16px; color: var(--muted); font-size: .76rem; line-height: 1.55; }
 .diagnostics .metrics-grid { margin: 0 16px 16px; }
+.query-processing { margin: 0 16px 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.query-processing h3 { margin: 0 0 10px; color: var(--ink); font-size: .9rem; }
+.query-processing h4 { margin: 15px 0 8px; color: #405466; font-size: .78rem; }
+.query-processing-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 0; }
+.sub-question-list { display: grid; gap: 8px; margin: 0; padding-left: 22px; }
+.sub-question-list > li { padding: 10px 12px; border: 1px solid #e5eaed; border-radius: 7px; }
+.sub-question-text { margin: 0; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.sub-question-details { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.sub-question-details .metric { padding: 7px 9px; }
+.sub-question-details .metric dt { margin-bottom: 3px; }
+.sub-question-details .metric dd { font-size: .78rem; }
 .disclaimer { margin-top: 27px; padding: 17px 18px; border: 1px solid #e2e8eb; border-radius: 8px; color: #65727e; background: #f7f9fa; font-size: .76rem; line-height: 1.6; }
 .page-footer { display: flex; justify-content: space-between; gap: 12px; padding: 28px 2px 35px; color: #87929b; font-size: .73rem; }
 
@@ -192,6 +206,9 @@ button:disabled { cursor: wait; opacity: .72; }
 @media (max-width: 560px) {
   .site-header { min-height: 62px; padding-inline: 18px; }
   .prototype-tag { font-size: .65rem; }
+  .site-nav { gap: 9px; margin-right: 8px; }
+  .site-nav a { font-size: .68rem; }
+  .prototype-tag { display: none; }
   .page-shell { width: min(100% - 28px, 820px); }
   .intro { padding-top: 43px; }
   .form-actions { align-items: stretch; flex-direction: column; }

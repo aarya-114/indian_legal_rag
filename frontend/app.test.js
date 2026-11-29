@@ -37,14 +37,9 @@ function makeResponse(answer, sources, unknownIds = [], fetchImpl = null, overri
     "#request-status", "#results", "#answer-text", "#metrics", "#sources",
     "#source-count", "#empty-sources", "#warning", "#citation-warning",
     "#disclaimer", "#result-intent", "#diagnostics",
-    "#evaluation-form", "#evaluation-type", "#evaluation-split", "#load-evaluation",
-    "#evaluation-status", "#evaluation-report", "#evaluation-report-title",
-    "#evaluation-updated", "#evaluation-caveat", "#evaluation-summary",
-    "#evaluation-judge-summary", "#evaluation-questions",
+    "#query-processing", "#query-processing-summary", "#sub-question-heading", "#sub-question-list",
   ];
   const elements = new Map(selectors.map((selector) => [selector, new FakeElement()]));
-  elements.get("#evaluation-type").value = "retrieval";
-  elements.get("#evaluation-split").value = "development";
   elements.get("#submit-button").setAttribute = function (name, value) {
     this.attributes[name] = value;
   };
@@ -109,123 +104,6 @@ test("Markdown principle table renders as stacked sections with direct judgment 
   assert.ok(links.every((link) => link.target === "_blank" && link.rel === "noopener noreferrer"));
 });
 
-test("evaluation report view distinguishes unavailable from zero and shows judged coverage and per-query ranks", async () => {
-  const report = {
-    evaluation: "retrieval_only",
-    split: "development",
-    summary: {
-      selected_question_count: 2,
-      answerable_question_count: 2,
-      insufficient_evidence_question_count: 0,
-      clarification_question_count: 0,
-      retrieval_error_count: 0,
-      metrics: {
-        precision_at_5: null,
-        precision_at_5_judged_only: 0,
-        recall_at_5_judged_pool: 0,
-        mrr_at_5: null,
-        ndcg_at_5_judged_pool: null,
-        hit_rate_at_5: null,
-      },
-      metric_sample_counts: {
-        precision_at_5: 0,
-        precision_at_5_judged_only: 1,
-        recall_at_5_judged_pool: 2,
-        mrr_at_5: 0,
-        ndcg_at_5_judged_pool: 0,
-        hit_rate_at_5: 0,
-      },
-    },
-    results: [{
-      question_id: "C01",
-      question: "Question with an unjudged top result",
-      answerability: "answerable_from_corpus",
-      retrieval_latency_ms: 25,
-      qrel_count: 1,
-      metrics: {
-        precision_at_5: null,
-        precision_at_5_status: "unavailable: returned chunks are unjudged",
-        precision_at_5_judged_only: 0,
-        recall_at_5_judged_pool: 0,
-        mrr_at_5: null,
-        mrr_at_5_status: "unavailable: unjudged result precedes known relevant result",
-        ndcg_at_5_judged_pool: null,
-        ndcg_at_5_status: "unavailable: returned chunks are unjudged",
-        hit_rate_at_5: null,
-        hit_rate_at_5_status: "unavailable: unjudged results remain unknown",
-        judged_coverage_at_5: 0,
-      },
-      retrieved_ranking: [
-        { rank: 1, chunk_id: "chunk-unjudged", judgment_status: "unjudged", relevance_grade: null },
-        { rank: 2, chunk_id: "chunk-target", judgment_status: "judged", relevance_grade: 3 },
-      ],
-    }],
-  };
-  let requestedUrl = "";
-  const harness = makeResponse("", [], [], async (url) => {
-    requestedUrl = url;
-    return { ok: true, json: async () => ({
-      evaluation_type: "retrieval",
-      split: "development",
-      artifact_modified_at: "2026-01-01T00:00:00+00:00",
-      report,
-    }) };
-  });
-  await harness.elements.get("#evaluation-form").onsubmit({ preventDefault() {} });
-  const summary = harness.elements.get("#evaluation-summary");
-  assert.match(requestedUrl, /\/evaluation\/reports\/retrieval\/development$/);
-  assert.match(summary.textContent, /Unavailable/);
-  assert.match(summary.textContent, /0\.000/);
-  assert.match(summary.textContent, /Mean judged coverage@5/);
-  const rows = harness.elements.get("#evaluation-questions");
-  assert.match(rows.textContent, /chunk-unjudged/);
-  assert.match(rows.textContent, /grade 3/);
-  assert.match(rows.textContent, /unjudged/);
-});
-
-test("answer report renders only available LLM judge dimensions and preserves failure reason", async () => {
-  const report = {
-    summary: {
-      selected_question_count: 1,
-      answerable: { metrics: { correctness: null }, metric_sample_counts: { correctness: 0 } },
-      generation_failure_count: 0,
-      annotation_reviewed_count: 0,
-    },
-    judge: {
-      enabled: true,
-      score_label: "Automated estimates only.",
-      aggregate_all_selected: {
-        answer_relevance: { mean: 3, successful_count: 1, failed_count: 0, unavailable_count: 0 },
-        correctness: { mean: null, successful_count: 0, failed_count: 1, unavailable_count: 0 },
-      },
-    },
-    results: [{
-      question_id: "C02",
-      question: "An answer evaluation question",
-      answerability: "answerable_from_corpus",
-      annotation_review_status: "unreviewed",
-      answer_status: "completed",
-      rag_query_latency_ms: 120,
-      answer: "A generated answer.",
-      metrics: { correctness: { value: null, status: "unavailable", reason: "No human-reviewed annotation." } },
-      judge_status: "failed",
-      judge_failure_reason: "Judge response could not be validated.",
-      judge_scores: { answer_relevance: null, correctness: null },
-    }],
-  };
-  const harness = makeResponse("", [], [], async () => ({ ok: true, json: async () => ({
-    evaluation_type: "answer",
-    split: "development",
-    report,
-  }) }));
-  harness.elements.get("#evaluation-type").value = "answer";
-  await harness.elements.get("#evaluation-form").onsubmit({ preventDefault() {} });
-  assert.match(harness.elements.get("#evaluation-judge-summary").textContent, /3\.00 \/ 4/);
-  assert.match(harness.elements.get("#evaluation-judge-summary").textContent, /Unavailable/);
-  assert.match(harness.elements.get("#evaluation-questions").textContent, /Judge response could not be validated/);
-  assert.match(harness.elements.get("#evaluation-questions").textContent, /No human-reviewed annotation/);
-});
-
 test("live diagnostics show the original and rewritten query without claiming answer improvement", async () => {
   const harness = makeResponse(
     "An answer with no citation.",
@@ -266,6 +144,154 @@ test("live diagnostics show the original and rewritten query without claiming an
   assert.match(diagnostics.textContent, /chunk-initial/);
   assert.match(diagnostics.textContent, /chunk-retry/);
   assert.doesNotMatch(diagnostics.textContent, /answer improved/i);
+});
+
+test("rewrite diagnostics distinguish unchanged, changed, rejected, provider failure, and retry outcome", async () => {
+  const cases = [
+    {
+      rewrite: { attempted: true, provider_succeeded: true, changed: false, validation_status: "accepted", original_query: "What is bail?", rewritten_query: "What is bail?", retry_executed: true, retrieval_outcome: "completed" },
+      expected: [/Succeeded/, /accepted/, /Rewritten query changed[\s\S]*No/, /Valid but unchanged/, /Retry retrieval outcome[\s\S]*completed/],
+    },
+    {
+      rewrite: { attempted: true, provider_succeeded: true, changed: true, validation_status: "accepted", original_query: "What is the bail process?", rewritten_query: "What is bail process?", retry_executed: true, retrieval_outcome: "completed" },
+      expected: [/Valid and changed/, /retrieval impact is not inferred/],
+    },
+    {
+      rewrite: { attempted: true, provider_succeeded: true, changed: null, validation_status: "rejected", original_query: "What is bail?", rewritten_query: null, retry_executed: true, retrieval_outcome: "completed" },
+      expected: [/Rewrite validation[\s\S]*rejected/, /Rejected; the original query was used for retry/],
+    },
+    {
+      rewrite: { attempted: true, provider_succeeded: false, changed: null, validation_status: "not_run", original_query: "What is bail?", rewritten_query: null, retry_executed: true, retrieval_outcome: "failed" },
+      expected: [/Rewrite provider operation[\s\S]*Failed/, /Provider failed; the original query was used for retry/, /Retry retrieval outcome[\s\S]*failed/],
+    },
+  ];
+  for (const { rewrite, expected } of cases) {
+    const harness = makeResponse("Answer", [], [], null, {
+      query: rewrite.original_query,
+      execution_trace: { rewrite },
+    });
+    await harness.submit({ preventDefault() {} });
+    const text = harness.elements.get("#metrics").textContent;
+    for (const matcher of expected) assert.match(text, matcher);
+    assert.doesNotMatch(text, /answer improved/i);
+  }
+});
+
+test("decomposition diagnostics show each sub-question with its actual intent and filters", async () => {
+  const harness = makeResponse("Answer", [], [], null, {
+    query: "Compound original question?",
+    execution_trace: {
+      decomposition: {
+        triggered: true,
+        status: "success",
+        original_query: "Compound original question?",
+        sub_questions: ["What is bail?", "How are conditions set?"],
+        duration_ms: 12.5,
+      },
+      retrieval_units: [
+        { query: "What is bail?", detected_intent: "Criminal", case_type_filter: "Criminal", filters: {} },
+        { query: "How are conditions set?", detected_intent: "Civil", case_type_filter: "Civil", filters: { court_type: "HC" } },
+      ],
+    },
+  });
+  await harness.submit({ preventDefault() {} });
+  const section = harness.elements.get("#query-processing");
+  assert.equal(section.hidden, false);
+  const visibleText = harness.elements.get("#query-processing-summary").textContent
+    + harness.elements.get("#sub-question-list").textContent;
+  assert.match(visibleText, /Compound original question/);
+  assert.match(visibleText, /Decomposition completed/);
+  assert.match(visibleText, /12\.5 ms/);
+  assert.match(visibleText, /What is bail\?/);
+  assert.match(visibleText, /How are conditions set\?/);
+  assert.match(visibleText, /Criminal/);
+  assert.match(visibleText, /court type filter/);
+  assert.match(visibleText, /HC/);
+});
+
+test("normal query diagnostics report decomposition as not applicable and show its retrieval unit", async () => {
+  const harness = makeResponse("Answer", [], [], null, {
+    execution_trace: {
+      decomposition: {
+        triggered: false, status: "not_applicable", original_query: "What is bail?",
+        sub_questions: [], fallback_reason: null, duration_ms: null,
+      },
+      retrieval_units: [{
+        query: "What is bail?", detected_intent: "Criminal",
+        case_type_filter: "Criminal", filters: {},
+      }],
+    },
+  });
+  await harness.submit({ preventDefault() {} });
+  assert.match(harness.elements.get("#query-processing-summary").textContent, /Not applicable \(single query\)/);
+  assert.match(harness.elements.get("#sub-question-list").textContent, /What is bail\?/);
+  assert.match(harness.elements.get("#sub-question-list").textContent, /Criminal/);
+});
+
+test("decomposition fallback explains that the original query was used", async () => {
+  const harness = makeResponse("Answer", [], [], null, {
+    execution_trace: {
+      decomposition: {
+        triggered: true, status: "fallback", original_query: "What is bail and how?",
+        sub_questions: [], fallback_reason: "Decomposition failed (TimeoutError).", duration_ms: 25,
+      },
+      retrieval_units: [{
+        query: "What is bail and how?", detected_intent: "Criminal",
+        case_type_filter: "Criminal", filters: {},
+      }],
+    },
+  });
+  await harness.submit({ preventDefault() {} });
+  assert.match(harness.elements.get("#query-processing-summary").textContent, /original query used/);
+  assert.match(harness.elements.get("#query-processing-summary").textContent, /TimeoutError/);
+  assert.match(harness.elements.get("#sub-question-list").textContent, /What is bail and how\?/);
+});
+
+test("single and clarify decisions are visible without inventing decomposition details", async () => {
+  const single = makeResponse("Answer", [], [], null, {
+    execution_trace: {
+      decomposition: {
+        analysis_ran: true, candidate: true, detection_signals: ["explicit_comparison"],
+        detection_reason: "Comparison language detected.", decision_requested: true,
+        llm_decision: "single", decision_reason: "One combined issue is sufficient.",
+        validation_status: "passed", triggered: true, status: "single",
+        original_query: "Compare bail and parole.", sub_questions: [], duration_ms: 8,
+      },
+      retrieval_units: [{ query: "Compare bail and parole.", detected_intent: "Criminal", case_type_filter: "Criminal", filters: {} }],
+    },
+  });
+  await single.submit({ preventDefault() {} });
+  const singleText = single.elements.get("#query-processing-summary").textContent;
+  assert.match(singleText, /LLM decision result/);
+  assert.match(singleText, /single/);
+  assert.match(singleText, /Comparison language detected/);
+
+  const clarify = makeResponse("Please clarify the legal issue.", [], [], null, {
+    execution_trace: {
+      decomposition: {
+        analysis_ran: true, candidate: true, detection_signals: ["explicit_comparison"],
+        detection_reason: "Comparison language detected.", decision_requested: true,
+        llm_decision: "clarify", decision_reason: "The compared issues are unspecified.",
+        validation_status: "passed", triggered: true, status: "clarify",
+        original_query: "Compare these issues.", sub_questions: [], duration_ms: 9,
+      },
+      retrieval_units: [],
+    },
+  });
+  await clarify.submit({ preventDefault() {} });
+  const clarifyText = clarify.elements.get("#query-processing-summary").textContent;
+  assert.match(clarifyText, /clarify/);
+  assert.match(clarifyText, /The compared issues are unspecified/);
+  assert.equal(clarify.elements.get("#sub-question-list").hidden, true);
+});
+
+test("missing optional decomposition diagnostics do not render an empty section or null values", async () => {
+  const withoutTrace = await render("Answer", [], []);
+  assert.equal(withoutTrace.get("#query-processing").hidden, true);
+  const incomplete = makeResponse("Answer", [], [], null, { execution_trace: { decomposition: {} } });
+  await incomplete.submit({ preventDefault() {} });
+  assert.equal(incomplete.elements.get("#query-processing").hidden, true);
+  assert.doesNotMatch(incomplete.elements.get("#metrics").textContent, /undefined|null/);
 });
 
 test("bold category table and separator row render as labeled stacked content", async () => {

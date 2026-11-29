@@ -58,6 +58,19 @@ class PhaseOneTests(unittest.TestCase):
             "rerank_score": 4.0,
         }
 
+    def test_query_response_schema_keeps_execution_trace_optional(self):
+        response = main.QueryResponse(
+            query="Question", answer="Answer", sources=[],
+            scores={"relevance": 0.5, "faithfulness": 0.5},
+            metadata={
+                "detected_intent": "General", "self_healed": False,
+                "chunks_retrieved": 0, "model": "test-model", "latency_ms": 0,
+                "cost_usd": 0,
+            },
+            warning=None,
+        )
+        self.assertIsNone(response.execution_trace)
+
     def test_explicit_section_reference_normalization(self):
         self.assertEqual(
             rag_pipeline.extract_statutory_section_reference(

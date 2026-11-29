@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  const apiBaseUrl = (window.LEGAL_RAG_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+  const apiBaseUrl = (window.LEGAL_RAG_API_BASE_URL || "").replace(/\/+$/, "");
+  const apiOriginLabel = apiBaseUrl || window.location?.origin || "this page's origin";
   const form = document.querySelector("#query-form");
   const queryInput = document.querySelector("#query");
   const characterCount = document.querySelector("#query-count");
@@ -19,6 +20,10 @@
   const disclaimer = document.querySelector("#disclaimer");
   const resultIntent = document.querySelector("#result-intent");
   const diagnostics = document.querySelector("#diagnostics");
+  const queryProcessing = document.querySelector("#query-processing");
+  const queryProcessingSummary = document.querySelector("#query-processing-summary");
+  const subQuestionHeading = document.querySelector("#sub-question-heading");
+  const subQuestionList = document.querySelector("#sub-question-list");
 
   queryInput.addEventListener("input", () => {
     characterCount.textContent = `${queryInput.value.length.toLocaleString()} / 4,000`;
@@ -73,7 +78,7 @@
       results.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
       const message = error instanceof TypeError
-        ? `Could not connect to the API at ${apiBaseUrl}. Check that the backend is running and the configured URL is correct.`
+        ? `Could not connect to the API at ${apiOriginLabel}. Check that the backend is running and the configured URL is correct.`
         : error.message || "The request could not be completed.";
       setStatus(message, "error");
     } finally {
@@ -109,6 +114,11 @@
     resultIntent.textContent = "";
     diagnostics.hidden = true;
     diagnostics.open = false;
+    queryProcessing.hidden = true;
+    queryProcessingSummary.replaceChildren();
+    subQuestionHeading.hidden = true;
+    subQuestionList.hidden = true;
+    subQuestionList.replaceChildren();
   }
 
   function renderResponse(data) {
@@ -145,7 +155,7 @@
 
     renderAnswer(answer, sourcesById, unknownIds);
     renderSources(sourceItems);
-    renderDiagnostics(data.scores, data.metadata, sourceItems);
+    renderDiagnostics(data.scores, data.metadata, sourceItems, data.query, data.execution_trace);
 
     if (unknownIds.size) {
       citationWarning.textContent = `The answer refers to source ID${unknownIds.size === 1 ? "" : "s"} that could not be matched to a retrieved judgment: ${Array.from(unknownIds, (id) => `[Source ${id}]`).join(", ")}. These references are not linked.`;
@@ -397,8 +407,12 @@
     parent.append(link);
   }
 
-  function renderDiagnostics(scores, metadata, sourceItems) {
+  function renderDiagnostics(scores, metadata, sourceItems, originalQuery, executionTrace) {
     const items = [];
+    if (!executionTrace && typeof originalQuery === "string" && originalQuery.trim()) {
+      items.push(["Original query", originalQuery.trim()]);
+    }
+    renderQueryProcessing(executionTrace);
     if (scores && hasValue(scores.relevance)) {
       items.push(["Retrieval reranker score (not a probability)", formatScore(scores.relevance)]);
     }
@@ -416,21 +430,85 @@
       const retryStatus = !metadata.retry_attempted
         ? "Not attempted"
         : metadata.retry_succeeded
-          ? (metadata.self_healed ? "Recovered" : "Attempted; recovery threshold not met")
+          ? "Retrieval completed"
           : "Attempted; retrieval failed";
-      items.push(["Retrieval retry", retryStatus]);
+      items.push(["Retrieval retry status", retryStatus]);
     } else if (metadata && typeof metadata.self_healed === "boolean") {
       items.push(["Retrieval recovery", metadata.self_healed ? "Recovered" : "Not reported"]);
     }
-    if (metadata && hasValue(metadata.model)) items.push(["Model", String(metadata.model)]);
-    if (metadata && typeof metadata.rewrite_attempted === "boolean") {
-      items.push(["Query rewrite attempted", metadata.rewrite_attempted ? "Yes" : "No"]);
+    if (metadata && typeof metadata.self_healed === "boolean") {
+      items.push(["Recovery outcome", metadata.self_healed ? "Recovered by configured criterion" : "Not recovered"]);
     }
-    if (metadata && typeof metadata.retry_attempted === "boolean") {
-      items.push(["Retrieval retry attempted", metadata.retry_attempted ? "Yes" : "No"]);
+    if (metadata && hasValue(metadata.model)) items.push(["Model", String(metadata.model)]);
+    const rewriteTrace = executionTrace && executionTrace.rewrite
+      && typeof executionTrace.rewrite === "object" ? executionTrace.rewrite : null;
+    if (rewriteTrace) {
+      if (typeof rewriteTrace.attempted === "boolean") {
+        items.push(["Query rewrite attempted", rewriteTrace.attempted ? "Yes" : "No"]);
+      }
+      if (rewriteTrace.attempted && typeof rewriteTrace.provider_succeeded === "boolean") {
+        items.push(["Rewrite provider operation", rewriteTrace.provider_succeeded ? "Succeeded" : "Failed"]);
+      }
+      if (rewriteTrace.attempted && typeof rewriteTrace.validation_status === "string") {
+        items.push(["Rewrite validation", rewriteTrace.validation_status]);
+      }
+      if (rewriteTrace.attempted && typeof rewriteTrace.changed === "boolean") {
+        items.push(["Rewritten query changed", rewriteTrace.changed ? "Yes" : "No"]);
+      }
+      if (rewriteTrace.attempted) {
+        const result = rewriteTrace.validation_status === "rejected"
+          ? "Rejected; the original query was used for retry"
+          : rewriteTrace.provider_succeeded === false
+            ? "Provider failed; the original query was used for retry"
+            : rewriteTrace.changed === false
+              ? "Valid but unchanged; the original query was retried"
+              : rewriteTrace.changed === true
+                ? "Valid and changed; retrieval impact is not inferred"
+                : "Rewrite outcome unavailable";
+        items.push(["Query rewrite result", result]);
+      }
+      if (typeof rewriteTrace.retry_executed === "boolean") {
+        items.push(["Retrieval retry executed", rewriteTrace.retry_executed ? "Yes" : "No"]);
+      }
+      if (typeof rewriteTrace.retrieval_outcome === "string") {
+        items.push(["Retry retrieval outcome", rewriteTrace.retrieval_outcome]);
+      }
+    } else if (metadata && typeof metadata.rewrite_attempted === "boolean") {
+      items.push(["Query rewrite attempted", metadata.rewrite_attempted ? "Yes" : "No"]);
+      if (metadata.rewrite_attempted && metadata.rewrite_failed) {
+        items.push(["Query rewrite result", "Failed; recovery used the original query where applicable"]);
+      } else if (metadata.rewrite_attempted && metadata.rewrite_succeeded) {
+        items.push(["Query rewrite result", "Completed (legacy status; text change not reported)"]);
+      }
+    }
+    const rewrittenQuery = rewriteTrace && rewriteTrace.rewritten_query
+      || (metadata && metadata.rewritten_query);
+    if (typeof rewrittenQuery === "string" && rewrittenQuery.trim()) {
+      items.push(["Rewritten query", rewrittenQuery.trim()]);
+    }
+    if (metadata && typeof metadata.fallback_activated === "boolean") {
+      items.push(["Statutory-reference fallback", metadata.fallback_activated ? "Activated" : "Not activated"]);
     }
     if (metadata && typeof metadata.reference_recovered === "boolean") {
       items.push(["Statutory reference recovered", metadata.reference_recovered ? "Yes" : "No"]);
+    }
+    const filter = metadata && metadata.case_type_filter;
+    if (filter && typeof filter === "object") {
+      if (hasValue(filter.initial_status)) {
+        items.push(["Initial case-type filter", `${filter.initial_status}${filter.initial_value ? `: ${filter.initial_value}` : ""}`]);
+      }
+      if (hasValue(filter.retry_status) && filter.retry_status !== "not_attempted") {
+        items.push(["Recovery case-type filter", `${filter.retry_status}${filter.retry_value ? `: ${filter.retry_value}` : ""}`]);
+      }
+    }
+    for (const [key, label] of [
+      ["initial_chunk_ids", "Initial retrieved chunk IDs"],
+      ["fallback_candidate_ids", "Fallback candidate chunk IDs"],
+      ["fallback_chunk_ids", "Fallback selected chunk IDs"],
+      ["final_chunk_ids", "Final retrieved chunk IDs"],
+    ]) {
+      const ids = metadata && metadata[key];
+      if (Array.isArray(ids) && ids.length) items.push([label, ids.join(", ")]);
     }
     const timingLabels = {
       initial_retrieval_ms: "Initial retrieval",
@@ -471,7 +549,128 @@
       wrapper.append(term, description);
       metrics.append(wrapper);
     }
-    diagnostics.hidden = items.length === 0;
+    diagnostics.hidden = items.length === 0 && queryProcessing.hidden;
+  }
+
+  function renderQueryProcessing(trace) {
+    if (!trace || typeof trace !== "object") return;
+    const decomposition = trace.decomposition && typeof trace.decomposition === "object"
+      ? trace.decomposition
+      : null;
+    if (!decomposition) return;
+
+    const retrievalUnits = Array.isArray(trace.retrieval_units)
+      ? trace.retrieval_units.filter((unit) => unit && typeof unit === "object")
+      : [];
+    const statusLabels = {
+      not_applicable: "Not applicable (single query)",
+      single: "Single query retained",
+      success: "Decomposition completed",
+      clarify: "Clarification required",
+      fallback: "Decomposition failed; original query used",
+    };
+    const summaryItems = [];
+    if (typeof decomposition.candidate === "boolean") {
+      summaryItems.push(["Rule-based analysis", decomposition.candidate
+        ? "Complex-query candidate"
+        : "No complexity signal; treated as a single query"]);
+    }
+    if (typeof decomposition.detection_reason === "string" && decomposition.detection_reason.trim()) {
+      summaryItems.push(["Detection reason", decomposition.detection_reason.trim()]);
+    }
+    if (Array.isArray(decomposition.detection_signals)) {
+      const signals = decomposition.detection_signals
+        .filter((signal) => typeof signal === "string" && signal.trim())
+        .map((signal) => signal.replaceAll("_", " "));
+      if (signals.length) summaryItems.push(["Detection signals", signals.join(", ")]);
+    }
+    if (typeof decomposition.decision_requested === "boolean") {
+      summaryItems.push(["LLM decision", decomposition.decision_requested ? "Requested" : "Not called"]);
+    }
+    if (typeof decomposition.llm_decision === "string") {
+      summaryItems.push(["LLM decision result", decomposition.llm_decision]);
+    }
+    if (typeof decomposition.decision_reason === "string" && decomposition.decision_reason.trim()) {
+      summaryItems.push(["Decision reason", decomposition.decision_reason.trim()]);
+    }
+    if (typeof decomposition.validation_status === "string"
+      && decomposition.validation_status !== "not_applicable") {
+      summaryItems.push(["Output validation", decomposition.validation_status]);
+    }
+    if (typeof decomposition.original_query === "string" && decomposition.original_query.trim()) {
+      summaryItems.push(["Original query", decomposition.original_query.trim()]);
+    }
+    if (typeof decomposition.status === "string" && statusLabels[decomposition.status]) {
+      summaryItems.push(["Decomposition status", statusLabels[decomposition.status]]);
+    }
+    if (typeof decomposition.duration_ms === "number" && Number.isFinite(decomposition.duration_ms)) {
+      summaryItems.push(["Decomposition duration", `${decomposition.duration_ms.toLocaleString()} ms`]);
+    }
+    if (decomposition.status === "fallback"
+      && typeof decomposition.fallback_reason === "string"
+      && decomposition.fallback_reason.trim()) {
+      summaryItems.push(["Fallback reason", decomposition.fallback_reason.trim()]);
+    }
+    appendDefinitionItems(queryProcessingSummary, summaryItems);
+
+    const subQuestions = decomposition.status === "success" && Array.isArray(decomposition.sub_questions)
+      ? decomposition.sub_questions.filter((question) => typeof question === "string" && question.trim())
+      : [];
+    subQuestionHeading.textContent = decomposition.status === "success"
+      ? "Sub-question breakdown"
+      : decomposition.status === "fallback"
+        ? "Retrieval query (original used)"
+        : decomposition.status === "clarify"
+          ? "Clarification requested; retrieval was skipped"
+          : "Retrieval query";
+    const units = subQuestions.length
+      ? subQuestions.map((question, index) => retrievalUnits[index] || { query: question })
+      : retrievalUnits;
+    for (const [index, unit] of units.entries()) {
+      const entry = document.createElement("li");
+      const questionText = subQuestions[index]
+        || (typeof unit.query === "string" ? unit.query.trim() : "");
+      if (!questionText) continue;
+      const question = document.createElement("p");
+      question.className = "sub-question-text";
+      question.textContent = questionText;
+      entry.append(question);
+      const details = [];
+      if (typeof unit.detected_intent === "string" && unit.detected_intent.trim()) {
+        details.push(["Detected intent", unit.detected_intent.trim()]);
+      }
+      if (typeof unit.case_type_filter === "string" && unit.case_type_filter.trim()) {
+        details.push(["Case-type filter", unit.case_type_filter.trim()]);
+      }
+      if (unit.filters && typeof unit.filters === "object") {
+        for (const [name, value] of Object.entries(unit.filters)) {
+          if (hasValue(value)) details.push([`${name.replaceAll("_", " ")} filter`, String(value)]);
+        }
+      }
+      if (details.length) {
+        const list = document.createElement("dl");
+        list.className = "sub-question-details";
+        appendDefinitionItems(list, details);
+        entry.append(list);
+      }
+      subQuestionList.append(entry);
+    }
+    subQuestionHeading.hidden = subQuestionList.childElementCount === 0;
+    subQuestionList.hidden = subQuestionList.childElementCount === 0;
+    queryProcessing.hidden = summaryItems.length === 0 && subQuestionList.childElementCount === 0;
+  }
+
+  function appendDefinitionItems(parent, items) {
+    for (const [label, value] of items) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "metric";
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const description = document.createElement("dd");
+      description.textContent = value;
+      wrapper.append(term, description);
+      parent.append(wrapper);
+    }
   }
 
   function renderSources(items) {

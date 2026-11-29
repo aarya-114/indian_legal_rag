@@ -1,7 +1,10 @@
+import json
 import time
 import logging
 import os
 import threading
+from datetime import datetime, timezone
+from pathlib import Path
 from collections import defaultdict, deque
 from math import ceil
 from contextlib import asynccontextmanager
@@ -9,8 +12,9 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, validator
-from typing import Optional
+from typing import Literal, Optional
 
 try:
     import psycopg2
@@ -29,6 +33,17 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 QUERY_BODY_MAX_BYTES = 64 * 1024
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+EVALUATION_REPORT_FILES = {
+    "retrieval": {
+        "development": "data/eval/retrieval_eval_v2_development.json",
+        "held_out_test": "data/eval/retrieval_eval_v2_held_out_test.json",
+    },
+    "answer": {
+        "development": "data/eval/answer_eval_v2_development.json",
+        "held_out_test": "data/eval/answer_eval_v2_held_out_test.json",
+    },
+}
 
 
 def _positive_int_setting(name: str, default: int) -> int:
@@ -264,8 +279,8 @@ class SourceDocument(BaseModel):
 
 
 class QueryScores(BaseModel):
-    relevance: float
-    faithfulness: float
+    relevance: Optional[float]
+    faithfulness: Optional[float]
 
 
 class CitationValidation(BaseModel):
@@ -282,7 +297,63 @@ class QueryMetadata(BaseModel):
     cost_usd: float
     retry_attempted: bool = False
     retry_succeeded: bool = False
+    retry_failed: bool = False
+    rewrite_attempted: bool = False
+    rewrite_succeeded: bool = False
+    rewrite_failed: bool = False
+    rewritten_query: Optional[str] = None
+    rewrite_provider_succeeded: Optional[bool] = None
+    rewrite_changed: Optional[bool] = None
+    rewrite_validation_status: str = "not_attempted"
+    fallback_activated: bool = False
+    reference_recovered: bool = False
+    initial_chunk_ids: list[Optional[str]] = Field(default_factory=list)
+    fallback_candidate_ids: list[Optional[str]] = Field(default_factory=list)
+    fallback_chunk_ids: list[Optional[str]] = Field(default_factory=list)
+    final_chunk_ids: list[Optional[str]] = Field(default_factory=list)
+    case_type_filter: dict[str, object] = Field(default_factory=dict)
     timings_ms: dict[str, float] = Field(default_factory=dict)
+
+
+class DecompositionTrace(BaseModel):
+    analysis_ran: bool = False
+    candidate: bool = False
+    detection_signals: list[str] = Field(default_factory=list)
+    detection_reason: Optional[str] = None
+    decision_requested: bool = False
+    llm_decision: Optional[Literal["single", "decompose", "clarify"]] = None
+    decision_reason: Optional[str] = None
+    validation_status: str = "not_applicable"
+    triggered: bool
+    status: Literal["not_applicable", "single", "success", "clarify", "fallback"]
+    original_query: str
+    sub_questions: list[str] = Field(default_factory=list)
+    fallback_reason: Optional[str] = None
+    duration_ms: Optional[float] = None
+
+
+class RetrievalUnitTrace(BaseModel):
+    query: str
+    detected_intent: str
+    case_type_filter: Optional[str] = None
+    filters: dict[str, object] = Field(default_factory=dict)
+
+
+class RewriteTrace(BaseModel):
+    attempted: bool = False
+    provider_succeeded: Optional[bool] = None
+    changed: Optional[bool] = None
+    validation_status: str = "not_attempted"
+    original_query: Optional[str] = None
+    rewritten_query: Optional[str] = None
+    retry_executed: bool = False
+    retrieval_outcome: Literal["not_attempted", "completed", "failed"] = "not_attempted"
+
+
+class ExecutionTrace(BaseModel):
+    decomposition: DecompositionTrace
+    retrieval_units: list[RetrievalUnitTrace] = Field(default_factory=list)
+    rewrite: Optional[RewriteTrace] = None
 
 
 class QueryResponse(BaseModel):
@@ -293,6 +364,7 @@ class QueryResponse(BaseModel):
     scores: QueryScores
     metadata: QueryMetadata
     warning: Optional[str]
+    execution_trace: Optional[ExecutionTrace] = None
     disclaimer: str = (
         "This system provides legal research assistance only. "
         "It is not legal advice. Always consult a qualified "
@@ -390,6 +462,44 @@ async def health():
     }
 
 
+@app.get("/evaluation/reports/{evaluation_type}/{split}")
+async def get_evaluation_report(evaluation_type: str, split: str):
+    """Read a known saved evaluation report; never starts an evaluation run."""
+    report_path = EVALUATION_REPORT_FILES.get(evaluation_type, {}).get(split)
+    if report_path is None:
+        raise HTTPException(status_code=404, detail="Evaluation report not found.")
+
+    path = Path(__file__).resolve().parents[2] / report_path
+    try:
+        stat = path.stat()
+        report = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail="No saved report is available for this evaluation and split.",
+        ) from exc
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        logger.warning("Saved evaluation report could not be read (%s)", type(exc).__name__)
+        raise HTTPException(
+            status_code=500,
+            detail="The saved evaluation report could not be read.",
+        ) from exc
+
+    if not isinstance(report, dict) or not isinstance(report.get("results"), list):
+        raise HTTPException(
+            status_code=500,
+            detail="The saved evaluation report has an unsupported format.",
+        )
+    return {
+        "evaluation_type": evaluation_type,
+        "split": split,
+        "artifact_modified_at": datetime.fromtimestamp(
+            stat.st_mtime, tz=timezone.utc,
+        ).isoformat(),
+        "report": report,
+    }
+
+
 @app.post("/query", response_model=QueryResponse)
 async def query_endpoint(request: QueryRequest):
     """
@@ -447,7 +557,8 @@ async def query_endpoint(request: QueryRequest):
                 latency_ms=latency_ms,
                 cost_usd=cost_usd
             ),
-            warning=result.get("warning")
+            warning=result.get("warning"),
+            execution_trace=result.get("execution_trace"),
         )
     except Exception as e:
         stage = getattr(e, "stage", None)
@@ -523,3 +634,12 @@ async def stats():
                 conn.close()
             except Exception as e:
                 logger.warning("Failed to close PostgreSQL connection (%s)", type(e).__name__)
+
+
+# Keep this mount after all API routes so the static application cannot shadow them.
+# html=True serves frontend/index.html for the root path and static assets by path.
+app.mount(
+    "/",
+    StaticFiles(directory=str(FRONTEND_DIR), html=True),
+    name="frontend",
+)

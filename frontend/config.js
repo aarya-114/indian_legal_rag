@@ -1,3 +1,3 @@
-// Set this to the origin hosting the FastAPI service when it is not local.
-// This file is public browser configuration; never put API credentials here.
-window.LEGAL_RAG_API_BASE_URL = "http://127.0.0.1:8000";
+// Empty uses the same origin as the FastAPI-served frontend.
+// For separate frontend hosting, set the API origin here. Never put credentials here.
+window.LEGAL_RAG_API_BASE_URL = "";
