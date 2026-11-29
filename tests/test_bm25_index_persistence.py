@@ -84,6 +84,20 @@ class BM25IndexPersistenceTests(unittest.TestCase):
                 self.index_path, self.chunks_path, len(self.chunks) + 1
             )
 
+    def test_old_tokenizer_index_is_rejected_before_deserialization(self):
+        with patch.object(bm25_index, "TOKENIZER_VERSION", "legacy_tokenizer_v0"):
+            self.build_with_fake()
+
+        with (
+            patch.object(bm25_index.pickle, "load") as deserialize,
+            self.assertRaisesRegex(bm25_index.BM25IndexError, "tokenizer_version"),
+        ):
+            bm25_index.load_bm25_index(
+                self.index_path, self.chunks_path, len(self.chunks)
+            )
+
+        deserialize.assert_not_called()
+
     def test_corrupt_index_fails_with_rebuild_guidance(self):
         self.index_path.write_bytes(b"not a bm25 index")
 

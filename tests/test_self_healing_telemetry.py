@@ -793,6 +793,68 @@ class CitationIntegrityTests(unittest.TestCase):
         self.assertIn("First passage", prompt)
         self.assertIn("Second passage", prompt)
         self.assertIn("[Source 2:", prompt)
+        self.assertIn("Judgment ID: judgment_1", prompt)
+        self.assertIn("Passage chunk IDs: judgment_1_chunk_0001, judgment_1_chunk_0002", prompt)
+        self.assertIn("Case type metadata: General", prompt)
+        self.assertIn("Document URL metadata: https://court/a", prompt)
+
+    def test_answer_prompt_rejects_unsupported_statutory_claim_and_abstains(self):
+        evidence = self.chunk(
+            "judgment_17_chunk_0004",
+            "The judgment records the parties' submissions concerning release.",
+            "https://court.example/judgment/17",
+        )
+        response = types.SimpleNamespace(choices=[types.SimpleNamespace(
+            message=types.SimpleNamespace(
+                content=("The retrieved judgment evidence does not establish the requested "
+                         "statutory provision, so I cannot state its requirements from these passages."),
+                refusal=None,
+            ),
+            finish_reason="stop",
+        )])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=response),
+        )))
+        with patch.object(rag_pipeline, "groq_client", client):
+            answer = rag_pipeline.generate_answer(
+                "What does Section 438 provide?", [evidence], {},
+            )
+
+        prompt = client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
+        source_context = prompt.split("Legal Sources:", 1)[1].split("Answer:", 1)[0]
+        self.assertIn("Do not invent, infer, or import statutory provisions or section numbers", prompt)
+        self.assertIn("available retrieved judgment evidence is insufficient", prompt)
+        self.assertIn("Distinguish the court's holding and reasoning from a party's submission", prompt)
+        self.assertIn("A source label, title, metadata, or topical similarity alone is not evidence", prompt)
+        self.assertIn("Judgment ID: judgment_17", source_context)
+        self.assertNotIn("Section 438", source_context)
+        self.assertIn("does not establish the requested statutory provision", answer)
+
+    def test_supported_claim_can_be_answered_with_a_valid_returned_source_id(self):
+        evidence = self.chunk(
+            "judgment_23_chunk_0002",
+            "The court held that the application should be considered on the material placed before it.",
+            "https://court.example/judgment/23",
+        )
+        answer = "The court said the application should be assessed using the material before it [Source 1]."
+        response = types.SimpleNamespace(choices=[types.SimpleNamespace(
+            message=types.SimpleNamespace(content=answer, refusal=None),
+            finish_reason="stop",
+        )])
+        client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+            create=Mock(return_value=response),
+        )))
+        with patch.object(rag_pipeline, "groq_client", client):
+            generated = rag_pipeline.generate_answer("How did the court assess it?", [evidence], {})
+
+        sources = rag_pipeline.build_judgment_sources([evidence])
+        api_sources = [{key: value for key, value in sources[0].items()
+                        if key not in {"passages", "chunk_ids"}}]
+        self.assertEqual(generated, answer)
+        self.assertEqual(
+            rag_pipeline.validate_source_references(generated, api_sources),
+            {"referenced_source_ids": ["1"], "unknown_source_ids": []},
+        )
 
     def test_missing_or_empty_metadata_does_not_merge_by_title_or_invent_link(self):
         chunks = [

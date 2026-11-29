@@ -569,6 +569,22 @@ def generate_answer(
         ) if value)
         suffix = f" ({court_year})" if court_year else ""
         label = f"[Source {source['source_id']}: {label_title}{suffix}]"
+        chunk_ids = source.get("chunk_ids", [])
+        judgment_id = None
+        for chunk_id in chunk_ids:
+            match = re.match(r"^(.*)_chunk_\d+$", chunk_id)
+            if match:
+                judgment_id = match.group(1)
+                break
+        metadata_lines = []
+        if judgment_id:
+            metadata_lines.append(f"Judgment ID: {judgment_id}")
+        if source.get("case_type"):
+            metadata_lines.append(f"Case type metadata: {source['case_type']}")
+        if source.get("url"):
+            metadata_lines.append(f"Document URL metadata: {source['url']}")
+        if chunk_ids:
+            metadata_lines.append(f"Passage chunk IDs: {', '.join(chunk_ids)}")
         if sub_questions and source.get("sub_question_ids"):
             associated = ", ".join(
                 f"Sub-question {number}: {sub_questions[number - 1]}"
@@ -576,7 +592,8 @@ def generate_answer(
             )
             label += f"\nRelevant to: {associated}"
         passages = "\n\n".join(source["passages"])
-        context_parts.append(f"{label}\n{passages}")
+        metadata = "\n".join(metadata_lines)
+        context_parts.append(f"{label}\n{metadata}\n{passages}" if metadata else f"{label}\n{passages}")
 
     context = "\n\n---\n\n".join(context_parts)
 
@@ -590,14 +607,18 @@ def generate_answer(
     else:
         question_section = f"Question: {query}"
 
-    prompt = f"""You are an Indian legal research assistant. Answer the question using ONLY the provided legal sources.
+    prompt = f"""You are an Indian legal research assistant. Answer only from the judgment passages supplied below. Do not fill gaps with remembered law or general legal knowledge.
 
-STRICT RULES:
-1. Only use information from the provided sources
-2. Always cite which source supports each claim using [Source N]
-3. If the sources don't contain enough information, say so explicitly
-4. Never make up case names, section numbers, or legal facts
-5. Keep the answer focused and precise; use no more than 400 words
+STRICT EVIDENCE AND ATTRIBUTION RULES:
+1. Every legal or factual claim must be directly supported by the supplied passage text. A source label, title, metadata, or topical similarity alone is not evidence that the judgment supports a claim.
+2. Cite a claim as [Source N] only when that judgment's supplied passage supports that specific claim. Source IDs identify the supplied judgments; they do not certify legal correctness or claim support.
+3. Do not invent, infer, or import statutory provisions or section numbers, case names, legal tests, procedural rules, facts, or holdings that are absent from the supplied passages.
+4. If the passages do not establish a requested point, say that the available retrieved judgment evidence is insufficient to establish it. Do not guess or present an unsupported answer confidently.
+5. Distinguish the court's holding and reasoning from a party's submission, quoted authority, procedural history, or background statement. Attribute each accurately; never present counsel's argument as the court's holding.
+6. If the supplied judgments express different, qualified, or uncertain positions, describe and attribute those positions. Do not present them as one settled rule.
+7. For a comparison, discuss only aspects supported by the supplied passages. State when evidence for one side or aspect is missing.
+8. Use only source IDs present in the supplied context. Do not fabricate or renumber citations.
+9. Keep the answer focused and precise; use no more than 400 words.
 
 {question_section}
 
