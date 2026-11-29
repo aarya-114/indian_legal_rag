@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 INDEX_FORMAT_VERSION = 1
 INDEX_MAGIC = b"ILRAGBM25\x01"
+TOKENIZER_VERSION = "legal_reference_tokens_v1"
 DEFAULT_CHUNKS_PATH = Path("data/processed/chunks.json")
 DEFAULT_INDEX_PATH = Path("data/indexes/bm25_index.pkl")
 HASH_BUFFER_BYTES = 1024 * 1024
@@ -27,10 +28,49 @@ class BM25IndexError(RuntimeError):
 
 
 def preprocess_for_bm25(text: str) -> list[str]:
-    """Tokenize legal text as used by the existing sparse retrieval path."""
-    text = text.lower()
-    text = re.sub(r"[^\w\s]", " ", text)
-    return [token for token in text.split() if len(token) > 2]
+    """Tokenize prose normally while preserving identifiers in legal citations.
+
+    Short English words remain filtered. Short numeric/alphabetic components
+    are retained only when parsed as part of a section/article reference.
+    """
+    lowered = text.lower()
+    tokens = [
+        token for token in re.sub(r"[^\w\s]", " ", lowered).split()
+        if len(token) > 2
+    ]
+
+    reference_pattern = re.compile(
+        r"\b(?P<kind>sections?|articles?|secs?\.?)\s*"
+        r"(?P<first>\d+[a-z]?(?:\s*\(\s*[a-z0-9]+\s*\))*)"
+        r"(?P<more>(?:\s*(?:,|and|&)\s*"
+        r"(?:(?:sections?|articles?|secs?\.?)\s*)?"
+        r"\d+[a-z]?(?:\s*\(\s*[a-z0-9]+\s*\))*)*)",
+        re.IGNORECASE,
+    )
+    for match in reference_pattern.finditer(lowered):
+        kind = match.group("kind").rstrip(".")
+        kind = "section" if kind.startswith("sec") or kind.startswith("section") else "article"
+        references = [match.group("first")]
+        references.extend(re.findall(
+            r"(?:,|and|&)\s*(?:(?:sections?|articles?|secs?\.?)\s*)?"
+            r"(\d+[a-z]?(?:\s*\(\s*[a-z0-9]+\s*\))*)",
+            match.group("more"),
+            flags=re.IGNORECASE,
+        ))
+        for reference in references:
+            components = re.findall(r"[a-z0-9]+", reference.lower())
+            if not components:
+                continue
+            # Longer components already survived ordinary tokenization;
+            # append only short components that it intentionally filtered.
+            tokens.extend(component for component in components if len(component) <= 2)
+            # Prefixes retain useful partial matches (e.g. Section 13 and
+            # Section 13(1)) while the final token preserves the full cite.
+            tokens.extend(
+                "_".join([kind, *components[:index]])
+                for index in range(1, len(components) + 1)
+            )
+    return tokens
 
 
 def get_bm25_class():
@@ -69,6 +109,7 @@ def corpus_fingerprint(chunks_path) -> str:
 def _header(chunks_sha256: str, chunk_count: int) -> dict:
     return {
         "format_version": INDEX_FORMAT_VERSION,
+        "tokenizer_version": TOKENIZER_VERSION,
         "chunks_sha256": chunks_sha256,
         "chunk_count": chunk_count,
         "rank_bm25_version": rank_bm25_version(),
@@ -144,7 +185,7 @@ def load_bm25_index(index_path, chunks_path, chunk_count: int):
         with open(path, "rb") as index_file:
             saved_header = _read_header(index_file)
             for field in (
-                "format_version", "chunks_sha256", "chunk_count",
+                "format_version", "tokenizer_version", "chunks_sha256", "chunk_count",
                 "rank_bm25_version", "python_version", "index_class",
             ):
                 if saved_header.get(field) != current_header[field]:
