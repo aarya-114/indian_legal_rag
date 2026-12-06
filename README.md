@@ -1,90 +1,66 @@
 # Indian Legal RAG
 
-An experimental legal research assistant that retrieves passages from a prepared corpus of Indian court judgments and uses them as context for a generated answer. It is intended for learning, portfolio demonstrations and technical review. It is not a source of legal advice, and its scores and citations do not establish that an answer is legally correct.
+Indian Legal RAG is a portfolio and research prototype for searching a prepared corpus of Indian court judgments and generating evidence-grounded research responses. It demonstrates a local hybrid retrieval pipeline with a Groq-hosted language model. It is **not a legal advice system**; returned passages, citations and evaluation scores do not establish legal correctness.
 
-## What is implemented
+## How it works
 
-- Offline scripts load OpenNyAI judgment data, clean text, extract available metadata, split judgments into overlapping chunks, and create local embeddings in ChromaDB.
-- Runtime retrieval combines Sentence Transformers dense search and BM25 lexical search with Reciprocal Rank Fusion (RRF), then reranks candidates with a cross-encoder.
-- The API classifies queries for metadata filtering and has bounded statutory-reference and low-relevance recovery paths.
-- A Groq-hosted model generates an answer from retrieved passages. Response source IDs are checked against the sources supplied for that request.
-- FastAPI exposes query, health and optional statistics routes. A separate static HTML/CSS/JavaScript frontend calls the API.
-- Historical, retrieval and answer-evaluation code exists. A separate optional Groq LLM-as-a-Judge path is available in answer evaluation.
-
-These features do not provide semantic proof that a passage supports a claim, comprehensive corpus coverage, or current legal advice. See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for implementation details and limitations.
-
-## Architecture
+The corpus preparation and query-serving paths are separate. Judgment text is cleaned and chunked offline, then stored as both dense vectors and a persisted BM25 index. At runtime, the API retrieves and reranks passages, assembles judgment-level sources, and asks the configured model to answer using those passages.
 
 ```mermaid
 flowchart LR
-  subgraph Offline[Offline preparation]
-    HF[OpenNyAI datasets] --> Load[Load and clean]
-    Load --> Chunks[Judgment chunks and metadata]
-    Chunks --> Embed[Sentence Transformers embeddings]
-    Embed --> Chroma[(Persistent ChromaDB)]
-    Chunks --> Build[Explicit BM25 index builder]
-    Build --> BM25File[(Serialized BM25 index)]
+  subgraph Prepare[Offline preparation]
+    HF[OpenNyAI judgment data] --> Clean[Clean and chunk judgments]
+    Clean --> Chunks[chunks.json]
+    Chunks --> Embed[Sentence Transformers]
+    Embed --> Chroma[(ChromaDB collection)]
+    Chunks --> Builder[Explicit BM25 builder]
+    Builder --> BM25[(Persisted BM25 index)]
   end
 
-  subgraph Runtime[Query runtime]
-    Client[Browser or API client] --> API[FastAPI validation and limits]
-    API --> RAG[Query classification and RAG orchestration]
-    RAG --> Dense[Dense Chroma search]
-    RAG --> Sparse[BM25 search]
+  subgraph Serve[Query serving]
+    Browser[Browser] --> API[FastAPI: validation and limits]
+    API --> RAG[Classify query and select filters]
+    RAG --> Dense[Dense Chroma retrieval]
+    RAG --> Sparse[BM25 retrieval]
     Dense --> RRF[RRF fusion]
     Sparse --> RRF
-    RRF --> Rank[Cross-encoder reranking]
-    Rank --> Recovery[Bounded reference/relevance recovery]
-    Recovery --> LLM[Groq-compatible generation]
-    LLM --> Sources[Judgment-level sources and ID validation]
+    RRF --> Rerank[Cross-encoder reranking]
+    Rerank --> Recover[Bounded reference/relevance recovery]
+    Recover --> Generate[Groq-compatible answer generation]
+    Generate --> Sources[Answer, judgment sources and ID validation]
     Sources --> API
-    API -. optional query telemetry .-> PG[(PostgreSQL)]
-  end
-
-  subgraph Checks[Evaluation and build checks]
-    Data[Evaluation annotations and qrels] --> Eval[Historical, retrieval and answer evaluators]
-    Eval --> Reports[Separate evaluation reports]
-    Tests[Lightweight tests] --> CI[GitHub Actions]
-    CI --> Docker[Docker build check]
+    API -. optional query logging .-> PostgreSQL[(PostgreSQL)]
   end
 ```
 
-The preparation path is separate from serving: the API expects the processed chunks, persistent Chroma collection and compatible BM25 index to be available. PostgreSQL is optional query telemetry, not corpus or vector storage. Evaluation and CI are not part of the online query response.
+The diagram describes code paths; it does not imply that each query triggers recovery. PostgreSQL is optional query telemetry, not storage for the legal corpus or vectors.
 
-## Retrieval and answer flow
+## Retrieval and query handling
 
-For each request, the API validates the query, applies the body-size and in-memory rate limits, then calls `src/api/rag_pipeline.py`. Query classification can infer a case type; explicit caller filters are preserved. Dense and sparse retrieval each produce ranked candidates, RRF combines their ranks, and the cross-encoder reranks the fused candidates before the final top results are selected.
+- **Dense retrieval:** Sentence Transformers embeds the query; ChromaDB searches the persistent `indian_legal_judgments` collection.
+- **Sparse retrieval:** `rank-bm25` scores the prepared chunks. The same legal-reference-aware preprocessing is used for indexed text and queries.
+- **Fusion and reranking:** Dense and BM25 candidate ranks are combined with Reciprocal Rank Fusion (RRF, `k=60`). A cross-encoder reranks the fused candidates; the API returns up to the requested `top_k` (default 5, maximum 10).
+- **Metadata filters:** The query classifier can infer supported case types and a Supreme Court filter. An explicit `filter_case_type` request value is retained. Mixed detected topics do not force one inferred case-type filter.
+- **Bounded recovery:** If a query contains a statutory reference missing from initial top-five evidence, one fallback can remove the inferred case-type filter while preserving an explicit caller filter. Otherwise, low reranker relevance (below `0.55`) can trigger guarded rewriting and a retrieval retry. The shared recovery path is bounded. A retry or matching source ID is not proof that evidence supports a legal claim.
+- **Answer and sources:** The configured Groq-compatible model receives retrieved judgment passages and query-local `[Source N]` labels. Sources are grouped by judgment. Citation validation checks that referenced source IDs exist in the response; it does not verify claim-to-passage support. The faithfulness score is a rule-based heuristic, not semantic entailment or legal review.
 
-The RAG orchestration can use one bounded recovery opportunity: if an explicit statutory reference is missing from initial evidence it can retry without an inferred case-type constraint; otherwise low initial relevance can lead to a guarded query rewrite and retry. Recovery is bounded and does not guarantee better evidence. The answer prompt receives passages grouped by judgment and labeled with query-local source IDs. The response includes source records and checks whether cited IDs exist among those records; this is ID validation, not claim-level legal verification.
+The implementation is in `src/api/rag_pipeline.py` and `src/retrieval/hybrid_retriever.py`. See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for a longer personal technical walkthrough.
 
-## Technology
+## Data, indexes and models
 
-| Component | Use in this repository |
+The loader in `src/ingestion/data_loader.py` reads the Hugging Face datasets `opennyaiorg/InJudgements_dataset` and `opennyaiorg/InRhetoricalRoles`. Its raw outputs include `data/raw/judgment_metadata.json` and `data/raw/rhetorical_spans.json`. The cleaner writes `data/processed/judgments_clean.json` and `data/processed/rhetorical_spans_clean.json`; the chunker writes `data/processed/chunks.json`.
+
+At runtime, the retriever requires these matching local artifacts:
+
+| Path | Purpose |
 | --- | --- |
-| Python / FastAPI / Pydantic | API routes, request validation and response models. |
-| Sentence Transformers | Local query/document embeddings and cross-encoder reranking. |
-| ChromaDB | Persistent dense vector collection. |
-| rank-bm25 | Sparse lexical retrieval over prepared chunk text. |
-| OpenAI Python client | OpenAI-compatible client configured for the Groq endpoint. |
-| PostgreSQL / psycopg2 | Optional query statistics/logging only. |
-| Plain HTML, CSS, JavaScript | Static frontend; no frontend framework is required. |
-| Docker / GitHub Actions | Container image build and lightweight CI checks. |
+| `data/processed/chunks.json` | Chunk text and metadata used by BM25 and retrieval. |
+| `data/chroma_db/` | Persistent ChromaDB data, including `indian_legal_judgments`. |
+| `data/indexes/bm25_index.pkl` | Persisted BM25 index; configurable with `BM25_INDEX_PATH`. |
 
-## Data and indexes
+The API loads the retriever and its models at startup. It does not create a missing BM25 index; a missing, stale, or incompatible index prevents normal retriever initialization. The embedding model is `sentence-transformers/all-MiniLM-L6-v2`, and the reranker is `cross-encoder/ms-marco-MiniLM-L-6-v2`. Hugging Face model files must be available locally or downloadable at runtime. `HF_TOKEN` is optional for dataset/model access that requires authentication; it is not a substitute for the LLM credential.
 
-`src/ingestion/data_loader.py` loads OpenNyAI judgment and rhetorical-role datasets. `src/ingestion/text_cleaner.py` cleans judgment text and writes UTF-8 JSON. `src/chunking/legal_chunker.py` splits text using sentence/numbered-paragraph boundaries with a character target and overlap; it is not a semantic or full legal-document-structure parser. `src/embeddings/embedder.py` creates normalized local embeddings and persists the `indian_legal_judgments` collection in `data/chroma_db`.
-
-BM25 persistence is built explicitly from the processed chunks; the API does not silently rebuild a missing or stale index. On startup, the retriever loads the configured BM25 artifact and validates its corpus fingerprint. The JSON chunks, Chroma database and BM25 artifact must correspond to the same corpus version.
-
-After preparing `data/processed/chunks.json` and ChromaDB using the ingestion/chunking/embedding scripts, build BM25 from the repository root:
-
-```powershell
-python -m src.retrieval.bm25_index --chunks data/processed/chunks.json --index data/indexes/bm25_index.pkl
-```
-
-For an intentional rebuild, pass `--force`. The builder reads/tokenizes the full chunk collection and can use substantial RAM; do not run it casually. The corpus and index are local data artifacts and are not included in the Docker build context.
-
-The full preparation sequence is separate and can take significant time and storage. Run it only when intentionally creating the local corpus and vector index:
+If preparing data from scratch, the scripts run from the repository root in this order and can require substantial time, memory and disk space:
 
 ```powershell
 python src/ingestion/data_loader.py
@@ -94,11 +70,11 @@ python src/embeddings/embedder.py
 python -m src.retrieval.bm25_index --chunks data/processed/chunks.json --index data/indexes/bm25_index.pkl
 ```
 
-Embedding and BM25 construction operate on the full prepared inputs unless their CLI options specify otherwise. Skip these commands if the matching processed data and indexes already exist.
+The chunker processes all judgments by default; its optional `--limit` is for bounded runs. Do not rerun embedding or index-building commands if you already have the corresponding corpus artifacts. To intentionally rebuild BM25 at a chosen path, configure `BM25_INDEX_PATH` or pass `--index`; `--force` is required to replace an existing target. The builder and runtime must point at the same compatible index.
 
-## Run locally
+## Local setup
 
-Use Python 3.11 and install the declared dependencies in a virtual environment:
+Use Python 3.11. From PowerShell at the repository root:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -107,88 +83,110 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set the required provider configuration in `.env` using your own secret locally. Do not commit `.env`. Then start the API from the repository root:
+Edit `.env` with your own local settings. `LLM_MODEL` is required; put your provider credential in `GROQ_API_KEY`. Do not share or commit `.env`. Confirm the data and index paths above exist, then start the API and frontend together:
 
 ```powershell
 uvicorn src.api.main:app --reload
 ```
 
-The API defaults to port 8000. Open `http://127.0.0.1:8000/docs` for the schema-backed API documentation. Serve the static frontend separately, for example:
+Open `http://127.0.0.1:8000/` for the frontend and `http://127.0.0.1:8000/docs` for interactive API documentation. The frontend uses the same origin by default (`frontend/config.js` sets an empty API base URL). No separate frontend server is needed for this setup.
 
-```powershell
-python -m http.server 5500 --directory frontend
-```
+### Configuration
 
-Open `http://127.0.0.1:5500`. `frontend/config.js` defaults the API URL to `http://127.0.0.1:8000`; change its configured base URL for another deployment. Browser cross-origin requests are permitted by the current API CORS configuration. The frontend never receives the provider API key.
+Use `.env.example` as the source for the current variable names and defaults. Key settings include:
 
-### Environment configuration
-
-Start from `.env.example`; variable names and defaults can change as code evolves. Important settings include:
-
-| Variable | Purpose |
+| Variable | Use |
 | --- | --- |
-| `GROQ_API_KEY`, `LLM_MODEL` | Answer generation and query rewriting provider credentials/model. |
-| `LLM_REQUEST_TIMEOUT_SECONDS`, `LLM_MAX_OUTPUT_TOKENS`, `LLM_MAX_REWRITE_TOKENS` | Provider timeout and bounded generation/rewrite budgets. |
-| `GROQ_JUDGE_API_KEY`, `GROQ_JUDGE_MODEL` | Optional LLM judge for answer evaluation. |
-| `BM25_INDEX_PATH` | BM25 artifact path; default is `data/indexes/bm25_index.pkl`. |
+| `GROQ_API_KEY` | Groq-compatible answer generation and query rewriting credential. |
+| `LLM_MODEL` | Required configured model identifier; there is no Python fallback model. |
+| `LLM_REQUEST_TIMEOUT_SECONDS`, `LLM_MAX_OUTPUT_TOKENS`, `LLM_MAX_REWRITE_TOKENS` | Bounded provider timeout and output budgets. |
+| `BM25_INDEX_PATH` | Persisted BM25 artifact path; default is `data/indexes/bm25_index.pkl`. |
 | `DATABASE_URL` | Optional PostgreSQL query telemetry connection. |
-| `HF_TOKEN` | Optional Hugging Face access for dataset loading where needed. |
-| `QUERY_RATE_LIMIT_REQUESTS`, `QUERY_RATE_LIMIT_WINDOW_SECONDS` | Per-process `/query` rate limit. |
-| `RAG_DIAGNOSTICS` | Controls opt-in diagnostic details where implemented. |
+| `HF_TOKEN` | Optional Hugging Face credential. |
+| `QUERY_RATE_LIMIT_REQUESTS`, `QUERY_RATE_LIMIT_WINDOW_SECONDS` | Process-local `/query` request limit. |
+| `RAG_DIAGNOSTICS` | Enables bounded server-side diagnostic logging when supported. |
+| `GROQ_JUDGE_API_KEY`, `GROQ_JUDGE_MODEL` | Optional answer-evaluation judge settings; judge execution is opt-in in the evaluation runner. |
 
-Use placeholders only in shared configuration. Never place secrets in browser files, Docker images, logs or Git.
+The browser does not need or receive provider credentials. Use placeholders such as `your-provider-key` and `your-model-id` in shared examples.
 
-## API and frontend
+## API
 
-- `GET /health` reports service/retriever state; it is not a provider or database readiness probe.
-- `POST /query` accepts a validated question and optional query settings, and returns an answer, source records, citation-ID validation, scores, metadata and disclaimer.
-- `GET /stats` reports optional PostgreSQL-backed query statistics where available.
+| Route | Behavior |
+| --- | --- |
+| `GET /health` | Reports service status and whether the retriever is loaded. It is not a provider, database, or full dependency readiness check. |
+| `POST /query` | Accepts a question, optional `top_k` (1–10), and optional `filter_case_type`; returns an answer, judgment sources, citation-ID validation, scores, metadata, execution trace and disclaimer. Query length is limited to 4,000 characters and the request body to 65,536 bytes. The in-memory rate limit defaults to 30 requests per 60 seconds per process. |
+| `GET /stats` | Returns PostgreSQL-backed query statistics when configured and available; otherwise reports that PostgreSQL is unavailable/not configured. |
+| `GET /evaluation/reports/{evaluation_type}/{split}` | Reads a known saved retrieval or answer report for `development` or `held_out_test`; it does not start an evaluation. |
 
-The API enforces query length and request-body limits and returns bounded client errors for invalid input, body size, rate limits and processing/provider failures. PostgreSQL logging is optional and should not discard a successful answer if logging fails. The frontend renders answer content safely, links resolved inline source IDs to original judgment URLs, shows supporting judgment cards, and keeps diagnostics separate from the legal disclaimer.
-
-## Evaluation
-
-There are three separate evaluation paths:
-
-- `src/evaluation/eval_runner.py` preserves the historical small question set and existing scoring/gate behavior.
-- `src/evaluation/retrieval_eval.py` evaluates top-five retrieval against qrels with Precision@5, judged-pool Recall@5, MRR@5, nDCG@5 and Hit Rate@5, plus judged coverage and availability.
-- `src/evaluation/answer_eval.py` and `answer_eval_runner.py` calculate deterministic answer diagnostics and can optionally call the Groq judge in `src/evaluation/llm_judge.py`.
-
-`data/eval/legal_rag_eval_v2.json` and its metadata/qrels are candidate annotations pending human review, not a validated legal benchmark. Qrels are incomplete: a missing judgment is *unjudged*, not irrelevant. Retrieval metrics therefore describe the judged pool and can be unavailable when top results are unjudged. The deterministic answer checks are lexical/annotation checks, not legal entailment. LLM-judge outputs are model judgments, not human validation. No live benchmark is run as part of ordinary API use.
-
-Lightweight checks can be run with:
-
-```powershell
-python -m unittest tests.test_phase1 tests.test_self_healing_telemetry
-python -m unittest tests.test_retrieval_eval tests.test_answer_eval tests.test_llm_judge
-```
-
-GitHub Actions runs the test modules explicitly listed in `.github/workflows/rag-eval.yml` and a Linux Docker image build. It does not download the legal corpus, build Chroma/BM25 indexes, call the provider or run the full candidate benchmark. Check the workflow file for the exact current module list.
+PostgreSQL logging is optional: a logging failure is handled without discarding an otherwise successful query response. The API currently configures permissive CORS; review this before exposing the service to an untrusted browser origin. There is no authentication layer in the application.
 
 ## Docker
 
-The Dockerfile packages the API application and Python dependencies; it intentionally omits the large corpus, ChromaDB files, frontend and BM25 artifact. Provide matching runtime data through a mounted persistent volume and set `BM25_INDEX_PATH` to its BM25 file. Provider credentials belong in runtime environment/secret configuration, not in the image. The container listens on port 8000. The image build alone does not demonstrate that the required models and data are mounted or that a deployed service is healthy.
+The root `Dockerfile` uses Python 3.11, installs `requirements.txt`, copies `src/` and `frontend/`, and starts `python -m src.secrets_bootstrap` on port 8000. `.dockerignore` excludes `data/`, `.env`, caches and Git metadata. Consequently, the image does **not** contain the chunk file, ChromaDB collection, BM25 index, or local model cache. Supply matching persistent data at runtime, conventionally by mounting a host or volume data directory at `/app/data`; mount a model cache at `/models/huggingface` if persistence is desired.
 
-With the expected local data tree and a private `.env` in the repository root, basic local commands are:
+Important: the container entry point contacts AWS Secrets Manager before starting Uvicorn. The local `uvicorn` command above does not use that bootstrap. A Docker container therefore needs AWS credentials with access to the configured secret, plus non-secret runtime settings such as `LLM_MODEL` and `BM25_INDEX_PATH` passed through its environment. Do not put credentials in the image or browser bundle.
+
+Build the image from the repository root:
 
 ```powershell
 docker build -t indian-legal-rag .
-docker run --rm -p 8000:8000 --env-file .env -v "${PWD}/data:/app/data" -v "${PWD}/model_cache:/models/huggingface" indian-legal-rag
 ```
 
-These bind mounts are examples for local Docker Desktop; verify path syntax and volume permissions on the target host. Do not bake `.env` into an image.
+## AWS EC2 deployment
 
-## Limitations and future deployment
+The project owner reports that an EC2 deployment was tested. That does not mean the instance is currently running or that the API is continuously available. The repository contains a Docker entry point and Secrets Manager bootstrap, but no automated EC2 provisioning/deployment workflow; no uptime, performance or security guarantee is implied here.
 
-- Chunking preserves basic metadata but does not model all legal structure, argument/holding roles or provision-to-paragraph links.
-- Retrieval can return semantically related but insufficient passages; metadata filtering and bounded retries cannot establish corpus completeness.
-- Relevance is based on reranker score normalization, not probability of correctness. Faithfulness checks are limited heuristics. Citation validation checks IDs, not support.
-- BM25 construction and runtime loading have material memory costs. Model startup and reranking add latency.
-- The rate limiter is in-memory and process-local; no authentication or distributed limiter is implemented.
-- The README’s AWS deployment direction is a proposal only. No AWS resources or deployed service are represented as complete or verified here.
+The implemented startup integration in `src/secrets_bootstrap.py` uses Boto3 to read secret `indian-legal-rag/credentials` in region `ap-south-1`. It loads the configured keys `GROQ_API_KEY`, `GROQ_JUDGE_API_KEY`, `HF_TOKEN` and `DATABASE_URL` from the secret's JSON `SecretString`, then starts Uvicorn. On EC2, Boto3 can obtain credentials through the instance profile attached to the instance. The repository does not define or verify an IAM role name or policy. Configure the instance profile with least-privilege `secretsmanager:GetSecretValue` access scoped to the actual secret; the secret identifier/ARN and account-specific policy must be supplied in AWS, not copied from this README.
 
-### AWS direction (proposal, not validated)
+Deployment checklist:
 
-A minimal portfolio deployment could use one Linux EC2 instance with Docker and a persistent EBS volume for the prepared chunk JSON, ChromaDB and BM25 artifact; the static frontend could be served by a web server on that host or hosted separately after configuring its public API base URL and reviewing CORS. Keep Groq/database credentials in runtime secret configuration. EC2/EBS adds host maintenance and a single failure domain, while ECS/Fargate and separate static hosting introduce additional image, storage and networking decisions. No resources have been created, no deployment steps have been validated, and actual memory/storage sizing must be measured against the real artifacts before choosing an instance.
+1. Prepare an EC2 Linux host with Docker and attach the instance profile described above. Store the expected credential keys as JSON values in the Secrets Manager secret.
+2. Make the built image available to that host using the image-transfer method used for your deployment. No registry or image-publishing workflow is configured in this repository.
+3. Attach persistent storage containing the matching `data/processed/chunks.json`, `data/chroma_db/`, and BM25 index. The container must see them under `/app/data`; do not rebuild these artifacts as part of container startup.
+4. Supply non-secret runtime configuration (at minimum `LLM_MODEL`, and `BM25_INDEX_PATH` if not using the default) to the container. Keep credentials in Secrets Manager.
+5. Run the image with port 8000 exposed and the persistent data mounted. Template only; replace placeholders with the paths and image tag from your deployment:
 
-See [PROJECT_DEEP_DIVE.md](PROJECT_DEEP_DIVE.md) for a detailed source-grounded walkthrough, metric definitions, dataset caveats and interview preparation.
+   ```bash
+   docker run -d --restart unless-stopped \
+     -p 8000:8000 \
+     --env-file /path/to/runtime-settings.env \
+     -v /path/to/persistent-data:/app/data \
+     -v /path/to/huggingface-cache:/models/huggingface \
+     indian-legal-rag:replace-with-tag
+   ```
+
+   The runtime settings file should contain non-secret configuration only. The bootstrap fetches credentials from Secrets Manager.
+6. Check `http://<EC2-public-DNS-or-domain>:8000/health` and open the root URL for the frontend. The health endpoint reports retriever-loaded state; it does not verify provider access or answer quality. Network exposure, TLS and domain setup are AWS/operator configuration and are not implemented by this repository.
+
+An EC2 host and persistent volume are operational responsibilities and may incur charges while allocated. The model, corpus, vector database and BM25 index can require meaningful disk and memory; size the instance and storage against the actual artifacts. Additional AWS services are not required by the code path described here, though secret retrieval requires Secrets Manager and an instance role. No current resource inventory or bill is available in the repository.
+
+## Evaluation and verification
+
+The repository has separate historical, retrieval and answer-evaluation paths:
+
+- `src/evaluation/eval_runner.py` retains the historical small benchmark and its existing scoring/gate behavior.
+- `src/evaluation/retrieval_eval.py` calculates Precision@5, judged-pool Recall@5, MRR@5, nDCG@5 and Hit Rate@5 from qrels, with judged coverage and metric availability reporting.
+- `src/evaluation/answer_eval.py` reports deterministic answer diagnostics; `src/evaluation/llm_judge.py` optionally requests model-judged dimensions when explicitly enabled.
+
+The v2 dataset and its qrels are candidate annotations pending human review. Qrels are incomplete: an unjudged chunk is unknown, not a grade-0 irrelevant result. Retrieval scores therefore describe the judged pool, not corpus-wide recall or legal quality; some metrics can be unavailable. Lexical answer checks do not establish semantic support. The LLM judge is an automated estimate, not human validation or legal correctness. No benchmark numbers are asserted here, and normal application startup or `/query` does not run the benchmark.
+
+Run the focused suites without starting live provider evaluation:
+
+```powershell
+python -m unittest tests.test_phase1 -v
+python -m unittest tests.test_self_healing_telemetry -v
+python -m unittest tests.test_retrieval_eval tests.test_answer_eval tests.test_llm_judge -v
+```
+
+The exact lightweight CI test list and Docker build check are in `.github/workflows/rag-eval.yml`. CI uses Python 3.11 and does not download the legal corpus, build the ChromaDB/BM25 indexes, or run the full candidate benchmark. An image build is not a deployment or runtime test.
+
+## Limitations
+
+- This is a portfolio/research prototype, not legal advice, a verified legal authority, or a production-readiness claim.
+- The corpus consists of prepared judgments; the repository does not demonstrate comprehensive coverage of current statutes or all relevant authorities.
+- Chunking and metadata do not capture every legal structure, argument/holding distinction, or provision-to-paragraph relationship.
+- Retrieval relevance and citation-ID validity do not prove that a cited passage supports a claim. The rule-based faithfulness score is limited.
+- The rate limiter is in-memory and process-local. The API has no authentication, and its CORS policy is permissive.
+- The running EC2 instance may be stopped, so the deployed API is not guaranteed to be continuously available. AWS resource configuration and availability must be checked in the AWS account.
+
+
